@@ -1,0 +1,91 @@
+{
+ "profile": "official",
+ "build": "official",
+ "args": [
+  "-c",
+  "8192",
+  "-fa",
+  "on",
+  "-t",
+  "6",
+  "-ts",
+  "18,23",
+  "-md",
+  "{ROOT}/models/qwen4-draft/mtp-Qwen4-35B-A3B-Q4_K.gguf",
+  "-devd",
+  "Vulkan0",
+  "--spec-type",
+  "draft-mtp",
+  "--spec-draft-n-max",
+  "2",
+  "--reasoning",
+  "off"
+ ],
+ "env": {
+  "GGML_VK_VISIBLE_DEVICES": "0,1"
+ },
+ "runs": [
+  {
+   "code": {
+    "n": 192,
+    "ms": 17289.328,
+    "tok_s": 11.05,
+    "first_token_ms": 2838,
+    "accepted": 112,
+    "drafted": 158,
+    "text": "# Classe `LRUCache` en Python\n\n```python\nfrom collections import OrderedDict\n\n\nclass LRUCache:\n    \"\"\"\n    Cache LRU (Least Recently Used).\n\n    Une structure de cache de capacité fixe qui élimine\n    l'élément le moins récemment utilisé lorsque la capacité est atteinte.\n\n    Attributes:\n        capacity (int): La taille maximale de la cache.\n        _cache (OrderedDict): Stocke les paires clé-valeur.\n                              Les clés sont ordonnées par ordre d'utilisation,\n                              du plus ancien au plus récent.\n    \"\"\"\n\n    def __init__(self, capacity: int) -> None:\n        \"\"\"\n        Initialise le cache avec une capacité donnée.\n\n        Args:\n            capacity: La taille maximale de la cache (doit être > 0).\n\n        Raises:\n            ValueError: Si la capacité est inférieure ou égale à"
+   },
+   "prose": {
+    "n": 192,
+    "ms": 18234.126,
+    "tok_s": 10.47,
+    "first_token_ms": 1627,
+    "accepted": 104,
+    "drafted": 171,
+    "text": "# Pourquoi le ciel est bleu et les couchers de soleil rouges\n\n## La lumière du soleil et l'atmosphère\n\nLa lumière du soleil est un mélange de toutes les couleurs du spectre visible, allant du violet au rouge en passant par le bleu, le vert et le jaune. Chaque couleur correspond à une longueur d'onde différente : les couleurs comme le violet et le bleu ont des longueurs d'onde courtes, tandis que le rouge et l'orange ont des longueurs d'onde plus longues. Lorsque cette lumière traverse l'atmosphère terrestre, elle rencontre les molecules de gaz (principalement de l'azote et de l'oxygène) ainsi que de petites particules en suspension dans l'air.\n\n## La diffusion de Rayleigh : le ciel bleu\n\nLe phénomène qui rend le ciel bleu s'appelle la **diffusion de Rayleigh**. Cette loi physiques stipule que les ondes lumine"
+   },
+   "json": {
+    "n": 192,
+    "ms": 16197.446,
+    "tok_s": 11.79,
+    "first_token_ms": 1630,
+    "accepted": 125,
+    "drafted": 130,
+    "text": "```json\n[\n  {\n    \"nom\": \"Paris\",\n    \"region\": \"Île-de-France\",\n    \"population\": 2102650,\n    \"code_postal\": \"75001\"\n  },\n  {\n    \"nom\": \"Marseille\",\n    \"region\": \"Provence-Alpes-Côte d'Azur\",\n    \"population\": 861636,\n    \"code_postal\": \"13001\"\n  },\n  {\n    \"nom\": \"Lyon\",\n    \"region\": \"Auvergne-Rhône-Alpes\",\n    \"population\": 513209,\n    \"code_postal\": \"69001\"\n  },\n  {\n    \"nom\": \"Toulouse\",\n    \"region\": \"Occ"
+   }
+  },
+  {
+   "code": {
+    "n": 192,
+    "ms": 17269.434,
+    "tok_s": 11.06,
+    "first_token_ms": 2004,
+    "accepted": 112,
+    "drafted": 158,
+    "text": "# Classe `LRUCache` en Python\n\n```python\nfrom collections import OrderedDict\n\n\nclass LRUCache:\n    \"\"\"\n    Cache LRU (Least Recently Used).\n\n    Une structure de cache de capacité fixe qui élimine\n    l'élément le moins récemment utilisé lorsque la capacité est atteinte.\n\n    Attributes:\n        capacity (int): La taille maximale de la cache.\n        _cache (OrderedDict): Stocke les paires clé-valeur.\n                              Les clés sont ordonnées par ordre d'utilisation,\n                              du plus ancien au plus récent.\n    \"\"\"\n\n    def __init__(self, capacity: int) -> None:\n        \"\"\"\n        Initialise le cache avec une capacité donnée.\n\n        Args:\n            capacity: La taille maximale de la cache (doit être > 0).\n\n        Raises:\n            ValueError: Si la capacité est inférieure ou égale à"
+   },
+   "prose": {
+    "n": 192,
+    "ms": 19303.304,
+    "tok_s": 9.89,
+    "first_token_ms": 1516,
+    "accepted": 104,
+    "drafted": 171,
+    "text": "# Pourquoi le ciel est bleu et les couchers de soleil rouges\n\n## La lumière du soleil et l'atmosphère\n\nLa lumière du soleil est un mélange de toutes les couleurs du spectre visible, allant du violet au rouge en passant par le bleu, le vert et le jaune. Chaque couleur correspond à une longueur d'onde différente : les couleurs comme le violet et le bleu ont des longueurs d'onde courtes, tandis que le rouge et l'orange ont des longueurs d'onde plus longues. Lorsque cette lumière traverse l'atmosphère terrestre, elle rencontre les molecules de gaz (principalement de l'azote et de l'oxygène) ainsi que de petites particules en suspension dans l'air.\n\n## La diffusion de Rayleigh : le ciel bleu\n\nLe phénomène qui rend le ciel bleu s'appelle la **diffusion de Rayleigh**. Cette loi physiques stipule que les ondes lumine"
+   },
+   "json": {
+    "n": 192,
+    "ms": 15481.619,
+    "tok_s": 12.34,
+    "first_token_ms": 1497,
+    "accepted": 125,
+    "drafted": 130,
+    "text": "```json\n[\n  {\n    \"nom\": \"Paris\",\n    \"region\": \"Île-de-France\",\n    \"population\": 2102650,\n    \"code_postal\": \"75001\"\n  },\n  {\n    \"nom\": \"Marseille\",\n    \"region\": \"Provence-Alpes-Côte d'Azur\",\n    \"population\": 861636,\n    \"code_postal\": \"13001\"\n  },\n  {\n    \"nom\": \"Lyon\",\n    \"region\": \"Auvergne-Rhône-Alpes\",\n    \"population\": 513209,\n    \"code_postal\": \"69001\"\n  },\n  {\n    \"nom\": \"Toulouse\",\n    \"region\": \"Occ"
+   }
+  }
+ ],
+ "sensors": {
+  "temp_max": 63,
+  "power_avg_w": 106.4
+ }
+}

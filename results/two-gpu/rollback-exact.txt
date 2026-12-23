@@ -1,0 +1,7 @@
+charge en 39.4 s
+etat recurrent de la carte 0 : 76 tenseurs, 34.3 Mio
+chauffe   amorce   53,   12 lots jusqu'a la position   71, refus 3+3+3 dont 0 a cheval sur un multiple de 256,   0 lots apres le dernier : identique bit a bit
+echauffement fini a 41.8 s
+H3+1500   amorce   64, 1500 lots jusqu'a la position 2811, refus 93+137+116 dont 6 a cheval sur un multiple de 256, 102 lots apres le dernier : identique bit a bit
+R3@2303+60 amorce 2291,   68 lots jusqu'a la position 2426, refus 0+0+1 dont 1 a cheval sur un multiple de 256,  61 lots apres le dernier : identique bit a bit
+fini a 137.0 s, code 0

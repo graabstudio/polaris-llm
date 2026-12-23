@@ -1,0 +1,6 @@
+charge en 40.5 s
+etat recurrent de la carte 0 : 76 tenseurs, 34.3 Mio
+retrait refuse a la position 57
+chauffe   amorce   53,    2 lots jusqu'a la position   57, refus 1+0+0 dont 0 a cheval sur un multiple de 256,   0 lots apres le dernier : ERREUR
+echauffement fini a 41.6 s
+fini a 41.6 s, code 11

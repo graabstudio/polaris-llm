@@ -1,0 +1,49 @@
+{
+ "build": "v3",
+ "profiles": {
+  "fast": {
+   "note": "fastest. Direct answers. French, English and code (another language: use multilingual)",
+   "model": "qwen4-iq2_xs/Qwen4-35B-A3B-UD-IQ2_XS-00001-of-00002.gguf",
+   "args": ["-c", "8192", "-fa", "on", "-t", "6", "-ts", "18,23", "-md", "{ROOT}/models/qwen4-draft/mtp-Qwen4-35B-A3B-Q4_K.gguf", "-devd", "Vulkan0", "--spec-type", "draft-mtp", "--spec-draft-n-max", "2", "--spec-draft-vocab", "{ROOT}/vocab/qwen4-fr-en-code-65k.json", "--reasoning", "off"],
+   "env": {
+    "GGML_VK_VISIBLE_DEVICES": "0,1",
+    "GGML_VK_KEEPWARM": "8",
+    "GGML_VK_REPACK": "all",
+    "GGML_VK_SHADER_CACHE": "{ROOT}/logs/shader-cache"
+   }
+  },
+  "multilingual": {
+   "note": "like fast, for any language: the draft module uses the whole vocabulary",
+   "model": "qwen4-iq2_xs/Qwen4-35B-A3B-UD-IQ2_XS-00001-of-00002.gguf",
+   "args": ["-c", "8192", "-fa", "on", "-t", "6", "-ts", "18,23", "-md", "{ROOT}/models/qwen4-draft/mtp-Qwen4-35B-A3B-Q4_K.gguf", "-devd", "Vulkan0", "--spec-type", "draft-mtp", "--spec-draft-n-max", "2", "--reasoning", "off"],
+   "env": {
+    "GGML_VK_VISIBLE_DEVICES": "0,1",
+    "GGML_VK_KEEPWARM": "8",
+    "GGML_VK_REPACK": "all",
+    "GGML_VK_SHADER_CACHE": "{ROOT}/logs/shader-cache"
+   }
+  },
+  "quality": {
+   "note": "like fast, but the model thinks before it answers, with 16384 tokens of context",
+   "model": "qwen4-iq2_xs/Qwen4-35B-A3B-UD-IQ2_XS-00001-of-00002.gguf",
+   "args": ["-c", "16384", "-fa", "on", "-t", "6", "-ts", "18,23", "-md", "{ROOT}/models/qwen4-draft/mtp-Qwen4-35B-A3B-Q4_K.gguf", "-devd", "Vulkan0", "--spec-type", "draft-mtp", "--spec-draft-n-max", "2", "--spec-draft-vocab", "{ROOT}/vocab/qwen4-fr-en-code-65k.json", "--reasoning", "on"],
+   "env": {
+    "GGML_VK_VISIBLE_DEVICES": "0,1",
+    "GGML_VK_KEEPWARM": "8",
+    "GGML_VK_REPACK": "all",
+    "GGML_VK_SHADER_CACHE": "{ROOT}/logs/shader-cache"
+   }
+  },
+  "balanced": {
+   "note": "long documents and any language: 32768 tokens of context, no draft model",
+   "model": "qwen4-iq2_xs/Qwen4-35B-A3B-UD-IQ2_XS-00001-of-00002.gguf",
+   "args": ["-c", "32768", "-fa", "on", "-t", "6", "--reasoning", "off"],
+   "env": {
+    "GGML_VK_VISIBLE_DEVICES": "0,1",
+    "GGML_VK_KEEPWARM": "8",
+    "GGML_VK_REPACK": "all",
+    "GGML_VK_SHADER_CACHE": "{ROOT}/logs/shader-cache"
+   }
+  }
+ }
+}

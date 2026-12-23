@@ -1,0 +1,137 @@
+{
+ "profile": "fast-fullvocab",
+ "build": "v3",
+ "temperature": 0,
+ "languages": {
+  "french": [
+   {
+    "n": 256,
+    "ms": 5777.427,
+    "tok_s": 44.14,
+    "drafted": 266,
+    "accepted": 122,
+    "text": "# La fabrication du pain\n\n## Les ingrédients de base\n\nLa fabrication du pain repose sur des ingrédients simples, mais leur qualité et leur proportion déterminent le résultat final. Les quatre éléments fondamentaux sont la **farine**, l'**eau**, le **levure** (ou levain) et le **sel**. La farine, le plus souvent de blé, apporte les glucides et surtout les protéines (gluten et gliadine) qui permettront la formation du réseau élastique indispensable à la texture du pain. L'eau hydrate la farine, active les enzymes naturelles contenues dans celle-ci et rend la pâte malléable. Le sel, lui, renforce le gluten, régule la fermentation et donne du goût. Quant à la levure — qu'elle soit industrielle, fraîche ou naturelle sous forme de levain — elle est responsable de la levée grâce à la fermentation des sucres.\n\n## Le mélange et le pétrissage\n\nLe processus commence par le **mélange des ingrédients**, appelé aussi « fraçage ». On incorporer généralement la farine, l'eau, le sel et la levure dans un grand malaxeur ou, à la main, dans un bassin. Ce mélange initial forme une masse homogène. V"
+   },
+   {
+    "n": 256,
+    "ms": 5724.854,
+    "tok_s": 44.54,
+    "drafted": 266,
+    "accepted": 122,
+    "text": "# La fabrication du pain\n\n## Les ingrédients de base\n\nLa fabrication du pain repose sur des ingrédients simples, mais leur qualité et leur proportion déterminent le résultat final. Les quatre éléments fondamentaux sont la **farine**, l'**eau**, le **levure** (ou levain) et le **sel**. La farine, le plus souvent de blé, apporte les glucides et surtout les protéines (gluten et gliadine) qui permettront la formation du réseau élastique indispensable à la texture du pain. L'eau hydrate la farine, active les enzymes naturelles contenues dans celle-ci et rend la pâte malléable. Le sel, lui, renforce le gluten, régule la fermentation et donne du goût. Quant à la levure — qu'elle soit industrielle, fraîche ou naturelle sous forme de levain — elle est responsable de la levée grâce à la fermentation des sucres.\n\n## Le mélange et le pétrissage\n\nLe processus commence par le **mélange des ingrédients**, appelé aussi « fraçage ». On incorporer généralement la farine, l'eau, le sel et la levure dans un grand malaxeur ou, à la main, dans un bassin. Ce mélange initial forme une masse homogène. V"
+   }
+  ],
+  "english": [
+   {
+    "n": 256,
+    "ms": 5469.983,
+    "tok_s": 46.62,
+    "drafted": 249,
+    "accepted": 130,
+    "text": "# How Bread Is Made\n\nBread-making begins with the selection and preparation of ingredients. The fundamental recipe for most breads is surprisingly simple: flour, water, yeast, and salt. Flour—most commonly wheat flour—provides the structural foundation because it contains two proteins, glutenin and gliadin, that combine with water to form gluten, an elastic network. Yeast, a living microorganism (typically *Saccharomyces cerevisiae*), is responsible for fermentation. Salt enhances flavor and also regulates yeast activity, preventing it from rising too quickly. Some recipes include fats, sugars, or dairy for richness and texture, but the core chemistry relies on these four elements working in concert.\n\nOnce the ingredients are combined, the dough is mixed and kneaded. Mixing hydrates the flour and distributes the yeast evenly, while kneading develops the gluten structure. As the proteins are worked, long, stretchy strands of gluten form, giving the dough its characteristic elasticity and ability to trap gas. This step is crucial: without a strong gluten network, the dough cannot hold the carbon dioxide produced by the yeast, and the bread will be dense and flat. Kneading can be done by hand for eight to twelve minutes or with a stand mixer, but the goal"
+   },
+   {
+    "n": 256,
+    "ms": 5427.084,
+    "tok_s": 46.99,
+    "drafted": 249,
+    "accepted": 130,
+    "text": "# How Bread Is Made\n\nBread-making begins with the selection and preparation of ingredients. The fundamental recipe for most breads is surprisingly simple: flour, water, yeast, and salt. Flour—most commonly wheat flour—provides the structural foundation because it contains two proteins, glutenin and gliadin, that combine with water to form gluten, an elastic network. Yeast, a living microorganism (typically *Saccharomyces cerevisiae*), is responsible for fermentation. Salt enhances flavor and also regulates yeast activity, preventing it from rising too quickly. Some recipes include fats, sugars, or dairy for richness and texture, but the core chemistry relies on these four elements working in concert.\n\nOnce the ingredients are combined, the dough is mixed and kneaded. Mixing hydrates the flour and distributes the yeast evenly, while kneading develops the gluten structure. As the proteins are worked, long, stretchy strands of gluten form, giving the dough its characteristic elasticity and ability to trap gas. This step is crucial: without a strong gluten network, the dough cannot hold the carbon dioxide produced by the yeast, and the bread will be dense and flat. Kneading can be done by hand for eight to twelve minutes or with a stand mixer, but the goal"
+   }
+  ],
+  "german": [
+   {
+    "n": 256,
+    "ms": 6052.244,
+    "tok_s": 42.13,
+    "drafted": 276,
+    "accepted": 116,
+    "text": "# Die Herstellung von Brot\n\n## Die Auswahl und Vorbereitung der Zutaten\n\nDie Brotproduktion beginnt mit der sorgfältigen Auswahl der richtigen Zutaten. Grundlegend benötigt man Mehl, Wasser, Salz und Hefe oder Sauerteig als Triebmittel. Das Mehl bildet dabei das Herzstück des Brotes – je nach Sorte (Weizen, Roggen, Dinkel oder Vollkorn) unterscheiden sich die Eigenschaften erheblich. Der Proteinanteil im Mehl bestimmt, wie gut der Teig Gluten bilden kann, was für die Konsistenz und Struktur des Brotes entscheidend ist. Wasser gibt nicht nur dem Mehl die nötige Feuchtigkeit, sondern aktiviert auch die enzymatischen Prozesse, die während der Teigführung ablaufen. Salz dient nicht nur dem Geschmack, sondern reguliert auch die Hefeaktivität und stärkt das Glutenstrukturgerüst.\n\n## Die Teigzubereitung und Kneten\n\nNach dem Mischen der Zutaten folgt einer der wichtigsten Schritte: das Kneten. Beim Kneten wird das Gluten im Mehl entwickelt und vernetzt. Durch die mechanische Bearbeitung entstehen elastische, dehnbare Strukturen, die dem späteren Brot seine Krume und seine Fähigkeit geben, Gas einzuschließen. Der Knetvorgang dauert je nach Rezeptur"
+   },
+   {
+    "n": 256,
+    "ms": 5975.265,
+    "tok_s": 42.68,
+    "drafted": 276,
+    "accepted": 116,
+    "text": "# Die Herstellung von Brot\n\n## Die Auswahl und Vorbereitung der Zutaten\n\nDie Brotproduktion beginnt mit der sorgfältigen Auswahl der richtigen Zutaten. Grundlegend benötigt man Mehl, Wasser, Salz und Hefe oder Sauerteig als Triebmittel. Das Mehl bildet dabei das Herzstück des Brotes – je nach Sorte (Weizen, Roggen, Dinkel oder Vollkorn) unterscheiden sich die Eigenschaften erheblich. Der Proteinanteil im Mehl bestimmt, wie gut der Teig Gluten bilden kann, was für die Konsistenz und Struktur des Brotes entscheidend ist. Wasser gibt nicht nur dem Mehl die nötige Feuchtigkeit, sondern aktiviert auch die enzymatischen Prozesse, die während der Teigführung ablaufen. Salz dient nicht nur dem Geschmack, sondern reguliert auch die Hefeaktivität und stärkt das Glutenstrukturgerüst.\n\n## Die Teigzubereitung und Kneten\n\nNach dem Mischen der Zutaten folgt einer der wichtigsten Schritte: das Kneten. Beim Kneten wird das Gluten im Mehl entwickelt und vernetzt. Durch die mechanische Bearbeitung entstehen elastische, dehnbare Strukturen, die dem späteren Brot seine Krume und seine Fähigkeit geben, Gas einzuschließen. Der Knetvorgang dauert je nach Rezeptur"
+   }
+  ],
+  "spanish": [
+   {
+    "n": 256,
+    "ms": 5443.408,
+    "tok_s": 46.85,
+    "drafted": 245,
+    "accepted": 131,
+    "text": "# Cómo se hace el pan\n\n## La masa: mezcla de los ingredientes básicos\n\nEl pan se elabora a partir de cuatro ingredientes fundamentales: harina, agua, levadura y sal. La harina, generalmente de trigo, aporta el gluten, una proteína que forma una red elástica capaz de retener los gases producidos durante la fermentación. El agua hidrata la harina y activa las enzimas presentes en ella. La levadura —ya sea comercial o masa madre— es un organismo vivo que transforma los azúcares de la harina en dióxido de carbono y alcohol. La sal, por su parte, no solo da sabor, sino que regula la actividad de la levadura y fortalece la estructura del gluten.\n\n## El amasado: desarrollar el gluten\n\nUna vez mezclados los ingredientes, se amasa. Este paso consiste en trabajar la masa con las manos o con una máquina durante entre diez y veinte minutos. El objetivo es desarrollar la red de gluten, que le da a la masa su elasticidad y capacidad de retener gases. Una masa bien amasada es suave, elástica y se estira sin romperse. Si el gluten no se desarrolla lo suficiente, el pan quedará denso y bajo. Si se am"
+   },
+   {
+    "n": 256,
+    "ms": 5390.947,
+    "tok_s": 47.3,
+    "drafted": 245,
+    "accepted": 131,
+    "text": "# Cómo se hace el pan\n\n## La masa: mezcla de los ingredientes básicos\n\nEl pan se elabora a partir de cuatro ingredientes fundamentales: harina, agua, levadura y sal. La harina, generalmente de trigo, aporta el gluten, una proteína que forma una red elástica capaz de retener los gases producidos durante la fermentación. El agua hidrata la harina y activa las enzimas presentes en ella. La levadura —ya sea comercial o masa madre— es un organismo vivo que transforma los azúcares de la harina en dióxido de carbono y alcohol. La sal, por su parte, no solo da sabor, sino que regula la actividad de la levadura y fortalece la estructura del gluten.\n\n## El amasado: desarrollar el gluten\n\nUna vez mezclados los ingredientes, se amasa. Este paso consiste en trabajar la masa con las manos o con una máquina durante entre diez y veinte minutos. El objetivo es desarrollar la red de gluten, que le da a la masa su elasticidad y capacidad de retener gases. Una masa bien amasada es suave, elástica y se estira sin romperse. Si el gluten no se desarrolla lo suficiente, el pan quedará denso y bajo. Si se am"
+   }
+  ],
+  "russian": [
+   {
+    "n": 256,
+    "ms": 5451.652,
+    "tok_s": 46.77,
+    "drafted": 248,
+    "accepted": 130,
+    "text": "# Как делают хлеб\n\nПроцесс начинается с **подготовки муки** — это основа всего. Муку просеивают, чтобы насытить её кислородом и убрать посторонние примеси. Затем замешивают **опару** (закваску) — часть муки смешивают с водой и оставляют бродить, чтобы запустить работу диких дрожжей и бактерий. Именно закваска даёт хлебу характерный кисловатый аромат и делает мякиш пористым.\n\nДальше замешивают **основное тесто**: муку, воду, соль и опару вымешивают до эластичной, клейкой массы. В это время глютен — белок пшеницы — образует сетку, которая удержит углекислый газ, выделяемый дрожжами. Тесто оставляют **бродить** на несколько часов: дрожжи поедают сахара и выделяют углекислый газ и спирт, из-за которых тесто поднимается и приобретает нужный вкус.\n\nЗатем тесто **обминают** — коротко вымешивают, чтобы выпустить лишние газы и равномерно распределить дрожжи"
+   },
+   {
+    "n": 256,
+    "ms": 5379.763,
+    "tok_s": 47.4,
+    "drafted": 246,
+    "accepted": 131,
+    "text": "# Как делают хлеб\n\nПроцесс начинается с **подготовки муки** — это основа всего. Муку просеивают, чтобы насытить её кислородом и убрать посторонние примеси. Затем замешивают **опару** (закваску) — часть муки смешивают с водой и оставляют бродить, чтобы запустить работу диких дрожжей и бактерий. Именно закваска даёт хлебу характерный кисловатый аромат и делает мякиш пористым.\n\nДальше замешивают **основное тесто**: муку, воду, соль и опару вымешивают до эластичной, клейкой массы. В это время глютен — белок пшеницы — образует сетку, которая удержит углекислый газ, выделяемый дрожжами. Тесто оставляют **бродить** на несколько часов: дрожжи поедают сахара и выделяют углекислый газ и спирт, из-за которых тесто поднимается и приобретает нужный вкус.\n\nЗатем тесто **обминают** — коротко вымешивают, чтобы выпустить лишние газы и равномерно распределить дрожжи"
+   }
+  ],
+  "chinese": [
+   {
+    "n": 255,
+    "ms": 5904.861,
+    "tok_s": 43.02,
+    "drafted": 269,
+    "accepted": 119,
+    "text": "面包的制作是一个将简单的食材通过物理和生物作用转化为美味食物的奇妙过程。首先，最基础的一步是**混合与揉面**。将面粉、水、酵母和盐混合在一起后，需要通过揉搓来形成面团的“面筋网络”。面筋就像一张紧密的弹性网，能够锁住酵母发酵时产生的二氧化碳气体，这是面包能够变得蓬松的关键结构。\n\n接下来是**发酵**环节，这也是赋予面包灵魂的过程。面团中的酵母菌会以面粉中的糖分为食，进行呼吸作用并释放出二氧化碳和酒精。这些气体被面筋网包裹住，使面团像吹气球一样慢慢膨胀变大。与此同时，发酵过程还会产生复杂的风味物质，让面包拥有独特的麦香和微酸的口感。\n\n当面团发酵至合适的大小后，就需要进行**排气与整形**。这一步将面团中大气泡排出，使组织更加细腻，并将其塑造成我们想要的形状（如圆形、长条形或吐司状）。最后，面团经过最后的醒发后，会被送入高温烤箱进行**烘烤**。在高温下，面团中的酵母会进行最后一次爆发式膨胀，淀粉糊化定型，表面的糖分发生“美拉德反应”，使面包呈现出诱人的金黄色泽和酥脆的外皮。"
+   },
+   {
+    "n": 255,
+    "ms": 5841.03,
+    "tok_s": 43.49,
+    "drafted": 269,
+    "accepted": 119,
+    "text": "面包的制作是一个将简单的食材通过物理和生物作用转化为美味食物的奇妙过程。首先，最基础的一步是**混合与揉面**。将面粉、水、酵母和盐混合在一起后，需要通过揉搓来形成面团的“面筋网络”。面筋就像一张紧密的弹性网，能够锁住酵母发酵时产生的二氧化碳气体，这是面包能够变得蓬松的关键结构。\n\n接下来是**发酵**环节，这也是赋予面包灵魂的过程。面团中的酵母菌会以面粉中的糖分为食，进行呼吸作用并释放出二氧化碳和酒精。这些气体被面筋网包裹住，使面团像吹气球一样慢慢膨胀变大。与此同时，发酵过程还会产生复杂的风味物质，让面包拥有独特的麦香和微酸的口感。\n\n当面团发酵至合适的大小后，就需要进行**排气与整形**。这一步将面团中大气泡排出，使组织更加细腻，并将其塑造成我们想要的形状（如圆形、长条形或吐司状）。最后，面团经过最后的醒发后，会被送入高温烤箱进行**烘烤**。在高温下，面团中的酵母会进行最后一次爆发式膨胀，淀粉糊化定型，表面的糖分发生“美拉德反应”，使面包呈现出诱人的金黄色泽和酥脆的外皮。"
+   }
+  ],
+  "arabic": [
+   {
+    "n": 256,
+    "ms": 6032.367,
+    "tok_s": 42.27,
+    "drafted": 271,
+    "accepted": 118,
+    "text": "# كيف يُصنع الخبز\n\n## المكونات الأساسية\n\nيتكوّن الخبز في جوهره من أربعة مكوّنات رئيسية: الدقيق، والماء، والخميرة، والملح. يُعدّ الدقيق المكوّن الأساسي الذي يُعطي الخبز بنيته وقوامه، ويُستخدم عادةً دقيق القمح الذي يحتوي على بروتين الغلوتين المسؤول عن مرونة العجين وقدرته على الاحتفاظ بالهواء. أما الماء فيُستخدم لإحياء المكونات وربطها معًا، وتلعب درجة حرارة الماء دورًا مهمًا في سرعة عمل الخميرة. تُضاف الخميرة كمكوّن مخمّر يُنتج غاز ثاني أكسيد الكربون الذي يُنفخ العجين، بينما يعمل الملح كمنكّم لنكهة الخميرة ومُعزّزًا للنكهة العامة ومُحكمًا لبنية العجين.\n\n## عجن العجين\n\nبعد خلط المكونات، تبدأ مرحلة العجن وهي من أهم مراحل صناعة الخبز. يُعجن العجين لخلط المكونات بشكل متجانس وتطوير بروتين الغلوتين، وهو الشبكة البروتينية التي تُعطي العجين قدرته على التمدد والاحتفاظ بالغازات. يمكن الع"
+   },
+   {
+    "n": 256,
+    "ms": 5964.702,
+    "tok_s": 42.75,
+    "drafted": 271,
+    "accepted": 118,
+    "text": "# كيف يُصنع الخبز\n\n## المكونات الأساسية\n\nيتكوّن الخبز في جوهره من أربعة مكوّنات رئيسية: الدقيق، والماء، والخميرة، والملح. يُعدّ الدقيق المكوّن الأساسي الذي يُعطي الخبز بنيته وقوامه، ويُستخدم عادةً دقيق القمح الذي يحتوي على بروتين الغلوتين المسؤول عن مرونة العجين وقدرته على الاحتفاظ بالهواء. أما الماء فيُستخدم لإحياء المكونات وربطها معًا، وتلعب درجة حرارة الماء دورًا مهمًا في سرعة عمل الخميرة. تُضاف الخميرة كمكوّن مخمّر يُنتج غاز ثاني أكسيد الكربون الذي يُنفخ العجين، بينما يعمل الملح كمنكّم لنكهة الخميرة ومُعزّزًا للنكهة العامة ومُحكمًا لبنية العجين.\n\n## عجن العجين\n\nبعد خلط المكونات، تبدأ مرحلة العجن وهي من أهم مراحل صناعة الخبز. يُعجن العجين لخلط المكونات بشكل متجانس وتطوير بروتين الغلوتين، وهو الشبكة البروتينية التي تُعطي العجين قدرته على التمدد والاحتفاظ بالغازات. يمكن الع"
+   }
+  ]
+ },
+ "sensors": {
+  "temp_max": 71,
+  "power_avg_w": 210.8
+ }
+}

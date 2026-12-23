@@ -1,0 +1,8 @@
+/builds/
+/models/
+/logs/
+/src/
+/results/local-*
+/results/questions-*.tmp
+__pycache__/
+*.log

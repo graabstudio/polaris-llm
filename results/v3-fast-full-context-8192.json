@@ -1,0 +1,48 @@
+{
+ "profil": "fast",
+ "build": "v3",
+ "ctx": 8192,
+ "args": [
+  "-c",
+  "8192",
+  "-fa",
+  "on",
+  "-t",
+  "6",
+  "-ts",
+  "18,23",
+  "-md",
+  "models/qwen4-draft/mtp-Qwen4-35B-A3B-Q4_K.gguf",
+  "-devd",
+  "Vulkan0",
+  "--spec-type",
+  "draft-mtp",
+  "--spec-draft-n-max",
+  "2",
+  "--spec-draft-vocab",
+  "models/qwen4-draft/vocab-tete2-65k.json",
+  "--reasoning",
+  "off"
+ ],
+ "demarrage_s": 59.2,
+ "lus": 7376,
+ "rempli": 0.932,
+ "lecture_tok_s": 245.4,
+ "attente_s": 30.1,
+ "ecriture_tok_s": 45.2,
+ "codes": [
+  true,
+  true
+ ],
+ "vram_mo": [
+  6988,
+  6804
+ ],
+ "capteurs": {
+  "temp_max": 67,
+  "power_avg_w": 150.2,
+  "clock_min_mhz": 309,
+  "ram_free_min_gb": 6.5
+ },
+ "reponse": "**Codes des coffres :**\n\n- **Coffre bleu :** 48213\n- **Coffre rouge :** 90577\n\n---\n\nLe premier texte, « Le relevé de la source », raconte l'histoire d'une villageoise, Mathilde Ferrand, qui depuis trois ans mesure quotidiennement le débit d'une source locale. Ses relevés, d'abord considérés comme une excentricité personnelle, révèlent que le débit diminue même quand les pluies abondent. Avec l'aide d'un ancien géologue retraité, Aurélien Costes, elle comprend que l'eau souterraine a changé de chemin sous la colline, profitant à la résurgence du bois des Combes. Cette découverte provoque des conflits entre les habitants des deux versants, mais Mathilde propose une solution pragmatique : partager l'eau par un tuyau et continuer les mesures conjointement. Le récit mêle observation scientifique, vie villageoise et résolution communautaire d'un différend, avec une touche de mélancolie quand le vieil homme meurt et lègue ses instruments à Mathilde.\n\nLe second texte est un document technique et documentaire de type « dossier » qui"
+}

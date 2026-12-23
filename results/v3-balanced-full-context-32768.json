@@ -1,0 +1,36 @@
+{
+ "profil": "balanced",
+ "build": "v3",
+ "ctx": 32768,
+ "args": [
+  "-c",
+  "32768",
+  "-fa",
+  "on",
+  "-t",
+  "6",
+  "--reasoning",
+  "off"
+ ],
+ "demarrage_s": 43.6,
+ "lus": 30477,
+ "rempli": 0.937,
+ "lecture_tok_s": 323.1,
+ "attente_s": 94.3,
+ "ecriture_tok_s": 35.5,
+ "codes": [
+  true,
+  true
+ ],
+ "vram_mo": [
+  6721,
+  6534
+ ],
+ "capteurs": {
+  "temp_max": 75,
+  "power_avg_w": 204.7,
+  "clock_min_mhz": 300,
+  "ram_free_min_gb": 7.38
+ },
+ "reponse": "Les codes sont : **coffre bleu : 48213** ; **coffre rouge : 90577**.\n\nLe premier document (coffre bleu) est un ensemble de notes techniques et de recherche sur le décodage spéculatif dans llama.cpp, avec une description de fonctionnement de DFlash, DFlash2, DSpark, LiliCorr et les méthodes n-gramme, ainsi que des instructions de conversion et de lancement de serveurs. Il contient aussi une note technique sur l'entretien d'un chauffe-eau électrique et une chronique sur le retour des trains de nuit.\n\nLe second document (coffre rouge) est un plan détaillé visant à atteindre 60 à 70 tok/s avec le modèle Qwen4-35B-A3B sur deux RX 580, incluant des étapes d'optimisation (vocabulaire réduit, noyaux réordonnés, pipeline à deux cartes), une analyse des limites matérielles et logicielles, et un protocole pour tester si un duo de modèles (35B + 4B) offre un avantage en qualité par rapport au modèle seul."
+}

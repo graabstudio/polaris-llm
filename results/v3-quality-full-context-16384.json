@@ -1,0 +1,48 @@
+{
+ "profil": "quality",
+ "build": "v3",
+ "ctx": 16384,
+ "args": [
+  "-c",
+  "16384",
+  "-fa",
+  "on",
+  "-t",
+  "6",
+  "-ts",
+  "18,23",
+  "-md",
+  "models/qwen4-draft/mtp-Qwen4-35B-A3B-Q4_K.gguf",
+  "-devd",
+  "Vulkan0",
+  "--spec-type",
+  "draft-mtp",
+  "--spec-draft-n-max",
+  "2",
+  "--spec-draft-vocab",
+  "models/qwen4-draft/vocab-tete2-65k.json",
+  "--reasoning",
+  "on"
+ ],
+ "demarrage_s": 49.7,
+ "lus": 15076,
+ "rempli": 0.936,
+ "lecture_tok_s": 248.6,
+ "attente_s": 60.7,
+ "ecriture_tok_s": 35.1,
+ "codes": [
+  true,
+  true
+ ],
+ "vram_mo": [
+  7124,
+  6927
+ ],
+ "capteurs": {
+  "temp_max": 71,
+  "power_avg_w": 166.3,
+  "clock_min_mhz": 300,
+  "ram_free_min_gb": 6.12
+ },
+ "reponse": "**Codes du coffre :**\n\n- **Coffre bleu** : 48213\n- **Coffre rouge** : 90577\n\n---\n\n**De quoi parlent ces documents ?**\n\nLe premier bloc est un ensemble de textes hétéroclites sans lien thématique apparent. On y trouve une nouvelle littéraire (*Le relevé de la source*), qui raconte l'observation patiente d'un village diminuant son débit d'eau au fil de trois hivers, et la résolution collective d'un conflit par la mesure et le partage. On y trouve aussi une note technique sur l'entretien d'un chauffe-eau électrique (détartrage, anode, remise en service), ainsi qu'une courte chronique sur le retour des trains de nuit en Europe. Ces trois textes semblent être des fragments indépendants, peut-être extraits d'un recueil ou d'un blog.\n\nLe second bloc est un document technique dense, en français, qui traite de l'inférence de modèles de langage sur du matériel GPU grand public (RX 580, Polaris). Il combine plusieurs éléments : des résultats de recherche sur le décodage spéculatif (MTP, DFlash2, DSpark, n-gram"
+}

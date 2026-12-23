@@ -1,0 +1,6 @@
+charge en 40.1 s
+etat recurrent de la carte 0 : 76 tenseurs, 34.3 Mio
+chauffe   amorce   53,   12 lots jusqu'a la position   71, refus 3+3+3 dont 0 a cheval sur un multiple de 256,   0 lots apres le dernier : DIFFERENT (10 lots, le premier : 3, position 57)
+echauffement fini a 42.4 s
+H3+200    amorce   64,  200 lots jusqu'a la position  443, refus 11+13+8 dont 0 a cheval sur un multiple de 256, 101 lots apres le dernier : DIFFERENT (198 lots, le premier : 3, position 67)
+fini a 52.7 s, code 0

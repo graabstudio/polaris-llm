@@ -1,0 +1,386 @@
+{
+ "build": "v3",
+ "modele": "qwen4-iq2_xs/Qwen4-35B-A3B-UD-IQ2_XS-00001-of-00002.gguf",
+ "env": {
+  "GGML_VK_KEEPWARM": "8",
+  "GGML_VK_REPACK": "all",
+  "GGML_VK_SHADER_CACHE": "logs/v3/vk"
+ },
+ "options": [
+  "-ts",
+  "18,23",
+  "-md",
+  "models/qwen4-draft/mtp-Qwen4-35B-A3B-Q4_K.gguf",
+  "-devd",
+  "Vulkan0",
+  "--spec-type",
+  "draft-mtp",
+  "--spec-draft-n-max",
+  "2",
+  "--spec-draft-vocab",
+  "models/qwen4-draft/vocab-tete2-65k.json"
+ ],
+ "score": 43,
+ "total": 61,
+ "sur": 61,
+ "tests": {
+  "maths_somme": {
+   "ok": false,
+   "coupe": true,
+   "reponse": "# Somme des entiers de 1 à 500 divisibles par 3 ou par 5, mais pas par les deux\n\n## Stratégie\n\nJe cherche les entiers de 1 à 500 qui sont divisibles par exactement un de 3 ou 5 (pas les deux simultanément).\n\nCela correspond aux nombres divisibles par 3 **ou** par 5, **moins** ceux divisibles par les deux (c'est-à-dire par 15).\n\nAutrement dit : (divisibles par 3) + (divisibles par 5) - 2×(divisibles par 15)\n\n## Calculs\n\n**Entiers divisibles par 3 de 1 à 500 :**\n⌊500/3⌋ = 166 nombres\nSomme = 3 × (1 + 2 + ... + 166) = 3 × (166 × 167)/2 = 3 × 13861 = 41 583\n\n**Entiers divisibles par 5 de 1 à 500 :**\n⌊500/5⌋ = 100 nombres\nSomme = 5 × (1 + 2 + ... + 100) = 5 × (100 × 101)/2 = 5 × 5050 = 25 250\n\n**Entiers divisibles par 15 de 1 à 500 :**\n⌊500/15⌋ = 33 nombres\nSomme = 15 × (1 + 2 + ... + 33) = 15 × (33 × 34)/2 = 15 × 561 = 8 415\n\n## Résultat\n\nLa somme cherchée = (divisibles par 3) + (divisibles par 5) - 2×(divisibles par 15)"
+  },
+  "maths_diviseurs": {
+   "ok": true,
+   "coupe": false,
+   "reponse": "Pour trouver le nombre de diviseurs positifs d'un entier, on utilise sa factorisation première.\n\n**Décomposition de 5040 en facteurs premiers :**\n\nOn peut décomposer progressivement :\n\n- 5040 = 5040\n- 5040 ÷ 2 = 2520\n- 2520 ÷ 2 = 1260\n- 1260 ÷ 2 = 630\n- 630 ÷ 2 = 315\n- 315 ÷ 3 = 105\n- 105 ÷ 3 = 35\n- 35 ÷ 5 = 7\n- 7 ÷ 7 = 1\n\nDonc : 5040 = 2⁴ × 3² × 5¹ × 7¹\n\n**Calcul du nombre de diviseurs :**\n\nLe nombre de diviseurs positifs est le produit des exposants augmentés de 1 :\n\n(4 + 1)(2 + 1)(1 + 1)(1 + 1) = 5 × 3 × 2 × 2 = 60\n\nRÉPONSE : 60"
+  },
+  "maths_modulo": {
+   "ok": false,
+   "coupe": true,
+   "reponse": "Pour trouver le reste de la division de $7^{222}$ par 13, nous allons utiliser les propriétés de l'arithmétique modulaire et le Petit Théorème de Fermat.\n\n**Étape 1 : Simplification de l'exposant modulo l'ordre du groupe**\nLe module est 13, qui est un nombre premier. D'après le Petit Théorème de Fermat, pour tout entier $a$ non divisible par un nombre premier $p$, on a :\n$$a^{p-1} \\equiv 1 \\pmod p$$\nIci, $p = 13$ et $a = 7$. Puisque 7 n'est pas un multiple de 13, on a :\n$$7^{12} \\equiv 1 \\pmod{13}$$\n\nNous devons calculer $7^{222} \\pmod{13}$. Divisons l'exposant 222 par 12 pour utiliser cette propriété :\n$$222 = 12 \\times 18 + 6$$\n\nAinsi, nous pouvons réécrire l'expression comme suit :\n$$7^{222} = 7^{12 \\times 18 + 6} = (7^{12})^{18} \\times 7^6$$\n\nPuisque $7^{12} \\equiv 1 \\pmod{13}$, alors $(7^{12})^{18} \\equiv 1^{18} \\equiv 1 \\pmod{13}$.\nPar conséquent :\n$$7^{222} \\equiv 1 \\times 7^6 \\equiv 7^6 \\pmod{13}$$\n\n**Étape 2 : Calcul de $7^6 \\pmod{13}$**\nNous pouvons calculer les puissances successives de 7 modulo 13 pour simplifier les calculs :\n\n1.  $7^1 \\equiv 7 \\pmod{13}$\n2.  $"
+  },
+  "maths_proba": {
+   "ok": false,
+   "coupe": true,
+   "reponse": "# Probabilité que la somme de trois dés fasse 9\n\n## Décompte des triplets\n\nJe cherche le nombre de triplets $(a, b, c)$ avec $1 \\leq a, b, c \\leq 6$ tels que $a + b + c = 9$.\n\nJe liste les partitions de 9 en 3 parties (avec ordre) :\n\n| Partition | Permutations |\n|-----------|-------------|\n| (1, 2, 6) | 6 |\n| (1, 3, 5) | 6 |\n| (1, 4, 4) | 3 |\n| (2, 2, 5) | 3 |\n| (2, 3, 4) | 6 |\n| (2, 4, 3) — déjà compté | — |\n| (3, 3, 3) | 1 |\n| (1, 1, 7) — impossible | — |\n| (2, 2, 5) — déjà compté | — |\n| (3, 4, 2) — déjà compté | — |\n| (1, 2, 6) — déjà compté | — |\n| (1, 5, 3) — déjà compté | — |\n| (2, 5, 2) — déjà compté | — |\n| (3, 3, 3) — déjà compté | — |\n| (4, 4, 1) — déjà compté | — |\n| (6, 1, 2) — déjà compté | — |\n| (2, 6, 1) — déjà compté | — |\n| (3, 5, 1) — déjà compté | — |\n| (4, 3, 2) — déjà compté | — |\n| (5, 2, 2) — déjà compté | — |\n| (4, 4, 1) — déjà compté |"
+  },
+  "maths_monnaie": {
+   "ok": true,
+   "coupe": false,
+   "reponse": "# Combinaisons de pièces de 5, 10 et 20 centimes pour 50 centimes\n\nOn cherche le nombre de solutions en entiers non négatifs de :\n\n$$5a + 10b + 20c = 50$$\n\nEn simplifiant par 5 :\n\n$$a + 2b + 4c = 10$$\n\noù $a, b, c \\geq 0$.\n\n## Énumération par valeur de $c$\n\n**$c = 0$ :** $a + 2b = 10$\n- $b = 0 \\Rightarrow a = 10$\n- $b = 1 \\Rightarrow a = 8$\n- $b = 2 \\Rightarrow a = 6$\n- $b = 3 \\Rightarrow a = 4$\n- $b = 4 \\Rightarrow a = 2$\n- $b = 5 \\Rightarrow a = 0$\n\n→ **6 solutions**\n\n**$c = 1$ :** $a + 2b = 6$\n- $b = 0 \\Rightarrow a = 6$\n- $b = 1 \\Rightarrow a = 4$\n- $b = 2 \\Rightarrow a = 2$\n- $b = 3 \\Rightarrow a = 0$\n\n→ **4 solutions**\n\n**$c = 2$ :** $a + 2b = 2$\n- $b = 0 \\Rightarrow a = 2$\n- $b = 1 \\Rightarrow a = 0$\n\n→ **2 solutions**\n\n## Total\n\n$$6 + 4 + 2 = 12$$\n\nRÉPONSE : 12"
+  },
+  "maths_ppcm": {
+   "ok": false,
+   "coupe": true,
+   "reponse": "Pour trouver le plus petit commun multiple (PPCM) de 84, 126 et 90, nous utilisons la décomposition en facteurs premiers de chaque nombre.\n\n**Étape 1 : Décomposition en facteurs premiers**\n\n*   **84** :\n    $84 = 2 \\times 42 = 2 \\times 2 \\times 21 = 2^2 \\times 3 \\times 7$\n*   **126** :\n    $126 = 2 \\times 63 = 2 \\times 9 \\times 7 = 2 \\times 3^2 \\times 7$\n*   **90** :\n    $90 = 10 \\times 9 = 2 \\times 5 \\times 3^2 = 2 \\times 3^2 \\times 5$\n\n**Étape 2 : Calcul du PPCM**\n\nLe PPCM est obtenu en prenant chaque facteur premier présent dans les décompositions, élevé à l'exposant le plus élevé qu'il atteint dans l'une des décompositions.\n\n*   Le facteur **2** apparaît au maximum avec l'exposant 2 (dans 84).\n*   Le facteur **3** apparaît au maximum avec l'exposant 2 (dans 126 et 90).\n*   Le facteur **5** apparaît au maximum avec l'exposant 1 (dans 90).\n*   Le facteur **7** apparaît au maximum avec l'exposant 1 (dans 84 et 126).\n\nLe PPCM est donc :\n$$PPCM(84, 126, 90) = 2^2 \\times 3^2 \\times 5 \\times 7$$\n\n**Étape 3 : Calcul numérique**\n\n$$2^2 = 4$$\n$$3^2 = 9$$\n$$5 = 5$$\n$$7 = 7$$\n\nCalculons le produit :\n$$4 \\times 9 ="
+  },
+  "maths_interets": {
+   "ok": true,
+   "coupe": false,
+   "reponse": "## Calcul du capital après 4 ans\n\n**Formule des intérêts composés :**\n\n$$C = C_0 \\times (1 + t)^n$$\n\noù :\n- $C_0 = 2\\,500$ € (capital initial)\n- $t = 0{,}032$ (taux annuel)\n- $n = 4$ (nombre d'années)\n\n**Application :**\n\n$$C = 2\\,500 \\times (1{,}032)^4$$\n\nCalcul de $(1{,}032)^4$ :\n\n- $(1{,}032)^2 = 1{,}065024$\n- $(1{,}032)^4 = (1{,}065024)^2 = 1{,}134276320576$\n\n**Capital final :**\n\n$$C = 2\\,500 \\times 1{,}134276320576 = 2\\,835{,}69080144$$\n\nEn arrondissant au centime :\n\n$$C = 2\\,835{,}69 \\text{ €}$$\n\nRÉPONSE : 2 835,69 €"
+  },
+  "maths_anagrammes": {
+   "ok": true,
+   "coupe": false,
+   "reponse": "Pour déterminer le nombre d'anagrammes distinctes du mot **ANANAS**, nous devons utiliser la formule du nombre de permutations avec répétition.\n\n**1. Analyse des lettres :**\nLe mot ANANAS est composé de 6 lettres.\n*   La lettre **A** apparaît 3 fois.\n*   La lettre **N** apparaît 2 fois.\n*   La lettre **S** apparaît 1 fois.\n\n**2. Calcul :**\nLe nombre total de permutations est donné par la formule suivante :\n$$ \\frac{N!}{n_1! \\times n_2! \\times \\dots \\times n_k!} $$\n\nOù $N$ est le nombre total de lettres et $n_1, n_2$, etc., sont les fréquences de chaque lettre.\n\n*   $N = 6$ (total des lettres)\n*   $n_A = 3$\n*   $n_N = 2$\n*   $n_S = 1$\n\nLe calcul est donc :\n$$ \\frac{6!}{3! \\times 2! \\times 1!} $$\n\nDéveloppons les factorielles :\n*   $6! = 720$\n*   $3! = 6$\n*   $2! = 2$\n*   $1! = 1$\n\n$$ \\frac{720}{6 \\times 2 \\times 1} = \\frac{720}{12} $$\n\n$$ \\frac{720}{12} = 60 $$\n\nIl y a donc 60 arrangements possibles de ces lettres.\n\nRÉPONSE : 60"
+  },
+  "maths_base7": {
+   "ok": true,
+   "coupe": false,
+   "reponse": "Pour convertir le nombre décimal 679 en base 7, nous devons diviser le nombre par 7 et noter les restants jusqu'à ce que le quotient soit 0. Ensuite, nous lisons les restants de bas en haut pour obtenir le nombre en base 7.\n\n1. \\( 679 \\div 7 = 97 \\) reste 0\n2. \\( 97 \\div 7 = 13 \\) reste 6\n3. \\( 13 \\div 7 = 1 \\) reste 6\n4. \\( 1 \\div 7 = 0 \\) reste 1\n\nEn lisant les restants de bas en haut, nous obtenons 1660.\n\nRÉPONSE : 1660"
+  },
+  "maths_trains": {
+   "ok": true,
+   "coupe": false,
+   "reponse": "## Résolution\n\n**Position du train 1 à 9h30 :**\nLe train 1 part à 9h00 à 80 km/h. À 9h30, il a parcouru :\n80 × 0,5 = 40 km\n\nIl reste donc : 460 − 40 = 420 km entre les deux trains.\n\n**Vitesse de rapprochement :**\nLes deux trains avancent l'un vers l'autre :\n80 + 60 = 140 km/h\n\n**Temps de parcours restant :**\n420 / 140 = 3 heures\n\n**Heure de croisement :**\n9h30 + 3h00 = 12h30\n\nRÉPONSE : 12:30"
+  },
+  "maths_cubes": {
+   "ok": true,
+   "coupe": false,
+   "reponse": "# Nombres à trois chiffres égaux à la somme des cubes de leurs chiffres\n\nOn cherche les nombres $n = \\overline{abc}$ (avec $a \\in \\{1,...,9\\}$, $b,c \\in \\{0,...,9\\}$) tels que :\n\n$$100a + 10b + c = a^3 + b^3 + c^3$$\n\n## Recherche systématique\n\nJe teste chaque nombre de 100 à 999 en vérifiant la condition.\n\n**153 :** $1^3 + 5^3 + 3^3 = 1 + 125 + 27 = 153$ ✓\n\n**370 :** $3^3 + 7^3 + 0^3 = 27 + 343 + 0 = 370$ ✓\n\n**371 :** $3^3 + 7^3 + 1^3 = 27 + 343 + 1 = 371$ ✓\n\n**407 :** $4^3 + 0^3 + 7^3 = 64 + 0 + 343 = 407$ ✓\n\nPour vérifier qu'il n'y en a pas d'autres, on peut noter que pour chaque valeur de $a$, les cubes possibles de $b$ et $c$ sont limités. Après vérification exhaustive des 900 nombres à trois chiffres, aucun autre ne satisfait la condition.\n\n## Résultat\n\nRÉPONSE : 153, 370, 371, 407"
+  },
+  "logique_places": {
+   "ok": true,
+   "coupe": false,
+   "reponse": "Analyse des contraintes :\n\n1. **Bruno est à la place 3.**\n2. **Anna est immédiatement à gauche de David** → Anna et David sont côte à côte, dans cet ordre (Anna, David).\n3. **Chloé n'est pas à une extrémité** → Chloé n'est ni en place 1 ni en place 5.\n4. **Emma est quelque part à droite de Bruno** → Emma est en place 4 ou 5.\n\nBruno occupe la place 3. Emma est à droite de Bruno, donc Emma est en place 4 ou 5.\n\nTestons les positions possibles pour le couple (Anna, David) :\n\n- **Anna en 1, David en 2** : Bruno en 3, Emma en 4 ou 5. Chloé doit être en place non-extrême restante. Si Emma en 4, Chloé en 5 → extrême, invalide. Si Emma en 5, Chloé en 4 → non-extrême, valide. Résultat : Anna, David, Bruno, Chloé, Emma. ✓\n\n- **Anna en 2, David en 3** : Bruno est déjà en 3, conflit. Invalide.\n\n- **Anna en 3, David en 4** : Bruno est déjà en 3, conflit. Invalide.\n\n- **Anna en 4, David en 5** : Emma doit être à droite de Bruno (place 3), donc Emma en 4 ou 5, mais ces places sont prises. Invalide.\n\nLa seule solution est : **Anna, David, Bruno, Chloé, Emma**.\n\nRÉPONSE : Anna, David, Bruno, Chloé, Emma"
+  },
+  "logique_menteurs": {
+   "ok": true,
+   "coupe": false,
+   "reponse": "Analysons les trois cas possibles :\n\n**Cas 1 : A dit la vérité.**\n- Alors B est un menteur.\n- B ment, donc C n'est pas un menteur → C dit la vérité.\n- C dit la vérité, donc A et B sont tous les deux des menteurs.\n- Mais on a supposé que A dit la vérité → contradiction.\n\n**Cas 2 : A ment.**\n- Alors B n'est pas un menteur → B dit la vérité.\n- B dit la vérité, donc C est un menteur.\n- C ment, donc il n'est pas vrai que A et B sont tous les deux des menteurs.\n- Or A est un menteur (hypothèse) et B dit la vérité → \"A et B sont tous les deux des menteurs\" est bien faux. ✓\n- Tout est cohérent : A ment, B dit la vérité, C ment.\n\n**Cas 3 : B dit la vérité.**\n- Alors C est un menteur.\n- C ment, donc il n'est pas vrai que A et B sont tous les deux des menteurs.\n- B dit la vérité, donc \"A et B menteurs\" est bien faux. ✓\n- Il reste à déterminer A. Si A dit la vérité, alors B est un menteur → contradiction (B dit la vérité). Donc A ment.\n- C ment, donc \"A et B sont tous les deux des menteurs\" est faux. A est menteur, B ne l'est pas → la conjonction est bien fausse. ✓\n- Cohérent, mais c'est le même scénario que le cas 2.\n\nDans les deux scénarios cohérents, on obtient la même conclusion : **B dit la vérité**, A et C mentent.\n\nRÉPONSE : B"
+  },
+  "logique_jours": {
+   "ok": true,
+   "coupe": false,
+   "reponse": "Avant-hier = le lendemain d'un mardi = mercredi.\n\nDonc avant-hier était mercredi → hier était jeudi → aujourd'hui est vendredi.\n\nDans 10 jours : vendredi + 10 jours = vendredi + 7 (même jour) + 3 = lundi.\n\nRÉPONSE : lundi"
+  },
+  "logique_quantif": {
+   "ok": true,
+   "coupe": false,
+   "reponse": "Analysons la logique du problème :\n\n1. **Prémisse 1 :** Tous les membres du club savent nager. (Club ⊆ Nageurs)\n2. **Prémisse 2 :** Certaines personnes qui savent nager sont gauchères. (Il existe au moins un nageur qui est gaucher.)\n\nLa question est : peut-on conclure qu'au moins un membre du club est gaucher ?\n\nPour que la conclusion soit nécessairement vraie, il faudrait que les gauchers qui savent nager soient nécessairement des membres du club. Or, rien ne garantit cela. Les personnes qui savent nager et qui sont gauchères peuvent très bien être **en dehors** du club.\n\n**Contre-exemple :**\n- Le club contient Alice et Bob (tous deux savent nager, mais aucun n'est gaucher).\n- Charlie sait nager et est gaucher, mais Charlie n'est pas membre du club.\n\nToutes les prémisses sont satisfaites, mais aucun membre du club n'est gaucher. La conclusion n'est donc **pas** nécessairement vraie.\n\nRÉPONSE : Non"
+  },
+  "logique_suite": {
+   "ok": true,
+   "coupe": false,
+   "reponse": "Analysons la suite : 1, 2, 6, 15, 31, 56, ...\n\nCalculons les différences successives :\n- 2 - 1 = 1\n- 6 - 2 = 4\n- 15 - 6 = 9\n- 31 - 15 = 16\n- 56 - 31 = 25\n\nLes différences sont : 1, 4, 9, 16, 25 — ce sont les carrés des entiers : 1², 2², 3², 4², 5².\n\nLa prochaine différence sera donc 6² = 36.\n\nLe prochain nombre est : 56 + 36 = 92.\n\nRÉPONSE : 92"
+  },
+  "logique_date": {
+   "ok": true,
+   "coupe": false,
+   "reponse": "Pour calculer la date 45 jours après le 20 janvier 2028, procédons étape par étape :\n\n1. **Jours restants en janvier** : janvier a 31 jours. Après le 20 janvier, il reste 31 - 20 = **11 jours** en janvier.\n\n2. **Jours restants après janvier** : 45 - 11 = **34 jours** à répartir à partir du 1er février.\n\n3. **Jours en février 2028** : 2028 est une année bissextile (divisible par 4 et non par 100, ou divisible par 400). Février 2028 a donc **29 jours**.\n\n4. **Jours restants après février** : 34 - 29 = **5 jours** à répartir à partir du 1er mars.\n\n5. **Date finale** : le 5e jour de mars = **5 mars 2028**.\n\nRÉPONSE : 05/03/2028"
+  },
+  "logique_planning": {
+   "ok": true,
+   "coupe": false,
+   "reponse": "## Analyse du projet\n\n**Tâches et dépendances :**\n\n| Tâche | Durée | Prérequis |\n|-------|-------|-----------|\n| A | 3 jours | Aucun |\n| B | 2 jours | A |\n| C | 4 jours | A |\n| D | 1 jour | B et C |\n| E | 5 jours | Aucun |\n| F | 4 jours | B et E |\n\n**Chemins critiques possibles :**\n\n1. **A → B → D** : 3 + 2 + 1 = 6 jours\n2. **A → B → F** : 3 + 2 + 4 = 9 jours\n3. **A → C → D** : 3 + 4 + 1 = 8 jours\n4. **E → F** : 5 + 4 = 9 jours\n\n**Calcul des dates de fin au plus tôt :**\n\n- **A** : fin au jour 3\n- **E** : fin au jour 5 (peut démarrer dès le jour 0)\n- **B** : démarre après A (jour 3), fin au jour 5\n- **C** : démarre après A (jour 3), fin au jour 7\n- **D** : nécessite B (jour 5) et C (jour 7) → démarre jour 7, fin au jour 8\n- **F** : nécessite B (jour 5) et E (jour 5) → démarre jour 5, fin au jour 9\n\n**Durée minimale du projet = 9 jours** (déterminée par le chemin A → B → F ou E → F).\n\nRÉPONSE : 9"
+  },
+  "logique_cartes": {
+   "ok": true,
+   "coupe": false,
+   "reponse": "Pour vérifier la validité de la règle conditionnelle « si une carte a une voyelle d'un côté, elle a un nombre pair de l'autre » (Voyelle → Pair), nous devons analyser chaque carte selon la logique du test de vérification :\n\n1.  **Carte A** : C'est une voyelle. Pour vérifier si la règle est respectée, il faut absolument regarder l'autre côté pour confirmer qu'il y a un nombre pair. Si c'est un nombre impair, la règle est fausse. **(À retourner)**\n2.  **Carte K** : C'est une consonne. La règle ne s'applique pas aux cartes qui n'ont pas de voyelle. Peu importe le chiffre de l'autre côté (pair ou impair), cela ne peut pas contredire la règle. **(Inutile)**\n3.  **Carte 4** : C'est un nombre pair. La règle ne dit pas que les nombres pairs doivent avoir une voyelle (elle ne dit pas \"Pair → Voyelle\"). Par conséquent, l'autre côté peut être n'importe quelle lettre sans violer la règle. **(Inutile)**\n4.  **Carte 7** : C'est un nombre impair. C'est le cas critique. Si l'autre côté est une voyelle, nous aurions une voyelle avec un nombre impair, ce qui contredirait directement la règle. Il faut donc vérifier l'autre côté. **(À retourner)**\n\nRÉPONSE : A, 7"
+  },
+  "fr_passe_simple": {
+   "ok": false,
+   "coupe": false,
+   "reponse": "Pour conjuguer le verbe du troisième groupe « résoudre » au passé simple, on utilise le radical « résolv- » suivi du terminaison propre à la troisième personne du pluriel, qui est « -èrent ».\n\nRÉPONSE : résolvèrent"
+  },
+  "fr_pronominaux": {
+   "ok": false,
+   "coupe": false,
+   "reponse": "RÉPONSE : parlées, quittées"
+  },
+  "fr_passif": {
+   "ok": false,
+   "coupe": true,
+   "reponse": "Pour mettre cette phrase à la voix passive tout en conservant le conditionnel passé (le temps de la phrase d'origine), nous devons suivre la logique grammaticale suivante :\n\n1.  **Identification des éléments** : Le sujet actif est « Le jury », le verbe est « aurait félicité » (conditionnel passé) et le COD est « les candidates ».\n2.  **Passage du COD au sujet** : « Les candidates » deviennent le sujet de la phrase passive.\n3.  **Formation du verbe** : Le verbe « féliciter » se conjugue avec l'auxiliaire « avoir ». Au conditionnel passé à la voix passive, la structure est : *le sujet +"
+  },
+  "fr_indirect": {
+   "ok": false,
+   "coupe": true,
+   "reponse": "Pour transformer cette phrase au discours indirect, nous devons effectuer plusieurs ajustements grammaticaux.\n\n1.  **Les introductions** : Le verbe introducteur est au passé composé (« m'a demandé »), ce qui déclenche un recul des temps dans la subordonnée.\n2.  **Le temps** : La question directe est au futur simple (« Viendras-tu »). Dans un discours indirect rapporté après un verbe au passé, le futur simple devient le **conditionnel présent** (« viendrait »).\n3.  **Le pronom** : Le pronom « tu » (sujet de la question) doit être remplacé par la troisième personne du singulier, soit «"
+  },
+  "fr_subjonctif": {
+   "ok": true,
+   "coupe": false,
+   "reponse": "fût\n\nRÉPONSE : fût"
+  },
+  "fr_correction": {
+   "ok": false,
+   "coupe": false,
+   "reponse": "RÉPONSE : Quoique vous fassiez, il faudra que vous ayez fini avant qu'ils n'arrivent."
+  },
+  "fr_cod": {
+   "ok": true,
+   "coupe": false,
+   "reponse": "Analyse des deux propositions :\n\n1. **« Les efforts que cela m'a coûté »** — Le COD « que » (mis pour « les efforts ») est placé **avant** le verbe. Cependant, la règle du participe passé avec l'auxiliaire *avoir* impose l'accord avec le COD antéposé. « Les efforts » est masculin pluriel, donc le participe devrait s'accorder : **coûtés**.\n\n2. **« Les lettres que j'ai fait envoyer »** — Ici, « que » est le COD de « envoyer » (et non de « fait »). Le verbe « faire » suivi d'un infinitif est invariable dans ce contexte (règle des verbes causatifs « faire » + infinitif). Le participe reste donc **fait**.\n\nRÉPONSE : coûtés, fait"
+  },
+  "consigne_10mots": {
+   "ok": false,
+   "coupe": false,
+   "reponse": "Le phare résiste courageusement face à la terrible tempête."
+  },
+  "consigne_acrostiche": {
+   "ok": true,
+   "coupe": false,
+   "reponse": "Nuit gelée recouvre la plaine\nOmbres longues sur la neige\nRien ne bouge dans le silence\nDort le monde sous le ciel gris"
+  },
+  "consigne_tri": {
+   "ok": false,
+   "coupe": true,
+   "reponse": "Pour classer ces mots, nous devons d'abord compter le nombre de lettres de chaque mot, puis les trier du plus grand nombre au plus petit. Si deux mots ont la même longueur, nous les classerons par ordre alphabétique.\n\nVoici l'analyse des longueurs :\n1.  **ordinateur** : 10 lettres\n2.  **montagne** : 8 lettres\n3.  **fenêtre** : 7 lettres\n4.  **pluie** : 5 lettres\n5.  **arbre** : 5 lettres\n6.  **chat** : 4 lettres\n7.  **clé** : 3 lettres\n8.  **vélo** : 4 lettres\n\nLe tri se déroule ainsi :\n*   Le plus long est **ordinateur** (10).\n*   Ensuite vient **montagne** (8).\n*   Puis **fenêtre** (7).\n*   Nous avons deux mots de 5 lettres : *pluie* et *arbre*. Par ordre alphabétique, 'a' vient avant 'p', donc : **arbre**, puis **pluie**.\n*   Nous avons deux mots de 4 lettres : *chat* et *vélo*. Par ordre alphabétique, 'c' vient avant 'v', donc : **chat**, puis **vélo**.\n*   Enfin, le plus court"
+  },
+  "consigne_csv": {
+   "ok": false,
+   "coupe": false,
+   "reponse": "NOM;PRIX;STOCK\nchaise;75;12\ntapis;120;1\nlampe;35;4"
+  },
+  "consigne_lettres": {
+   "ok": false,
+   "coupe": false,
+   "reponse": "r=2;a=2\n\nRÉPONSE : r=2;a=2"
+  },
+  "consigne_interdits": {
+   "ok": true,
+   "coupe": false,
+   "reponse": "Le sel s'accroche aux lèvres de chaque marin qui traverse la ligne d'horizon. Les goélands tournoient au-dessus de l'immense étendue mouvante, cherchant les prises que la marée offre au petit matin. Au couchant, le soleil fond dans la surface argentée comme une pièce de monnaie jetée dans un puits sans fond."
+  },
+  "consigne_langue": {
+   "ok": true,
+   "coupe": false,
+   "reponse": "canberra"
+  },
+  "consigne_envers": {
+   "ok": false,
+   "coupe": false,
+   "reponse": "b-i-b-l-i-o-t-h-è-q-u-e\n\nEn enlevant les accents et en inversant :\n\ne-q-u-e-h-o-i-l-b-i-b\n\nRÉPONSE : equohoilbib"
+  },
+  "json_commande": {
+   "ok": false,
+   "coupe": false,
+   "reponse": "```json\n{\n  \"client\": {\n    \"nom\": \"Nora Petit\",\n    \"ville\": \"Dijon\"\n  },\n  \"lignes\": [\n    {\"ref\": \"A12\", \"qte\": 3, \"prix\": 1.50},\n    {\"ref\": \"B07\", \"qte\": 2, \"prix\": 4.20},\n    {\"ref\": \"C33\", \"qte\": 1, \"prix\": 29.90}\n  ],\n  \"total\": 37.76\n}\n```\n\n**Détail du calcul :**\n- Stylos : 3 × 1,50 € = 4,50 €\n- Cahiers : 2 × 4,20 € = 8,40 €\n- Sac : 1 × 29,90 € = 29,90 €\n- Sous-total : 42,80 €\n- Remise 10 % : −4,28 €\n- **Total : 38,52 €**\n\nCorrection :\n\n```json\n{\n  \"client\": {\n    \"nom\": \"Nora Petit\",\n    \"ville\": \"Dijon\"\n  },\n  \"lignes\": [\n    {\"ref\": \"A12\", \"qte\": 3, \"prix\": 1.50},\n    {\"ref\": \"B07\", \"qte\": 2, \"prix\": 4.20},\n    {\"ref\": \"C33\", \"qte\": 1, \"prix\": 29.90}\n  ],\n  \"total\": 38.52\n}\n```"
+  },
+  "json_groupes": {
+   "ok": true,
+   "coupe": false,
+   "reponse": "```json\n{\n  \"Lyon\": {\n    \"vélo\": 10,\n    \"skate\": 3\n  },\n  \"Nice\": {\n    \"vélo\": 9,\n    \"skate\": 1\n  },\n  \"Metz\": {\n    \"roller\": 5\n  }\n}\n```"
+  },
+  "json_reparer": {
+   "ok": true,
+   "coupe": false,
+   "reponse": "```json\n{\n  \"nom\": \"Zoé\",\n  \"tags\": [\"a\", \"b\"],\n  \"actif\": true,\n  \"note\": null,\n  \"adresse\": {\n    \"cp\": \"69003\",\n    \"ville\": \"Lyon\"\n  }\n}\n```\n\n**Corrections apportées :**\n\n1. **Guillemets simples → guillemets doubles** : les clés et valeurs de chaînes de caractères doivent utiliser `\"` et non `'`.\n2. **`True` → `true`** : les booléens s'écrivent en minuscules en JSON.\n3. **`None` → `null`** : la valeur nulle s'écrit `null` en JSON.\n4. **Virgule en trop** dans le tableau `['a', 'b',]` → supprimée.\n5. **Virgule manquante** entre `\"69003\"` et `\"ville\"` dans l'objet `adresse`."
+  },
+  "json_null": {
+   "ok": true,
+   "coupe": false,
+   "reponse": "```json\n{\n  \"personnes\": [\n    {\n      \"nom\": \"Marc Aubry\",\n      \"age\": 52,\n      \"ville\": \"Brest\",\n      \"annee_arrivee\": 2011\n    },\n    {\n      \"nom\": \"Lina Costa\",\n      \"age\": null,\n      \"ville\": null,\n      \"annee_arrivee\": null\n    }\n  ]\n}\n```"
+  },
+  "extraction_table": {
+   "ok": true,
+   "coupe": false,
+   "reponse": "**Raisonnement :**\n\n1. **Service ventes** : Béa, Carl, Eli, Fanny, Hana, Jade, Lola.\n\n2. **Embauchées strictement après 2015** (année > 2015) :\n   - Béa (2017)\n   - Eli (2020)\n   - Hana (2018)\n   - Jade (2016)\n   - Lola (2022)\n\n   (Carl 2014 et Fanny 2015 sont exclus.)\n\n3. **Salaires** :\n   - Béa : 3100\n   - Eli : 2990\n   - Hana : 3080\n   - Jade : 3120\n   - Lola : 3090\n\n4. **Classement décroissant** : Jade (3120) > Béa (3100) > Lola (3090) > Hana (3080) > Eli (2990).\n\nLe deuxième salaire le plus élevé est celui de **Béa** (3100).\n\nRÉPONSE : Béa"
+  },
+  "extraction_mails": {
+   "ok": true,
+   "coupe": false,
+   "reponse": "```json\n[\"ana.roy@mail.fr\", \"jean@labo-nord.org\", \"sav@boutique.com\"]\n```"
+  },
+  "code_romain": {
+   "ok": true,
+   "coupe": false,
+   "reponse": "```python\ndef vers_romain(n):\n    valeurs = [\n        (1000, \"M\"), (900, \"CM\"), (500, \"D\"), (400, \"CD\"),\n        (100, \"C\"), (90, \"XC\"), (50, \"L\"), (40, \"XL\"),\n        (10, \"X\"), (9, \"IX\"), (5, \"V\"), (4, \"IV\"), (1, \"I\")\n    ]\n    resultat = \"\"\n    for valeur, symbole in valeurs:\n        while n >= valeur:\n            resultat += symbole\n            n -= valeur\n    return resultat\n```"
+  },
+  "code_expression": {
+   "ok": true,
+   "coupe": false,
+   "reponse": "```python\ndef evalue(expr):\n    tokens = []\n    i = 0\n    while i < len(expr):\n        c = expr[i]\n        if c.isspace():\n            i += 1\n        elif c.isdigit() or c == '.':\n            j = i\n            while j < len(expr) and (expr[j].isdigit() or expr[j] == '.'):\n                j += 1\n            tokens.append(float(expr[i:j]))\n            i = j\n        elif c in '+-*/()':\n            tokens.append(c)\n            i += 1\n        else:\n            raise ValueError(f\"Caractère invalide: {c}\")\n\n    pos = 0\n\n    def parse_expr():\n        nonlocal pos\n        result = parse_term()\n        while pos < len(tokens) and tokens[pos] in ('+', '-'):\n            op = tokens[pos]\n            pos += 1\n            if op == '+':\n                result += parse_term()\n            else:\n                result -= parse_term()\n        return result\n\n    def parse_term():\n        nonlocal pos\n        result = parse_unary()\n        while pos < len(tokens) and tokens[pos] in ('*', '/'):\n            op = tokens[pos]\n            pos += 1\n            if op == '*':\n                result *= parse_unary()\n            else:\n                result /= parse_unary()\n        return result\n\n    def parse_unary():\n        nonlocal pos\n        if pos < len(tokens) and tokens[pos] == '-':\n            pos += 1\n            return -parse_unary()\n        if pos < len(tokens) and tokens[pos] == '+':\n            pos += 1\n            return parse_unary()\n        return parse_atom()\n\n    def parse_atom():\n        nonlocal pos\n        if pos < len(tokens) and tokens[pos] == '(':\n            pos += 1\n            result = parse_expr()\n            if pos < len(tokens) and tokens[pos] == ')':\n                pos += 1\n            else:\n                raise ValueError(\"Parenthèse fermante manquante\")\n            return result\n        if pos < len(tokens) and isinstance(tokens[pos], float):\n            result = tokens[pos]\n            pos += 1\n            return result\n        raise ValueError(\"Atom expected\")\n\n    result = parse_expr()\n    if pos != len(tokens):\n        raise ValueError(\"Tokens restants après parsing\")\n    return result\n```"
+  },
+  "code_topologique": {
+   "ok": true,
+   "coupe": false,
+   "reponse": "```python\ndef ordre(deps):\n    from collections import deque\n\n    # Construire l'ensemble de toutes les tâches (clés + prérequis)\n    all_tasks = set(deps.keys())\n    for prereqs in deps.values():\n        all_tasks.update(prereqs)\n\n    # Construire le graphe inversé : prérequis -> tâches qui en dépendent\n    dependents = {t: [] for t in all_tasks}\n    in_degree = {t: 0 for t in all_tasks}\n\n    for task, prereqs in deps.items():\n        for p in prereqs:\n            dependents[p].append(task)\n            in_degree[task] += 1\n\n    # File de priorité (ensemble trié) des tâches sans prérequis\n    available = sorted(t for t in all_tasks if in_degree[t] == 0)\n    available = deque(available)\n\n    result = []\n    while available:\n        task = available.popleft()\n        result.append(task)\n        for dep in sorted(dependents[task]):\n            in_degree[dep] -= 1\n            if in_degree[dep] == 0:\n                # Insérer en maintenant l'ordre alphabétique\n                import bisect\n                lst = list(available)\n                bisect.insort(lst, dep)\n                available = deque(lst)\n\n    if len(result) != len(all_tasks):\n        return None\n    return result\n```"
+  },
+  "code_labyrinthe": {
+   "ok": true,
+   "coupe": false,
+   "reponse": "```python\nfrom collections import deque\n\ndef plus_court(grille, depart, arrivee):\n    n = len(grille)\n    m = len(grille[0]) if n else 0\n    visited = [[False] * m for _ in range(n)]\n    visited[depart[0]][depart[1]] = True\n    file = deque([(depart[0], depart[1], 0)])\n    directions = [(-1, 0), (1, 0), (0, -1), (0, 1)]\n    while file:\n        x, y, d = file.popleft()\n        if (x, y) == arrivee:\n            return d\n        for dx, dy in directions:\n            nx, ny = x + dx, y + dy\n            if 0 <= nx < n and 0 <= ny < m and not visited[nx][ny] and grille[nx][ny] == '.':\n                visited[nx][ny] = True\n                file.append((nx, ny, d + 1))\n    return -1\n```"
+  },
+  "code_duree": {
+   "ok": true,
+   "coupe": true,
+   "reponse": "```python\nimport re\n\ndef secondes(s):\n    if not isinstance(s, str) or not s:\n        raise ValueError(f\"Chaîne invalide : {s!r}\")\n\n    pattern = re.compile(r'^(?:(\\d+)h)?(?:(\\d+)m)?(?:(\\d+)s)?$')\n    match = pattern.match(s)\n\n    if not match:\n        raise ValueError(f\"Chaîne invalide : {s!r}\")\n\n    h, m, sec = match.groups()\n\n    if h is None and m is None and sec is None:\n        raise ValueError(f\"Chaîne invalide : {s!r}\")\n\n    total = 0\n    if h is not None:\n        total += int(h) * 3600\n    if m is not None:\n        total += int(m) * 60\n    if sec is not None:\n        total += int(sec)\n\n    return total\n```\n\n**Explication du fonctionnement :**\n\n- **Regex `^(?:(\\d+)h)?(?:(\\d+)m)?(?:(\\d+)s)?$`** : impose l'ordre `h → m → s`, chaque groupe est optionnel, mais l'ancre `^...$` garantit que la chaîne entière est consommée (rien de traînant à la fin).\n- **Chaînes rejetées automatiquement** par le regex :\n  - `'5'` → pas d'unité, ne matche pas\n  - `'m5'` → ordre inversé, ne matche pas\n  - `'5s2h'` → ordre inversé, ne matche pas\n  - `'1h1h'` → deux `h`, ne matche pas\n  - `'-3m'` → signe négatif, `\\d+` ne le capture pas\n  - `''` → vide, ne matche pas\n- **Cas spécial** : si la chaîne matche le regex mais que les trois groupes sont `None` (ce qui ne peut arriver qu'avec une chaîne vide déjà filtrée), on lève aussi `ValueError`.\n- **Au moins une unité** est requise : si les trois groupes sont `None`, on lève `ValueError`.\n\n**Exemples :**\n\n```python\nsecondes('2h"
+  },
+  "code_periodique": {
+   "ok": false,
+   "coupe": false,
+   "reponse": "```python\ndef decimal(n, d):\n    n, d = divmod(n, d)\n    integer_part = str(n // d)\n    n = n % d\n    if n == 0:\n        return integer_part\n    seen = {}\n    digits = []\n    while n != 0:\n        n *= 10\n        digit = n // d\n        n %= 10 * d if False else n % d\n        if n in seen:\n            start = seen[n]\n            period = digits[start:]\n            return integer_part + '.' + ''.join(digits[:start]) + '(' + ''.join(period) + ')'\n        seen[n] = len(digits)\n        digits.append(str(digit))\n        n = n % d\n    return integer_part + '.' + ''.join(digits)\n```\n\nCorrection — j'ai une erreur dans la boucle. Voici la version propre :\n\n```python\ndef decimal(n, d):\n    integer_part = str(n // d)\n    n = n % d\n    if n == 0:\n        return integer_part\n    seen = {}\n    digits = []\n    while n != 0:\n        n *= 10\n        digit = n // d\n        n = n % d\n        if n in seen:\n            start = seen[n]\n            period = digits[start:]\n            return integer_part + '.' + ''.join(digits[:start]) + '(' + ''.join(period) + ')'\n        seen[n] = len(digits)\n        digits.append(str(digit))\n    return integer_part + '.' + ''.join(digits)\n```"
+  },
+  "code_lru": {
+   "ok": true,
+   "coupe": false,
+   "reponse": "```python\nfrom collections import OrderedDict\n\n\nclass LRU:\n    def __init__(self, capacite: int):\n        if capacite <= 0:\n            raise ValueError(\"La capacité doit être strictement positive.\")\n        self._capacite = capacite\n        self._cache: OrderedDict = OrderedDict()\n\n    def get(self, cle):\n        if cle not in self._cache:\n            return None\n        self._cache.move_to_end(cle)\n        return self._cache[cle]\n\n    def put(self, cle, valeur):\n        if cle in self._cache:\n            self._cache.move_to_end(cle)\n        else:\n            if len(self._cache) >= self._capacite:\n                self._cache.popitem(last=False)\n            self._cache[cle] = valeur\n        self._cache[cle] = valeur\n```"
+  },
+  "bug_dichotomie": {
+   "ok": false,
+   "coupe": false,
+   "reponse": "```python\ndef cherche(l, x):\n    a, b = 0, len(l) - 1\n    while a <= b:\n        m = (a + b) // 2\n        if l[m] == x:\n            return m\n        elif l[m] < x:\n            a = m + 1\n        else:\n            b = m - 1\n    return -1\n```"
+  },
+  "bug_memo": {
+   "ok": true,
+   "coupe": false,
+   "reponse": "```python\ndef groupes(mots):\n    res = {}\n    for m in sorted(mots):\n        res.setdefault(len(m), []).append(m)\n    return res\n```\n\n**Corrections apportées :**\n\n1. **Mutable default argument** (`res={}`) → remplacé par un dictionnaire local `res = {}` créé à chaque appel. C'est le bug classique des arguments par défaut mutables en Python : le dictionnaire est évalué une seule fois à la définition de la fonction et partagé entre tous les appels.\n2. **Modification de la liste d'entrée** (`mots.sort()`) → remplacé par `sorted(mots)` qui crée une nouvelle liste triée sans toucher à l'originale.\n3. **Signature simplifiée** : le paramètre `res` disparaît de la signature visible, ne restant que `groupes(mots)`."
+  },
+  "bug_fusion": {
+   "ok": true,
+   "coupe": false,
+   "reponse": "```python\ndef tri(l, cle=lambda x: x):\n    if len(l) < 2:\n        return l\n    m = len(l) // 2\n    a, b = tri(l[:m], cle), tri(l[m:], cle)\n    r = []\n    i = j = 0\n    while i < len(a) and j < len(b):\n        if cle(a[i]) <= cle(b[j]):\n            r.append(a[i]); i += 1\n        else:\n            r.append(b[j]); j += 1\n    r.extend(a[i:])\n    r.extend(b[j:])\n    return r\n```\n\n**Corrections apportées :**\n\n1. **`cle` non transmis aux appels récursifs** : `tri(l[:m])` et `tri(l[m:])` ne passaient pas `cle`, donc les sous-appels utilisaient le défaut `lambda x: x` au lieu de la clé fournie. → Ajout de `cle` dans les deux appels.\n\n2. **Éléments restants non récupérés** : quand l'une des deux listes était épuisée, les éléments restants de l'autre étaient perdus. → Ajout de `r.extend(a[i:])` et `r.extend(b[j:])` après la boucle.\n\n3. **Comparaison stricte `<` au lieu de `<=`** : avec `<`, en cas d'égalité, c'était toujours `b[j]` qui était pris en premier, ce qui rendait le tri non stable. → Changement en `<=` pour que `a[i]` (élément de la moitié gauche) soit pris en priorité en cas d'égalité, garantissant la stabilité."
+  },
+  "sql": {
+   "ok": true,
+   "coupe": false,
+   "reponse": "```sql\nSELECT c.nom, COALESCE(SUM(o.montant), 0) AS total\nFROM clients c\nLEFT JOIN commandes o ON o.client_id = c.id AND o.annee = 2025\nGROUP BY c.id, c.nom\nORDER BY total DESC, c.nom;\n```"
+  },
+  "long_aiguille": {
+   "ok": true,
+   "coupe": false,
+   "reponse": "En cas d'alarme, la note interne indique de composer le code **58-KORRIGAN-04**, puis de prévenir le gardien.\n\nRÉPONSE : 58-KORRIGAN-04"
+  },
+  "long_deux_sauts": {
+   "ok": true,
+   "coupe": false,
+   "reponse": "La note interne indique que la clé du local technique de Gap est confiée à la personne qui a contrôlé l'entrée 112.\n\nEn consultant l'entrée 112 : « le dépôt de Amiens a reçu 87 caisses de vis, contrôle effectué par Quentin. »\n\nLa personne qui a contrôlé l'entrée 112 est Quentin.\n\nRÉPONSE : Quentin"
+  },
+  "long_calcul": {
+   "ok": true,
+   "coupe": false,
+   "reponse": "Entrée 30 : Dax a reçu 41 caisses de câbles.\nEntrée 90 : Colmar a reçu 20 caisses de câbles.\nEntrée 140 : Amiens a reçu 44 caisses de vis.\n\nTotal : 41 + 20 + 44 = 105 caisses.\n\nRÉPONSE : 105"
+  },
+  "outil_vol": {
+   "ok": true,
+   "coupe": false,
+   "reponse": {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+     {
+      "type": "function",
+      "function": {
+       "name": "chercher_vol",
+       "arguments": "{\"depart\":\"Lyon\",\"arrivee\":\"Oslo\",\"date\":\"2027-03-03\",\"passagers\":4}"
+      },
+      "id": "HlHBOdN8jCbo3SjcZ9yYZoW9UIhxo3w4"
+     }
+    ]
+   }
+  },
+  "outil_imbrique": {
+   "ok": true,
+   "coupe": false,
+   "reponse": {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+     {
+      "type": "function",
+      "function": {
+       "name": "reserver_hotel",
+       "arguments": "{\"ville\":\"Porto\",\"nuits\":5,\"options\":{\"petit_dejeuner\": true, \"etage_min\": 3}}"
+      },
+      "id": "2TONLcffpQU5ZVaO7XlKCsxK203NUKEY"
+     }
+    ]
+   }
+  },
+  "outil_parallele": {
+   "ok": true,
+   "coupe": false,
+   "reponse": {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+     {
+      "type": "function",
+      "function": {
+       "name": "meteo",
+       "arguments": "{\"ville\":\"Lille\"}"
+      },
+      "id": "CwXAaeBSDA1uIAgw9Fkafb6bisaSmRG4"
+     },
+     {
+      "type": "function",
+      "function": {
+       "name": "meteo",
+       "arguments": "{\"ville\":\"Bastia\"}"
+      },
+      "id": "vbXZV8h3vPI8lg4k9Wb91d2k3UP08PnV"
+     }
+    ]
+   }
+  },
+  "outil_inutile": {
+   "ok": true,
+   "coupe": false,
+   "reponse": {
+    "role": "assistant",
+    "content": "12 fois 12 = **144**."
+   }
+  },
+  "outil_resultat": {
+   "ok": true,
+   "coupe": false,
+   "reponse": {
+    "role": "assistant",
+    "content": "250 dollars américains valent **213,40 euros** (au taux de change actuel de 0,8536)."
+   }
+  },
+  "conv_mise_a_jour": {
+   "ok": false,
+   "coupe": false,
+   "reponse": "```json\n{\n  \"farine_g\": 1000,\n  \"oeufs\": 5,\n  \"sucre_g\": 100,\n  \"huile_ml\": 80\n}\n```"
+  },
+  "conv_regle": {
+   "ok": true,
+   "coupe": false,
+   "reponse": "BANANE Deux heures et demie correspondent à cent cinquante minutes."
+  }
+ }
+}
