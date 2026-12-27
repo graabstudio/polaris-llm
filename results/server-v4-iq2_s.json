@@ -1,0 +1,84 @@
+{
+ "cmd": [
+  "-c",
+  "8192",
+  "-ts",
+  "19,22",
+  "-md",
+  "models/qwen4-draft/mtp-Qwen4-35B-A3B-Q4_K.gguf",
+  "-devd",
+  "Vulkan0",
+  "--spec-type",
+  "draft-mtp",
+  "--spec-draft-n-max",
+  "2",
+  "--spec-draft-vocab",
+  "models/qwen4-draft/vocab-tete2-65k.json"
+ ],
+ "env": {
+  "GGML_VK_KEEPWARM": "8",
+  "GGML_VK_REPACK": "all",
+  "GGML_VK_SHADER_CACHE": "logs/shader-cache"
+ },
+ "build": "v4",
+ "modele": "qwen4-iq2_s/Qwen4-35B-A3B-UD-IQ2_S-00001-of-00002.gguf",
+ "sensors": {
+  "temp_max": 34,
+  "power_avg_w": 131.5,
+  "clock_min_mhz": 305,
+  "ram_free_min_gb": 16.78
+ },
+ "tests": {
+  "code": {
+   "timings": {
+    "cache_n": 0,
+    "prompt_n": 53,
+    "prompt_ms": 558.731,
+    "prompt_per_token_ms": 10.542094339622642,
+    "prompt_per_second": 94.85781171977212,
+    "predicted_n": 192,
+    "predicted_ms": 3237.326,
+    "predicted_per_token_ms": 16.949350785340314,
+    "predicted_per_second": 58.99930992430172,
+    "draft_n": 163,
+    "draft_n_accepted": 109
+   },
+   "texte": "# Classe `LRUCache` en Python\n\n```python\nfrom collections import OrderedDict\n\n\nclass LRUCache:\n    \"\"\"\n    Cache LRU (Least Recently Used) avec une taille maximale fixe.\n\n    - `get(key)` : retourne la valeur associée à `key`, ou -1 si absente.\n    - `put(key, value)` : insère ou met à jour une entrée.\n                          Si la capacité est dépassée, l'entrée la moins\n                          récemment utilisée est supprimée.\n\n    Chaque accès (lecture ou écriture) marque l'entrée comme « récemment utilisée ».\n    \"\"\"\n\n    def __init__(self, capacity: int):\n        \"\"\"\n        Initialise le cache avec une capacité maximale donnée.\n\n        Args:\n            capacity: Nombre maximum d'entrées que le cache peut contenir.\n                      Doit être strictement positif.\n\n        Raises:\n           ",
+   "acceptation": 0.6687116564417178
+  },
+  "prose": {
+   "timings": {
+    "cache_n": 0,
+    "prompt_n": 48,
+    "prompt_ms": 462.657,
+    "prompt_per_token_ms": 9.6386875,
+    "prompt_per_second": 103.74856535186976,
+    "predicted_n": 192,
+    "predicted_ms": 3298.226,
+    "predicted_per_token_ms": 17.268198952879583,
+    "predicted_per_second": 57.90991884728336,
+    "draft_n": 168,
+    "draft_n_accepted": 107
+   },
+   "texte": "# Pourquoi le ciel est bleu et les couchers de soleil rouges\n\n## La lumière du soleil et l'atmosphère\n\nLa lumière que nous émet le soleil est en réalité un mélange de toutes les couleurs du spectre visible — du violet, du bleu, du vert, du jaune, jusqu'au rouge. Chaque couleur correspond à une longueur d'onde différente : les bleus et les violets ont des longueurs d'onde courtes, tandis que les rouges et les oranges ont des longueurs d'onde plus longues. Lorsque cette lumière traverse l'atmosphère terrestre, elle rencontre des molecules de gaz (principalement l'azote et l'oxygène) ainsi que de très petites particules en suspension.\n\n## La diffusion de Rayleigh : le secret du ciel bleu\n\nLe phénomène qui explique la couleur bleue du ciel s'appelle la **diffusion de Rayleigh**, du nom du physicien britannique",
+   "acceptation": 0.6369047619047619
+  },
+  "json": {
+   "timings": {
+    "cache_n": 0,
+    "prompt_n": 48,
+    "prompt_ms": 457.481,
+    "prompt_per_token_ms": 9.530854166666666,
+    "prompt_per_second": 104.92239021948453,
+    "predicted_n": 192,
+    "predicted_ms": 2654.949,
+    "predicted_per_token_ms": 13.900256544502618,
+    "predicted_per_second": 71.94111826630191,
+    "draft_n": 133,
+    "draft_n_accepted": 124
+   },
+   "texte": "```json\n[\n  {\n    \"nom\": \"Paris\",\n    \"region\": \"Île-de-France\",\n    \"population\": 2102650,\n    \"code_postal\": \"75001\"\n  },\n  {\n    \"nom\": \"Marseille\",\n    \"region\": \"Provence-Alpes-Côte d'Azur\",\n    \"population\": 861636,\n    \"code_postal\": \"13001\"\n  },\n  {\n    \"nom\": \"Lyon\",\n    \"region\": \"Auvergne-Rhône-Alpes\",\n    \"population\": 513275,\n    \"code_postal\": \"69001\"\n  },\n  {\n    \"nom\": \"Toulouse\",\n    \"region\": \"Occ",
+   "acceptation": 0.9323308270676691
+  }
+ }
+}

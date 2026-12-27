@@ -1562,7 +1562,7 @@ index f057b15..8b64c1f 100644
  // Compile a recipe with an optional epilogue. The SPIR-V or error is valid during the callback.
  extern "C" GGML_VK_SHADERC_API void ggml_vk_compile_shader_variant(size_t size, const char * data, bool optimize, const char * epilogue,
 diff --git a/ggml/src/ggml-vulkan/ggml-vulkan-types.h b/ggml/src/ggml-vulkan/ggml-vulkan-types.h
-index 3a4df11..681ca14 100644
+index 3a4df11..4efbb82 100644
 --- a/ggml/src/ggml-vulkan/ggml-vulkan-types.h
 +++ b/ggml/src/ggml-vulkan/ggml-vulkan-types.h
 @@ -208,6 +208,25 @@ struct vk_moe_vec_key {
@@ -1663,8 +1663,17 @@ index 3a4df11..681ca14 100644
      vk::Fence fence, almost_ready_fence;
      bool submit_pending {};
      bool almost_ready_fence_pending {};
+@@ -1604,6 +1652,8 @@ struct ggml_backend_vk_context {
+     // number of additional consecutive nodes that are being fused with the
+     // node currently being processed
+     int num_additional_fused_ops {};
++    // the CPY that stores the state of the current GATED_DELTA_NET, which writes it itself (ggml_vk_find_gdn_store)
++    const ggml_tensor * gdn_store {};
+     // the generated epilogue fused into the current node, or nullptr. num_additional_fused_ops then
+     // counts its nodes, so the code for hand-written fusions must check this first.
+     vk_epilogue * epilogue {};
 diff --git a/ggml/src/ggml-vulkan/ggml-vulkan.cpp b/ggml/src/ggml-vulkan/ggml-vulkan.cpp
-index e9bce60..d554bba 100644
+index e9bce60..d9ebeb7 100644
 --- a/ggml/src/ggml-vulkan/ggml-vulkan.cpp
 +++ b/ggml/src/ggml-vulkan/ggml-vulkan.cpp
 @@ -1,6 +1,10 @@
@@ -2095,6 +2104,15 @@ index e9bce60..d554bba 100644
      }
  
      {
+@@ -5045,7 +5260,7 @@ void ggml_vk_load_shaders(vk_device& device, vk_pipeline requested) {
+                 for (uint32_t rep = 0; rep < 2; rep++) {
+                     const std::string name = std::string(gdn_names[si][kda]) + (rep ? "_rep" : "");
+                     ggml_vk_create_pipeline(device, device->pipeline_gated_delta_net[si][kda][rep],
+-                        name.c_str(), gdn_len, gdn_data, "main", 11, sizeof(vk_op_gated_delta_net_push_constants),
++                        name.c_str(), gdn_len, gdn_data, "main", 12, sizeof(vk_op_gated_delta_net_push_constants),
+                         wg_denoms, {S_V, kda, gdn_subgroup_size, lanes_per_column, uint32_t(gdn_packed_rows), rep}, 1, true, use_subgroup_ops, gdn_subgroup_size);
+                 }
+             }
 @@ -5159,7 +5374,7 @@ void ggml_vk_load_shaders(vk_device& device, vk_pipeline requested) {
          const char * data = nullptr;
          GGML_ASSERT(ggml_vk_moe_vec_shader(device, type, len, data));
@@ -2580,7 +2598,58 @@ index e9bce60..d554bba 100644
      const uint32_t n_tiles_t  = CEIL_DIV(n_tokens, 8);
  
      // q, w and dst are f32 and m is f16, so their strides are passed in elements;
-@@ -17115,6 +17478,7 @@ void ggml_vk_cleanup(ggml_backend_vk_context * ctx) {
+@@ -14326,9 +14689,13 @@ void ggml_vk_gated_delta_net(ggml_backend_vk_context * ctx, vk_context& subctx,
+     const uint32_t neq1 = (uint32_t)src_q->ne[1];
+     const uint32_t rq3  = (uint32_t)(src_v->ne[3] / src_q->ne[3]);
+ 
++    // the state goes after the output in dst, or to the start of the tensor that stores it
++    const ggml_tensor * store = ctx->gdn_store;
++    GGML_ASSERT(!store || !use_cm);
++
+     const float scale = 1.0f / sqrtf((float)S_v);
+     const vk_op_gated_delta_net_push_constants pc = {
+-        H, n_tokens, n_seqs, s_off,
++        H, n_tokens, n_seqs, store ? 0u : s_off,
+         sq1, sq2, sq3,
+         sk1, sk2, sk3,
+         sv1, sv2, sv3,
+@@ -14364,6 +14731,11 @@ void ggml_vk_gated_delta_net(ggml_backend_vk_context * ctx, vk_context& subctx,
+         ggml_vk_dispatch_pipeline(ctx, subctx, pipeline,
+             {src_buf[0], src_buf[1], src_buf[2], src_buf[3], src_buf[4], src_buf[5], dst_buf},
+             pc, groups);
++    } else if (!use_cm) {
++        ggml_vk_dispatch_pipeline(ctx, subctx, pipeline,
++            {src_buf[0], src_buf[1], src_buf[2], src_buf[3], src_buf[4], src_buf[5], dst_buf,
++             src_buf[6], src_buf[7], src_buf[8], src_buf[9], store ? ggml_vk_tensor_subbuffer(ctx, store) : dst_buf},
++            pc, groups);
+     } else {
+         ggml_vk_dispatch_pipeline(ctx, subctx, pipeline,
+             {src_buf[0], src_buf[1], src_buf[2], src_buf[3], src_buf[4], src_buf[5], dst_buf,
+@@ -16440,6 +16812,10 @@ bool ggml_vk_build_graph(ggml_backend_vk_context * ctx, ggml_cgraph * cgraph, in
+         // the written/read lists. Source nodes are only checked against the written list.
+         // For all fused ops, check if the destination node or any of the source
+         // nodes require synchronization.
++        if (ctx->gdn_store) {
++            need_sync = ggml_vk_overlaps_unsynced(ctx->gdn_store, ctx->unsynced_nodes_read) ||
++                        ggml_vk_overlaps_unsynced(ctx->gdn_store, ctx->unsynced_nodes_written);
++        }
+         for (int32_t i = 0; i < ctx->num_additional_fused_ops + 1 && !need_sync; ++i) {
+             const ggml_tensor *cur_node = cgraph->nodes[node_idx + i];
+             // If the node actually writes to memory, then check if it needs to sync
+@@ -16480,6 +16856,12 @@ bool ggml_vk_build_graph(ggml_backend_vk_context * ctx, ggml_cgraph * cgraph, in
+         }
+         // Add all fused nodes to the unsynchronized lists.
+         const bool expensive = ggml_vk_get_node_flops(node) > 0;
++        if (ctx->gdn_store) {
++            ctx->unsynced_nodes_written.push_back(ctx->gdn_store);
++            if (expensive) {
++                ctx->unsynced_nodes_written_expensive.push_back(ctx->gdn_store);
++            }
++        }
+         for (int32_t i = 0; i < ctx->num_additional_fused_ops + 1; ++i) {
+             const ggml_tensor *cur_node = cgraph->nodes[node_idx + i];
+             // Multiple outputs could be written, e.g. in topk_moe. Add them all to the list.
+@@ -17115,6 +17497,7 @@ void ggml_vk_cleanup(ggml_backend_vk_context * ctx) {
      }
      // discard any unsubmitted command buffers
      ctx->compute_ctx.reset();
@@ -2588,7 +2657,7 @@ index e9bce60..d554bba 100644
      // wait for any pending command buffers to finish
      ggml_vk_synchronize(ctx);
  
-@@ -17125,6 +17489,7 @@ void ggml_vk_cleanup(ggml_backend_vk_context * ctx) {
+@@ -17125,6 +17508,7 @@ void ggml_vk_cleanup(ggml_backend_vk_context * ctx) {
      ggml_vk_destroy_buffer(ctx->prealloc_split_k);
      ggml_vk_destroy_buffer(ctx->prealloc_add_rms_partials);
      ggml_vk_destroy_buffer(ctx->sync_staging);
@@ -2596,7 +2665,7 @@ index e9bce60..d554bba 100644
  
      ctx->prealloc_y_last_pipeline_used = nullptr;
      ctx->prealloc_y_last_tensor_used = nullptr;
-@@ -17492,6 +17857,19 @@ static ggml_backend_buffer_type_t ggml_backend_vk_get_default_buffer_type(ggml_b
+@@ -17492,6 +17876,19 @@ static ggml_backend_buffer_type_t ggml_backend_vk_get_default_buffer_type(ggml_b
      return &ctx->device->buffer_type;
  }
  
@@ -2616,7 +2685,7 @@ index e9bce60..d554bba 100644
  static void ggml_backend_vk_set_tensor_2d_async(ggml_backend_t backend, ggml_tensor * tensor, const void * data, size_t offset,
                                                  size_t size, size_t n_copies, size_t stride_tensor, size_t stride_data) {
      VK_LOG_DEBUG("ggml_backend_vk_set_tensor_2d_async(" << size << ", " << n_copies << ")");
-@@ -17552,6 +17930,23 @@ static void ggml_backend_vk_set_tensor_2d_async(ggml_backend_t backend, ggml_ten
+@@ -17552,6 +17949,23 @@ static void ggml_backend_vk_set_tensor_2d_async(ggml_backend_t backend, ggml_ten
  
  static void ggml_backend_vk_set_tensor_async(ggml_backend_t backend, ggml_tensor * tensor, const void * data, size_t offset, size_t size) {
      VK_LOG_DEBUG("ggml_backend_vk_set_tensor_async(" << size << ")");
@@ -2640,7 +2709,7 @@ index e9bce60..d554bba 100644
      ggml_backend_vk_set_tensor_2d_async(backend, tensor, data, offset, size, 1, size, size);
  }
  
-@@ -17575,34 +17970,48 @@ static void ggml_backend_vk_get_tensor_2d_async(ggml_backend_t backend, const gg
+@@ -17575,34 +17989,48 @@ static void ggml_backend_vk_get_tensor_2d_async(ggml_backend_t backend, const gg
      bool ret = ggml_vk_buffer_read_2d_async(compute_ctx, buf, src_offset, data, stride_tensor, stride_data, size, n_copies);
  
      if (!ret) {
@@ -2698,7 +2767,7 @@ index e9bce60..d554bba 100644
      }
  }
  
-@@ -17757,6 +18166,13 @@ void ggml_vk_synchronize(ggml_backend_vk_context * ctx) {
+@@ -17757,6 +18185,13 @@ void ggml_vk_synchronize(ggml_backend_vk_context * ctx) {
          }
          ctx->compute_ctx.reset();
      }
@@ -2712,7 +2781,7 @@ index e9bce60..d554bba 100644
  }
  
  static void ggml_backend_vk_synchronize(ggml_backend_t backend) {
-@@ -17855,6 +18271,9 @@ bool ggml_vk_can_fuse(const ggml_backend_vk_context * ctx, const struct ggml_cgr
+@@ -17855,6 +18290,9 @@ bool ggml_vk_can_fuse(const ggml_backend_vk_context * ctx, const struct ggml_cgr
          (base->op == GGML_OP_MUL_MAT_ID && base->src[3] != nullptr)) {
          return false;
      }
@@ -2722,7 +2791,89 @@ index e9bce60..d554bba 100644
  
      if ((ops.size() == 2 || ops.size() == 3 || ops.size() == 4) &&
          ops.begin()[0] == GGML_OP_RMS_NORM && ops.begin()[1] == GGML_OP_MUL) {
-@@ -18762,7 +19181,161 @@ static bool ggml_vk_graph_replay(ggml_backend_vk_context * ctx, vk_cached_graph
+@@ -18343,6 +18781,81 @@ bool ggml_vk_can_fuse_topk_qsa(ggml_backend_vk_context * ctx, const struct ggml_
+     return true;
+ }
+ 
++// Recurrent layers copy the new state of a GATED_DELTA_NET to the cache. Returns that CPY if the operation can write to the
++// cache itself. ggml_vk_graph_optimize can move other nodes between the two, so they don't have to be adjacent.
++static const ggml_tensor * ggml_vk_find_gdn_store(ggml_backend_vk_context * ctx, const struct ggml_cgraph * cgraph, int node_idx, int last_node) {
++    static const bool disabled = getenv("GGML_VK_DISABLE_GDN_STORE") != nullptr;
++    const ggml_tensor * gdn = cgraph->nodes[node_idx];
++    if (disabled || gdn->op != GGML_OP_GATED_DELTA_NET || ggml_get_op_params_i32(gdn, 0) != 1 || !gdn->buffer ||
++        ggml_node_get_use_count(cgraph, node_idx) != 2) {
++        return nullptr;
++    }
++    for (int r = 0; r < 2; ++r) {
++        if (ctx->device->pipeline_gated_delta_net_cm[r] || ctx->device->pipeline_gated_delta_net_cm_v32[r] || ctx->device->pipeline_gated_delta_net_cm_v128[r]) {
++            return nullptr;
++        }
++    }
++    const ggml_tensor * v = gdn->src[2];
++    const size_t state_offs = ggml_nelements(v) * sizeof(float);
++    const size_t state_size = ggml_nbytes(gdn->src[5]);
++
++    // the two uses are a view of the output and a view of the whole state
++    const ggml_tensor * state = nullptr;
++    const ggml_tensor * out = nullptr;
++    const int end = std::min(last_node, node_idx + 100);
++    for (int k = node_idx + 1; k < end; ++k) {
++        const ggml_tensor * n = cgraph->nodes[k];
++        if (n->op == GGML_OP_VIEW && n->src[0] == gdn) {
++            if (n->view_offs == state_offs && ggml_nbytes(n) == state_size && ggml_is_contiguous(n) && ggml_node_get_use_count(cgraph, k) == 1) {
++                state = n;
++            } else if (n->view_offs + ggml_nbytes(n) <= state_offs) {
++                out = n;
++            } else {
++                return nullptr;
++            }
++            continue;
++        }
++        if (state && n->op == GGML_OP_CPY && n->src[0] == state) {
++            if (!out) {
++                // the output can be used later than the state
++                for (int j = k + 1; j < end && !out; ++j) {
++                    const ggml_tensor * o = cgraph->nodes[j];
++                    if (o->op == GGML_OP_VIEW && o->src[0] == gdn && o->view_offs + ggml_nbytes(o) <= state_offs) {
++                        out = o;
++                    }
++                }
++            }
++            if (!out || n->type != GGML_TYPE_F32 || state->type != GGML_TYPE_F32 || !ggml_is_contiguous(n) || ggml_nbytes(n) != state_size ||
++                !n->buffer || !ggml_backend_buffer_is_vk(n->buffer) || get_misalign_bytes(ctx, n) != 0 ||
++                (n->flags & GGML_TENSOR_FLAG_COMPUTE) == 0 || (n->flags & GGML_TENSOR_FLAG_OUTPUT) || (state->flags & GGML_TENSOR_FLAG_OUTPUT)) {
++                return nullptr;
++            }
++            // The state is stored earlier than in the graph: nothing in between can use that memory.
++            for (int j = node_idx; j < k; ++j) {
++                const ggml_tensor * o = cgraph->nodes[j];
++                if (ggml_op_is_empty(o->op) || ggml_is_empty(o)) {
++                    continue;
++                }
++                if (ggml_vk_tensors_overlap(o, n, false)) {
++                    return nullptr;
++                }
++                for (uint32_t s = 0; s < GGML_MAX_SRC; ++s) {
++                    const ggml_tensor * src = o->src[s];
++                    if (!src || !src->buffer || !ggml_backend_buffer_is_vk(src->buffer)) {
++                        continue;
++                    }
++                    // the old state can be in the same place
++                    if (ggml_vk_tensors_overlap(src, n, j == node_idx && s == 5)) {
++                        return nullptr;
++                    }
++                }
++            }
++            return n;
++        }
++    }
++    return nullptr;
++}
++
+ bool ggml_vk_can_fuse_rope_set_rows(ggml_backend_vk_context * ctx, const struct ggml_cgraph * cgraph,
+                                            int node_idx) {
+     const ggml_tensor *rope = cgraph->nodes[node_idx + 0];
+@@ -18762,7 +19275,161 @@ static bool ggml_vk_graph_replay(ggml_backend_vk_context * ctx, vk_cached_graph
      return true;
  }
  
@@ -2884,7 +3035,7 @@ index e9bce60..d554bba 100644
      VK_LOG_DEBUG("ggml_backend_vk_graph_compute(" << cgraph->n_nodes << " nodes)");
      ggml_backend_vk_context * ctx = (ggml_backend_vk_context *)backend->context;
  
-@@ -18802,7 +19375,9 @@ static ggml_status ggml_backend_vk_graph_compute(ggml_backend_t backend, ggml_cg
+@@ -18802,7 +19469,9 @@ static ggml_status ggml_backend_vk_graph_compute(ggml_backend_t backend, ggml_cg
          }
      }
  
@@ -2894,7 +3045,45 @@ index e9bce60..d554bba 100644
          if (!ctx->device->support_async) {
              ggml_vk_synchronize(ctx);
          }
-@@ -19377,6 +19952,7 @@ static ggml_status ggml_backend_vk_graph_compute(ggml_backend_t backend, ggml_cg
+@@ -18949,7 +19618,15 @@ static ggml_status ggml_backend_vk_graph_compute(ggml_backend_t backend, ggml_cg
+         submit_count++;
+     };
+ 
++    std::vector<const ggml_tensor *> gdn_stores; // CPY nodes that an earlier GATED_DELTA_NET has done
+     for (int i = 0; i < cgraph->n_nodes; i++) {
++        if (!gdn_stores.empty()) {
++            const auto it = std::find(gdn_stores.begin(), gdn_stores.end(), cgraph->nodes[i]);
++            if (it != gdn_stores.end()) {
++                gdn_stores.erase(it);
++                continue;
++            }
++        }
+         if (first_node_in_batch) {
+             submit_node_idx = i;
+         }
+@@ -18986,7 +19663,13 @@ static ggml_status ggml_backend_vk_graph_compute(ggml_backend_t backend, ggml_cg
+         ctx->fused_moe = VK_MOE_NONE;
+         const char *fusion_string {};
+         ctx->epilogue = nullptr;
++        ctx->gdn_store = nullptr;
+         if (!ctx->device->disable_fusion) {
++            ctx->gdn_store = ggml_vk_find_gdn_store(ctx, cgraph, i, last_node);
++            if (ctx->gdn_store) {
++                gdn_stores.push_back(ctx->gdn_store);
++                fusion_string = "GDN_STORE";
++            }
+             vk_moe_fusion moe = VK_MOE_NONE;
+             vk_moe_down_sum moe_ds;
+             const int moe_n = ggml_vk_moe_pattern(cgraph, i, moe, moe_ds);
+@@ -19310,6 +19993,7 @@ static ggml_status ggml_backend_vk_graph_compute(ggml_backend_t backend, ggml_cg
+         i += ctx->num_additional_fused_ops;
+         ctx->num_additional_fused_ops = 0;
+         ctx->epilogue = nullptr;
++        ctx->gdn_store = nullptr;
+         ctx->fused_ops_write_mask = 0;
+         ctx->fused_moe = VK_MOE_NONE;
+     }
+@@ -19377,6 +20061,7 @@ static ggml_status ggml_backend_vk_graph_compute(ggml_backend_t backend, ggml_cg
          }
      }
  
@@ -2902,7 +3091,7 @@ index e9bce60..d554bba 100644
      if (!ctx->device->support_async) {
          ggml_vk_synchronize(ctx);
      }
-@@ -19840,6 +20416,11 @@ static void ggml_backend_vk_event_record(ggml_backend_t backend, ggml_backend_ev
+@@ -19840,6 +20525,11 @@ static void ggml_backend_vk_event_record(ggml_backend_t backend, ggml_backend_ev
      ggml_backend_vk_context * ctx = (ggml_backend_vk_context *)backend->context;
      vk_event *vkev = (vk_event *)event->context;
  
@@ -2914,7 +3103,7 @@ index e9bce60..d554bba 100644
      ggml_vk_submit_transfer_ctx(ctx);
  
      vk_context compute_ctx = ggml_vk_get_compute_ctx(ctx);
-@@ -20106,6 +20687,8 @@ static void ggml_backend_vk_device_get_props(ggml_backend_dev_t dev, struct ggml
+@@ -20106,6 +20796,8 @@ static void ggml_backend_vk_device_get_props(ggml_backend_dev_t dev, struct ggml
          /* .events                = */ true,
          /* .mmap_support          = */ !ctx->is_integrated_gpu,
          /* .fast_async_host_input = */ false,
@@ -2923,7 +3112,7 @@ index e9bce60..d554bba 100644
      };
  }
  
-@@ -20150,6 +20733,10 @@ static bool ggml_backend_vk_device_supports_op(ggml_backend_dev_t dev, const ggm
+@@ -20150,6 +20842,10 @@ static bool ggml_backend_vk_device_supports_op(ggml_backend_dev_t dev, const ggm
      if (!non_compute && !tensor_size_supported(ggml_nbytes(op))) {
          return false;
      }
@@ -2934,7 +3123,7 @@ index e9bce60..d554bba 100644
  
      switch (op->op) {
          case GGML_OP_UNARY:
-@@ -20891,8 +21478,14 @@ static bool ggml_backend_vk_device_supports_op(ggml_backend_dev_t dev, const ggm
+@@ -20891,8 +21587,14 @@ static bool ggml_backend_vk_device_supports_op(ggml_backend_dev_t dev, const ggm
      UNUSED(dev);
  }
  
@@ -2950,7 +3139,7 @@ index e9bce60..d554bba 100644
          return false;
      }
  
-@@ -21082,6 +21675,10 @@ static void * ggml_backend_vk_reg_get_proc_address(ggml_backend_reg_t reg, const
+@@ -21082,6 +21784,10 @@ static void * ggml_backend_vk_reg_get_proc_address(ggml_backend_reg_t reg, const
      if (strcmp(name, "ggml_backend_get_features") == 0) {
          return (void *) ggml_backend_vk_get_features;
      }
@@ -2961,7 +3150,7 @@ index e9bce60..d554bba 100644
  #if !defined(_WIN32)
      if (strcmp(name, "ggml_backend_comm_init") == 0) {
          return (void *) ggml_backend_vk_comm_init;
-@@ -21326,6 +21923,7 @@ void vk_queue_handle_unsynchronized::submit(vk::ArrayProxy<const vk::SubmitInfo>
+@@ -21326,6 +22032,7 @@ void vk_queue_handle_unsynchronized::submit(vk::ArrayProxy<const vk::SubmitInfo>
  }
  
  vk_device_struct::~vk_device_struct() {
@@ -2969,7 +3158,7 @@ index e9bce60..d554bba 100644
      // the build failed before the device was created, nothing to destroy
      if (!device) {
          return;
-@@ -21427,6 +22025,9 @@ std::string vk_perf_logger::get_node_fusion_name(const ggml_tensor * node, const
+@@ -21427,6 +22134,9 @@ std::string vk_perf_logger::get_node_fusion_name(const ggml_tensor * node, const
          }
          name += " ";
          name += ggml_type_name(node->src[0]->type);
@@ -3007,6 +3196,48 @@ index d7a9804..f13e4f3 100644
  }
  
  #if defined(ACC_F16)
+diff --git a/ggml/src/ggml-vulkan/vulkan-shaders/gated_delta_net.comp b/ggml/src/ggml-vulkan/vulkan-shaders/gated_delta_net.comp
+index 75c32a0..bc9c1c6 100644
+--- a/ggml/src/ggml-vulkan/vulkan-shaders/gated_delta_net.comp
++++ b/ggml/src/ggml-vulkan/vulkan-shaders/gated_delta_net.comp
+@@ -63,6 +63,10 @@ layout(binding = 8)  readonly buffer PVBuf    { FLOAT_TYPE data_pv[];    };
+ layout(binding = 9)  readonly buffer PGBBuf   { FLOAT_TYPE data_pgb[];   };
+ layout(binding = 10) readonly buffer NRepBuf  { int        data_n_rep[]; };
+ 
++// the new state: dst, or the cache that a CPY would copy it to. That can be the memory of StateBuf: a lane only writes the
++// values that it has read.
++layout(binding = 11)          buffer StateOut { FLOAT_TYPE data_state_out[]; };
++
+ #if !USE_SUBGROUP_ADD && !USE_SUBGROUP_CLUSTERED
+ shared FLOAT_TYPE temp[SUBGROUP_SIZE];
+ 
+@@ -178,7 +182,7 @@ void main() {
+ 
+         if (keep != 0) {
+             [[unroll]] for (uint r = 0; r < ROWS_PER_LANE; r++) {
+-                data_dst[s_off + state_out_base + col * S_V + row_index(r, lane)] = s_shard[r];
++                data_state_out[s_off + state_out_base + col * S_V + row_index(r, lane)] = s_shard[r];
+             }
+         }
+     }
+@@ -245,7 +249,7 @@ void main() {
+             if (target_slot >= 0 && target_slot < int(K)) {
+                 const uint slot_base = s_off + uint(target_slot) * state_size_per_snap + state_out_base;
+                 [[unroll]] for (uint r = 0; r < ROWS_PER_LANE; r++) {
+-                    data_dst[slot_base + col * S_V + row_index(r, lane)] = s_shard[r];
++                    data_state_out[slot_base + col * S_V + row_index(r, lane)] = s_shard[r];
+                 }
+             }
+         }
+@@ -254,7 +258,7 @@ void main() {
+     // replay with keep: the state output is the state after the replay
+     if (K == 1u && !(REPLAY != 0 && keep != 0)) {
+         [[unroll]] for (uint r = 0; r < ROWS_PER_LANE; r++) {
+-            data_dst[s_off + state_out_base + col * S_V + row_index(r, lane)] = s_shard[r];
++            data_state_out[s_off + state_out_base + col * S_V + row_index(r, lane)] = s_shard[r];
+         }
+     }
+ }
 diff --git a/ggml/src/ggml-vulkan/vulkan-shaders/lightning_indexer.comp b/ggml/src/ggml-vulkan/vulkan-shaders/lightning_indexer.comp
 index df9536e..cf24c61 100644
 --- a/ggml/src/ggml-vulkan/vulkan-shaders/lightning_indexer.comp
@@ -3180,10 +3411,10 @@ index a4aa6d5..563272f 100644
      }
 diff --git a/ggml/src/ggml-vulkan/vulkan-shaders/mul_mat_vec_cols.comp b/ggml/src/ggml-vulkan/vulkan-shaders/mul_mat_vec_cols.comp
 new file mode 100644
-index 0000000..6196b73
+index 0000000..f323255
 --- /dev/null
 +++ b/ggml/src/ggml-vulkan/vulkan-shaders/mul_mat_vec_cols.comp
-@@ -0,0 +1,413 @@
+@@ -0,0 +1,426 @@
 +#version 450
 +
 +// Matrix multiplication with a few columns per workgroup, for GCN. NSG subgroups with NUM_ROWS * RG rows each share one copy
@@ -3214,11 +3445,6 @@ index 0000000..6196b73
 +// Every lane loads some of B for the workgroup: element e of a step is for lane e % SG and column e / SG.
 +const uint B_LOADS = (NUM_COLS * SG + BLOCK_SIZE - 1) / BLOCK_SIZE;
 +const uint B_STRIDE = B_LOADS * BLOCK_SIZE;
-+
-+// Two steps of B, then the sums of each quad for the reduction.
-+const uint SHMEM_B = 2 * B_STRIDE;
-+const uint SHMEM_SUMS = NSG * SUMS_STRIDE / 4;
-+shared vec4 shmem[SHMEM_B > SHMEM_SUMS ? SHMEM_B : SHMEM_SUMS];
 +
 +layout (binding = 0) readonly buffer A_U32 {uint data_a_u32[];};
 +layout (binding = 0) readonly buffer A_U32V4 {uvec4 data_a_u32v4[];};
@@ -3448,6 +3674,17 @@ index 0000000..6196b73
 +}
 +#endif
 +
++// The lanes wait for B once per batch of BATCH steps, and shared memory has two batches: with one step per batch, a small M spends
++// most of its time waiting. Shared memory is 32 KB on GCN, 1024 vec4 per batch.
++const uint MAX_BATCH = B_STRIDE <= 256 ? 4 : (B_STRIDE <= 512 ? 2 : 1);
++const uint BATCH = MAX_BATCH < K_GROUPS / 2 ? MAX_BATCH : K_GROUPS / 2;
++const uint NUM_BATCHES = K_GROUPS / BATCH; // even
++
++// Two batches of B, then the sums of each quad for the reduction.
++const uint SHMEM_B = 2 * BATCH * B_STRIDE;
++const uint SHMEM_SUMS = NSG * SUMS_STRIDE / 4;
++shared vec4 shmem[SHMEM_B > SHMEM_SUMS ? SHMEM_B : SHMEM_SUMS];
++
 +uint valid_cols; // the columns of this workgroup, at most NUM_COLS
 +uint b_col[B_LOADS]; // the lane's columns of B
 +uint b_pos[B_LOADS]; // where the lane loads step 0 of the iteration
@@ -3456,9 +3693,11 @@ index 0000000..6196b73
 +    return load_b_vec4(idx);
 +}
 +
-+void load_b_step(const uint slot, const uint g) {
-+    [[unroll]] for (uint l = 0; l < B_LOADS; ++l) {
-+        shmem[slot * B_STRIDE + l * BLOCK_SIZE + gl_LocalInvocationIndex] = load_b(b_pos[l] + y_step(g) / 4);
++void load_b_batch(const uint batch) {
++    [[unroll]] for (uint i = 0; i < BATCH; ++i) {
++        [[unroll]] for (uint l = 0; l < B_LOADS; ++l) {
++            shmem[((batch % 2) * BATCH + i) * B_STRIDE + l * BLOCK_SIZE + gl_LocalInvocationIndex] = load_b(b_pos[l] + y_step(batch * BATCH + i) / 4);
++        }
 +    }
 +}
 +
@@ -3471,26 +3710,31 @@ index 0000000..6196b73
 +    }
 +}
 +
-+// The compiler doesn't unroll loops with barriers, so this is a function that is called for each step. After inlining, every index
++// The compiler doesn't unroll loops with barriers, so this is a function that is called for each batch. After inlining, every index
 +// of a private array is a constant.
-+void run_step(const uint g, const uint it, const uint num_it, const uint block_mask, const uint num_blocks) {
++void run_batch(const uint batch, const uint it, const uint num_it, const uint block_mask, const uint num_blocks) {
++    if (batch >= NUM_BATCHES) {
++        return;
++    }
 +    const uint lane = gl_SubgroupInvocationID;
-+    // Load the next step of B while the lanes work on this one.
-+    if (g + 1 < K_GROUPS) {
-+        load_b_step((g + 1) % 2, g + 1);
++    // Load the next batch of B while the lanes work on this one.
++    if (batch + 1 < NUM_BATCHES) {
++        load_b_batch(batch + 1);
 +    } else if (it + 1 < num_it) {
 +        begin_b(it + 1, block_mask, num_blocks);
-+        load_b_step(0, 0);
++        load_b_batch(0);
 +    }
 +
-+    vec4 q[NUM_ROWS];
-+    [[unroll]] for (uint n = 0; n < NUM_ROWS; ++n) {
-+        q[n] = get_values(lane % K_LANES, g, n);
-+    }
-+    [[unroll]] for (uint j = 0; j < NUM_COLS; ++j) {
-+        const vec4 b = shmem[(g % 2) * B_STRIDE + j * SG + lane];
++    [[unroll]] for (uint i = 0; i < BATCH; ++i) {
++        vec4 q[NUM_ROWS];
 +        [[unroll]] for (uint n = 0; n < NUM_ROWS; ++n) {
-+            temp[j][n] = b.x * q[n].x + (b.y * q[n].y + (b.z * q[n].z + (b.w * q[n].w + temp[j][n])));
++            q[n] = get_values(lane % K_LANES, batch * BATCH + i, n);
++        }
++        [[unroll]] for (uint j = 0; j < NUM_COLS; ++j) {
++            const vec4 b = shmem[((batch % 2) * BATCH + i) * B_STRIDE + j * SG + lane];
++            [[unroll]] for (uint n = 0; n < NUM_ROWS; ++n) {
++                temp[j][n] = b.x * q[n].x + (b.y * q[n].y + (b.z * q[n].z + (b.w * q[n].w + temp[j][n])));
++            }
 +        }
 +    }
 +    barrier();
@@ -3554,7 +3798,7 @@ index 0000000..6196b73
 +    }
 +
 +    begin_b(0, block_mask, num_blocks);
-+    load_b_step(0, 0);
++    load_b_batch(0);
 +    barrier();
 +
 +    for (uint it = 0; it < num_it; ++it) {
@@ -3563,17 +3807,17 @@ index 0000000..6196b73
 +            const uint ib = a_offset + min(lane_row + n, num_rows - 1) * num_blocks + min(i, num_blocks - 1);
 +            begin_block(ib, itid, n, i < num_blocks);
 +        }
-+        run_step(0, it, num_it, block_mask, num_blocks);
-+        run_step(1, it, num_it, block_mask, num_blocks);
++        run_batch(0, it, num_it, block_mask, num_blocks);
++        run_batch(1, it, num_it, block_mask, num_blocks);
 +#if K_GROUPS > 2
-+        run_step(2, it, num_it, block_mask, num_blocks);
-+        run_step(3, it, num_it, block_mask, num_blocks);
++        run_batch(2, it, num_it, block_mask, num_blocks);
++        run_batch(3, it, num_it, block_mask, num_blocks);
 +#endif
 +#if K_GROUPS > 4
-+        run_step(4, it, num_it, block_mask, num_blocks);
-+        run_step(5, it, num_it, block_mask, num_blocks);
-+        run_step(6, it, num_it, block_mask, num_blocks);
-+        run_step(7, it, num_it, block_mask, num_blocks);
++        run_batch(4, it, num_it, block_mask, num_blocks);
++        run_batch(5, it, num_it, block_mask, num_blocks);
++        run_batch(6, it, num_it, block_mask, num_blocks);
++        run_batch(7, it, num_it, block_mask, num_blocks);
 +#endif
 +    }
 +
@@ -6569,6 +6813,147 @@ index ae0b65d..ee00213 100644
      //
      // sampling (backend sampling)
      //
+diff --git a/src/llama-memory-hybrid-idx.cpp b/src/llama-memory-hybrid-idx.cpp
+index 0e26705..4dfed2b 100644
+--- a/src/llama-memory-hybrid-idx.cpp
++++ b/src/llama-memory-hybrid-idx.cpp
+@@ -819,6 +819,37 @@ uint32_t llama_memory_hybrid_idx_context::get_n_kpool() const {
+     return kpool_pad(kpool_cur().n_pool_ub);
+ }
+ 
++void llama_memory_hybrid_idx_context::set_input_kpool_prefix_mask(ggml_tensor * mask, const llama_ubatch * ubatch) const {
++    GGML_ASSERT(mem->get_kpool_by_order() && ggml_backend_buffer_is_host(mask->buffer));
++    const auto & sinfo = sinfos_kpool[i_cur];
++    const auto & layout = mem->kpool_layout_get();
++    const uint32_t n_tps = sinfo.size();
++
++    const auto fill = [&](auto * data) {
++        using T = std::remove_pointer_t<decltype(data)>;
++        const T keep = llama_cast<T>(0.0f);
++        const T drop = llama_cast<T>(-INFINITY);
++
++        for (uint32_t i = 0; i < ubatch->n_tokens; ++i) {
++            const auto & cells = layout.seqs[ubatch->seq_id[i][0]].cells;
++            const int64_t rank = kpool_rank(cells, ubatch->pos[i], sinfo.idxs[i / n_tps][i % n_tps]);
++            GGML_ASSERT(rank >= 0);
++
++            T * row = data + i*mask->ne[0];
++            std::fill(row, row + mask->ne[0], drop);
++            for (int64_t j = 0; j <= rank; ++j) {
++                row[cells[j].second] = keep;
++            }
++        }
++    };
++
++    if (mask->type == GGML_TYPE_F16) {
++        fill(static_cast<ggml_fp16_t *>(mask->data));
++    } else {
++        fill(static_cast<float *>(mask->data));
++    }
++}
++
+ uint32_t llama_memory_hybrid_idx_context::get_n_kpool_new() const {
+     return kpool_cur().n_new_g;
+ }
+@@ -827,10 +858,13 @@ void llama_memory_hybrid_idx_context::set_input_kpool(ggml_tensor * pool_cells,
+         ggml_tensor * sel_mask, ggml_tensor * new_pool_idxs, ggml_tensor * new_pool_rep,
+         const llama_ubatch * ubatch, ggml_tensor * new_pool_pos) const {
+     GGML_ASSERT(mem != nullptr && mem->get_mem_idx() != nullptr);
+-    GGML_ASSERT(ggml_backend_buffer_is_host(pool_cells->buffer));
+-    GGML_ASSERT(ggml_backend_buffer_is_host(pool_idxs->buffer));
+-    GGML_ASSERT(ggml_backend_buffer_is_host(pool_mask->buffer));
+-    GGML_ASSERT(ggml_backend_buffer_is_host(tail_idxs->buffer));
++    const bool fill_sel = pool_cells != nullptr;
++    if (fill_sel) {
++        GGML_ASSERT(ggml_backend_buffer_is_host(pool_cells->buffer));
++        GGML_ASSERT(pool_idxs != nullptr && ggml_backend_buffer_is_host(pool_idxs->buffer));
++        GGML_ASSERT(pool_mask != nullptr && ggml_backend_buffer_is_host(pool_mask->buffer));
++        GGML_ASSERT(tail_idxs != nullptr && ggml_backend_buffer_is_host(tail_idxs->buffer));
++    }
+ 
+     const uint32_t kpool = mem->get_kpool();
+     const uint32_t n_kv  = get_idx()->get_n_kv();
+@@ -839,18 +873,20 @@ void llama_memory_hybrid_idx_context::set_input_kpool(ggml_tensor * pool_cells,
+     const auto & lay = mem->kpool_layout_get();
+ 
+     const uint32_t n_tokens = ubatch->n_tokens;
+-    const uint32_t n_pool   = (uint32_t) pool_cells->ne[0];
++    const uint32_t n_pool   = fill_sel ? (uint32_t) pool_cells->ne[0] : 0;
+     const uint32_t n_new    = st.n_new;
+     // the graph always pools at least one entry, padded to a stable bound, see kpool_build_state
+     const uint32_t n_new_g  = st.n_new_g;
+ 
+     const bool by_order = mem->get_kpool_by_order();
+ 
+-    GGML_ASSERT(n_pool == kpool_pad(st.n_pool_ub));
+     GGML_ASSERT(st.is_new.size() == st.n_pool_real);
+-    GGML_ASSERT(pool_mask->ne[0] == (int64_t) n_pool && pool_mask->ne[1] == (int64_t) n_tokens);
+-    GGML_ASSERT(tail_idxs->ne[0] == (int64_t) kpool - 1 && tail_idxs->ne[1] == (int64_t) n_tokens);
+-    GGML_ASSERT(pool_idxs->ne[0] == (int64_t) kpool && pool_idxs->ne[1] == (int64_t) n_pool);
++    if (fill_sel) {
++        GGML_ASSERT(n_pool == kpool_pad(st.n_pool_ub));
++        GGML_ASSERT(pool_mask->ne[0] == (int64_t) n_pool && pool_mask->ne[1] == (int64_t) n_tokens);
++        GGML_ASSERT(tail_idxs->ne[0] == (int64_t) kpool - 1 && tail_idxs->ne[1] == (int64_t) n_tokens);
++        GGML_ASSERT(pool_idxs->ne[0] == (int64_t) kpool && pool_idxs->ne[1] == (int64_t) n_pool);
++    }
+     GGML_ASSERT(ggml_backend_buffer_is_host(new_pool_idxs->buffer));
+     GGML_ASSERT(ggml_nelements(new_pool_idxs) == (int64_t) kpool*n_new_g);
+     // the graph always scatters the fresh pooled keys back into the cache, see build_qsa_sel
+@@ -921,8 +957,8 @@ void llama_memory_hybrid_idx_context::set_input_kpool(ggml_tensor * pool_cells,
+     std::vector<llama_pos> pool_end;
+     pool_end.reserve(n_pool);
+ 
+-    int32_t * pcell = (int32_t *) pool_cells->data;
+-    int32_t * pidx  = (int32_t *) pool_idxs->data;
++    int32_t * pcell = fill_sel ? (int32_t *) pool_cells->data : nullptr;
++    int32_t * pidx  = fill_sel ? (int32_t *) pool_idxs->data  : nullptr;
+     int32_t * nidx  = (int32_t *) new_pool_idxs->data;
+     int64_t * nrep  = (int64_t *) new_pool_rep->data;
+     int32_t * npos  = new_pool_pos != nullptr ? (int32_t *) new_pool_pos->data : nullptr;
+@@ -968,7 +1004,7 @@ void llama_memory_hybrid_idx_context::set_input_kpool(ggml_tensor * pool_cells,
+                 ++i_new;
+             }
+ 
+-            if (!seq_in_ub[s]) {
++            if (!fill_sel || !seq_in_ub[s]) {
+                 continue;
+             }
+ 
+@@ -984,7 +1020,10 @@ void llama_memory_hybrid_idx_context::set_input_kpool(ggml_tensor * pool_cells,
+         }
+     }
+     GGML_ASSERT(i_new == n_new);
+-    GGML_ASSERT(ip_all == st.n_pool_real && pool_end.size() == st.n_pool_ub);
++    GGML_ASSERT(ip_all == st.n_pool_real);
++    if (fill_sel) {
++        GGML_ASSERT(pool_end.size() == st.n_pool_ub);
++    }
+ 
+     // Padded entries re-pool cells whose pooled slot is never read: only the reps of complete pools are read.
+     // Each entry takes its own cell, entries sharing one would write it from several threads in the scatter.
+@@ -1002,6 +1041,10 @@ void llama_memory_hybrid_idx_context::set_input_kpool(ggml_tensor * pool_cells,
+         }
+     }
+ 
++    if (!fill_sel) {
++        return;
++    }
++
+     const uint32_t n_pool_real = (uint32_t) pool_end.size();
+     for (uint32_t ip = n_pool_real; ip < n_pool; ++ip) {
+         pcell[ip] = (int32_t) dummy_cell; // pool_cells always addresses the K storage
+diff --git a/src/llama-memory-hybrid-idx.h b/src/llama-memory-hybrid-idx.h
+index a53ae74..49267a3 100644
+--- a/src/llama-memory-hybrid-idx.h
++++ b/src/llama-memory-hybrid-idx.h
+@@ -212,6 +212,7 @@ public:
+ 
+     // glm5-next and qwen4exp, complete pools of kpool cells per sequence, scored as whole pools.
+     uint32_t get_n_kpool    () const; // Padded pool count, where the last pool is always unused.
++    void set_input_kpool_prefix_mask(ggml_tensor * mask, const llama_ubatch * ubatch) const;
+     uint32_t get_n_kpool_new() const; // Pools to re-pool this ubatch, padded to a stable bound, never below 1.
+     kpool_access get_kpool_access(ggml_context * ctx, int32_t il, int64_t n_embd) const;
+     // sel_mask (F32 [n_sel, 1, 1, n_tokens], can be null): 0 for the live selection slots, -inf for the dead ones
 diff --git a/src/llama-model.cpp b/src/llama-model.cpp
 index ceeb7f2..5fd4e96 100644
 --- a/src/llama-model.cpp
@@ -6596,10 +6981,18 @@ index ceeb7f2..5fd4e96 100644
  }
  
 diff --git a/src/models/qwen4exp.cpp b/src/models/qwen4exp.cpp
-index 3a653fe..a3e4c62 100644
+index 3a653fe..492ae67 100644
 --- a/src/models/qwen4exp.cpp
 +++ b/src/models/qwen4exp.cpp
-@@ -728,7 +728,7 @@ llama_model_qwen4exp::graph_mtp::graph_mtp(const llm_graph_params & params) :
+@@ -5,6 +5,7 @@
+ 
+ #include <algorithm>
+ #include <cinttypes>
++#include <cstdlib>
+ #include <cstring>
+ 
+ // bad metadata must be catchable: GGML_ASSERT aborts the whole process
+@@ -728,7 +729,7 @@ llama_model_qwen4exp::graph_mtp::graph_mtp(const llm_graph_params & params) :
      cb(cur, "result_norm", -1);
      res->t_embd = cur;
  
@@ -6608,6 +7001,125 @@ index 3a653fe..a3e4c62 100644
      cb(cur, "result_output", -1);
      res->t_logits = cur;
  }
+@@ -791,6 +792,20 @@ public:
+         mctx->get_idx()->set_input_k_idxs(k_idxs, ubatch);
+         mctx->set_input_kpool(pool_cells, pool_idxs, pool_mask, tail_idxs, nullptr, new_pool_idxs, new_pool_rep,
+                               ubatch, new_pool_pos);
++        if (prefix_mask) {
++            mctx->set_input_kpool_prefix_mask(prefix_mask, ubatch);
++        }
++    }
++
++    // while every block fits in the top-k, the selection keeps all the cells up to the token: a causal mask does the same
++    // without scoring. the last pool is padding, see get_n_kpool
++    static bool use_prefix(const llama_hparams & hparams, const llama_cparams & cparams, uint32_t n_pool) {
++        static const bool enabled = [] {
++            const char * env = getenv("LLAMA_QSA_PREFIX");
++            return env == nullptr || atoi(env) != 0;
++        }();
++        return enabled && hparams.indexer_kpool_by_order && cparams.causal_attn && n_pool > 0 &&
++               n_pool - 1 <= hparams.indexer_top_k / hparams.indexer_kpool;
+     }
+ 
+     // the cells are the ubatch tokens, the blocks are kpool consecutive tokens of one sequence
+@@ -860,9 +875,15 @@ public:
+         bool res = true;
+ 
+         res &= k_idxs->ne[0]     == params.ubatch.n_tokens;
+-        res &= pool_cells->ne[0] == mctx->get_n_kpool();
+-        res &= pool_mask->ne[1]  == params.ubatch.n_tokens;
+-        res &= tail_idxs->ne[1]  == params.ubatch.n_tokens;
++        res &= (prefix_mask != nullptr) == use_prefix(params.model->hparams, params.cparams, mctx->get_n_kpool());
++        if (prefix_mask) {
++            res &= prefix_mask->ne[0] == idx->get_n_kv();
++            res &= prefix_mask->ne[1] == params.ubatch.n_tokens;
++        } else {
++            res &= pool_cells->ne[0] == mctx->get_n_kpool();
++            res &= pool_mask->ne[1]  == params.ubatch.n_tokens;
++            res &= tail_idxs->ne[1]  == params.ubatch.n_tokens;
++        }
+         // the scatter mask shape follows n_kv
+         res &= n_kv              == idx->get_n_kv();
+         res &= n_new             == mctx->get_n_kpool_new();
+@@ -892,6 +913,7 @@ public:
+     }
+ 
+     ggml_tensor * k_idxs        = nullptr; // I64 [n_tokens]
++    ggml_tensor * prefix_mask   = nullptr; // [n_kv, n_tokens]     replaces the next four, see use_prefix
+     ggml_tensor * pool_cells    = nullptr; // I32 [n_pool]         cell caching each block's pooled key
+     ggml_tensor * pool_idxs     = nullptr; // I32 [kpool, n_pool]  member cells per block, n_kv sentinel for the padded blocks
+     ggml_tensor * pool_mask     = nullptr; // F16 [n_pool, n_tokens]
+@@ -919,20 +941,26 @@ llama_model_qwen4exp::llm_graph_input_kpool * llama_model_qwen4exp::graph::build
+     auto inp = std::make_unique<llm_graph_input_kpool>(mctx_hyb, kpool);
+ 
+     inp->k_idxs     = mctx_idx->build_input_k_idxs(ctx0, ubatch);
+-    inp->pool_cells = ggml_new_tensor_1d(ctx0, GGML_TYPE_I32, n_pool);
+-    inp->pool_idxs  = ggml_new_tensor_2d(ctx0, GGML_TYPE_I32, kpool, n_pool);
+-    inp->pool_mask  = ggml_new_tensor_2d(ctx0, GGML_TYPE_F16, n_pool, n_tokens);
+-    inp->tail_idxs  = ggml_new_tensor_2d(ctx0, GGML_TYPE_I32, kpool - 1, n_tokens);
+-    ggml_set_input(inp->pool_cells);
+-    ggml_set_input(inp->pool_idxs);
+-    ggml_set_input(inp->pool_mask);
+-    ggml_set_input(inp->tail_idxs);
+-
+-    // set_input fills them all, so keep them allocated even when no op reads them
+-    ggml_build_forward_expand(gf, inp->pool_cells);
+-    ggml_build_forward_expand(gf, inp->pool_idxs);
+-    ggml_build_forward_expand(gf, inp->pool_mask);
+-    ggml_build_forward_expand(gf, inp->tail_idxs);
++    if (llm_graph_input_kpool::use_prefix(hparams, cparams, n_pool)) {
++        // no unused pool_* inputs in this case: ggml_gallocr_needs_realloc doesn't see that an unused leaf grew
++        inp->prefix_mask = ggml_new_tensor_2d(ctx0, cparams.flash_attn ? GGML_TYPE_F16 : GGML_TYPE_F32, mctx_idx->get_n_kv(), n_tokens);
++        ggml_set_input(inp->prefix_mask);
++    } else {
++        inp->pool_cells = ggml_new_tensor_1d(ctx0, GGML_TYPE_I32, n_pool);
++        inp->pool_idxs  = ggml_new_tensor_2d(ctx0, GGML_TYPE_I32, kpool, n_pool);
++        inp->pool_mask  = ggml_new_tensor_2d(ctx0, GGML_TYPE_F16, n_pool, n_tokens);
++        inp->tail_idxs  = ggml_new_tensor_2d(ctx0, GGML_TYPE_I32, kpool - 1, n_tokens);
++        ggml_set_input(inp->pool_cells);
++        ggml_set_input(inp->pool_idxs);
++        ggml_set_input(inp->pool_mask);
++        ggml_set_input(inp->tail_idxs);
++
++        // set_input fills them all, so keep them allocated even when no op reads them
++        ggml_build_forward_expand(gf, inp->pool_cells);
++        ggml_build_forward_expand(gf, inp->pool_idxs);
++        ggml_build_forward_expand(gf, inp->pool_mask);
++        ggml_build_forward_expand(gf, inp->tail_idxs);
++    }
+ 
+     inp->n_kv  = mctx_idx->get_n_kv();
+     inp->n_new = mctx_hyb->get_n_kpool_new();
+@@ -1035,7 +1063,6 @@ ggml_tensor * llama_model_qwen4exp::graph::build_qsa_sel(
+ 
+     const int64_t idx_dim = hparams.indexer_head_size;
+     const int64_t kpool   = inp_kpool->kpool;
+-    const int64_t n_pool  = inp_kpool->pool_cells->ne[0];
+     const int64_t n_new   = inp_kpool->n_new;
+ 
+     GGML_ASSERT(hparams.dsv4_compress_ratios[il] == kpool);
+@@ -1072,6 +1099,11 @@ ggml_tensor * llama_model_qwen4exp::graph::build_qsa_sel(
+     // scatter the fresh pooled keys into their rep rows, then gather all n_pool of them by cell:
+     // the older pools come from the rows earlier ubatches wrote
+     ggml_build_forward_expand(gf, kpool_cache.scatter_pooled(pooled_new, inp_kpool->new_pool_rep));
++    // the raw and pooled keys above are kept up to date, for when the blocks no longer fit in the top-k
++    if (inp_kpool->prefix_mask) {
++        return inp_kpool->prefix_mask;
++    }
++    const int64_t n_pool = inp_kpool->pool_cells->ne[0];
+     ggml_tensor * pooled = kpool_cache.gather_pooled(inp_kpool->pool_cells);
+     pooled = ggml_reshape_3d(ctx0, pooled, idx_dim, 1, n_pool);
+     cb(pooled, "indexer_k", il);
+@@ -1388,7 +1420,8 @@ ggml_tensor * llama_model_qwen4exp::graph::build_layer_attn(
+         Vcur = ggml_pad(ctx0, Vcur, 0, 0, n_kv_pad, 0);
+         cur = build_attn_mha(Qcur, Kcur, Vcur, sel, nullptr, nullptr, nullptr, nullptr, nullptr, 0, kq_scale, il);
+     } else if (sel) {
+-        cur = build_attn_qsa(inp, Qcur, Kcur, Vcur, sel, sel_rows, inp_kpool->n_sel, kq_scale, il);
++        // the prefix mask is dense
++        cur = build_attn_qsa(inp, Qcur, Kcur, Vcur, sel, sel_rows, inp_kpool->prefix_mask ? 0 : inp_kpool->n_sel, kq_scale, il);
+     } else {
+         cur = build_attn(inp,
+                     nullptr, nullptr,
 diff --git a/tests/test-backend-ops/common.cpp b/tests/test-backend-ops/common.cpp
 index 249b19a..fb2d906 100644
 --- a/tests/test-backend-ops/common.cpp

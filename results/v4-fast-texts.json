@@ -1,0 +1,126 @@
+{
+ "profile": "fast",
+ "build": "v4",
+ "args": [
+  "-c",
+  "8192",
+  "-fa",
+  "on",
+  "-t",
+  "6",
+  "-ts",
+  "18,23",
+  "-md",
+  "{ROOT}/models/qwen4-draft/mtp-Qwen4-35B-A3B-Q4_K.gguf",
+  "-devd",
+  "Vulkan0",
+  "--spec-type",
+  "draft-mtp",
+  "--spec-draft-n-max",
+  "2",
+  "--spec-draft-vocab",
+  "{ROOT}/vocab/qwen4-fr-en-code-65k.json",
+  "--reasoning",
+  "off"
+ ],
+ "env": {
+  "GGML_VK_VISIBLE_DEVICES": "0,1",
+  "GGML_VK_KEEPWARM": "8",
+  "GGML_VK_REPACK": "all",
+  "GGML_VK_SHADER_CACHE": "{ROOT}/logs/shader-cache"
+ },
+ "runs": [
+  {
+   "code": {
+    "n": 192,
+    "ms": 3122.019,
+    "tok_s": 61.18,
+    "first_token_ms": 4455,
+    "accepted": 110,
+    "drafted": 162,
+    "text": "# Classe `LRUCache` en Python\n\n```python\nfrom collections import OrderedDict\n\n\nclass LRUCache:\n    \"\"\"\n    Cache LRU (Least Recently Used).\n\n    Une structure de cache de capacité fixe qui élimine l'élément\n    le moins récemment utilisé lorsque la capacité est atteinte.\n\n    - `get(key)` : retourne la valeur ou -1 si absente.\n    - `put(key, value)` : insère/met à jour une entrée.\n\n    Toutes les opérations s'exécutent en O(1) grâce à un OrderedDict.\n    \"\"\"\n\n    def __init__(self, capacity: int) -> None:\n        \"\"\"\n        Initialise le cache avec une capacité maximale donnée.\n\n        Args:\n            capacity: Nombre maximum d'entrées dans le cache.\n                      Doit être strictement positif.\n\n        Raises:\n            ValueError: Si la"
+   },
+   "prose": {
+    "n": 192,
+    "ms": 3275.822,
+    "tok_s": 58.31,
+    "first_token_ms": 3019,
+    "accepted": 108,
+    "drafted": 165,
+    "text": "# Pourquoi le ciel est bleu et les couchers de soleil rouges\n\n## La lumière du soleil et l'atmosphère\n\nLa lumière du soleil est un mélange de toutes les couleurs du spectre visible, allant du violet au rouge en passant par le bleu, le vert et le jaune. Chaque couleur correspond à une longueur d'onde différente : les couleurs comme le violet et le bleu ont des longueurs d'onde courtes, tandis que le rouge et l'orange ont des longueurs d'onde plus longues. Lorsque cette lumière traverse l'atmosphère terrestre, elle rencontre les molécules de gaz (principalement l'azote et l'oxygène) et de minuscules particules en suspension dans l'air.\n\n## La diffusion de Rayleigh : le secret du ciel bleu\n\nLe phénomène qui rend le ciel bleu s'appelle la **diffusion de Rayleigh**, du nom du physicien britannique Lord Ray"
+   },
+   "json": {
+    "n": 192,
+    "ms": 2496.673,
+    "tok_s": 76.5,
+    "first_token_ms": 413,
+    "accepted": 125,
+    "drafted": 131,
+    "text": "```json\n[\n  {\n    \"nom\": \"Paris\",\n    \"region\": \"Île-de-France\",\n    \"population\": 2102650,\n    \"code_postal\": \"75001\"\n  },\n  {\n    \"nom\": \"Marseille\",\n    \"region\": \"Provence-Alpes-Côte d'Azur\",\n    \"population\": 861636,\n    \"code_postal\": \"13001\"\n  },\n  {\n    \"nom\": \"Lyon\",\n    \"region\": \"Auvergne-Rhône-Alpes\",\n    \"population\": 513209,\n    \"code_postal\": \"69001\"\n  },\n  {\n    \"nom\": \"Toulouse\",\n    \"region\": \"Occ"
+   }
+  },
+  {
+   "code": {
+    "n": 192,
+    "ms": 3001.619,
+    "tok_s": 63.63,
+    "first_token_ms": 537,
+    "accepted": 110,
+    "drafted": 162,
+    "text": "# Classe `LRUCache` en Python\n\n```python\nfrom collections import OrderedDict\n\n\nclass LRUCache:\n    \"\"\"\n    Cache LRU (Least Recently Used).\n\n    Une structure de cache de capacité fixe qui élimine l'élément\n    le moins récemment utilisé lorsque la capacité est atteinte.\n\n    - `get(key)` : retourne la valeur ou -1 si absente.\n    - `put(key, value)` : insère/met à jour une entrée.\n\n    Toutes les opérations s'exécutent en O(1) grâce à un OrderedDict.\n    \"\"\"\n\n    def __init__(self, capacity: int) -> None:\n        \"\"\"\n        Initialise le cache avec une capacité maximale donnée.\n\n        Args:\n            capacity: Nombre maximum d'entrées dans le cache.\n                      Doit être strictement positif.\n\n        Raises:\n            ValueError: Si la"
+   },
+   "prose": {
+    "n": 192,
+    "ms": 3087.914,
+    "tok_s": 61.85,
+    "first_token_ms": 425,
+    "accepted": 108,
+    "drafted": 165,
+    "text": "# Pourquoi le ciel est bleu et les couchers de soleil rouges\n\n## La lumière du soleil et l'atmosphère\n\nLa lumière du soleil est un mélange de toutes les couleurs du spectre visible, allant du violet au rouge en passant par le bleu, le vert et le jaune. Chaque couleur correspond à une longueur d'onde différente : les couleurs comme le violet et le bleu ont des longueurs d'onde courtes, tandis que le rouge et l'orange ont des longueurs d'onde plus longues. Lorsque cette lumière traverse l'atmosphère terrestre, elle rencontre les molécules de gaz (principalement l'azote et l'oxygène) et de minuscules particules en suspension dans l'air.\n\n## La diffusion de Rayleigh : le secret du ciel bleu\n\nLe phénomène qui rend le ciel bleu s'appelle la **diffusion de Rayleigh**, du nom du physicien britannique Lord Ray"
+   },
+   "json": {
+    "n": 192,
+    "ms": 2485.546,
+    "tok_s": 76.84,
+    "first_token_ms": 443,
+    "accepted": 125,
+    "drafted": 131,
+    "text": "```json\n[\n  {\n    \"nom\": \"Paris\",\n    \"region\": \"Île-de-France\",\n    \"population\": 2102650,\n    \"code_postal\": \"75001\"\n  },\n  {\n    \"nom\": \"Marseille\",\n    \"region\": \"Provence-Alpes-Côte d'Azur\",\n    \"population\": 861636,\n    \"code_postal\": \"13001\"\n  },\n  {\n    \"nom\": \"Lyon\",\n    \"region\": \"Auvergne-Rhône-Alpes\",\n    \"population\": 513209,\n    \"code_postal\": \"69001\"\n  },\n  {\n    \"nom\": \"Toulouse\",\n    \"region\": \"Occ"
+   }
+  },
+  {
+   "code": {
+    "n": 192,
+    "ms": 3003.369,
+    "tok_s": 63.6,
+    "first_token_ms": 535,
+    "accepted": 110,
+    "drafted": 162,
+    "text": "# Classe `LRUCache` en Python\n\n```python\nfrom collections import OrderedDict\n\n\nclass LRUCache:\n    \"\"\"\n    Cache LRU (Least Recently Used).\n\n    Une structure de cache de capacité fixe qui élimine l'élément\n    le moins récemment utilisé lorsque la capacité est atteinte.\n\n    - `get(key)` : retourne la valeur ou -1 si absente.\n    - `put(key, value)` : insère/met à jour une entrée.\n\n    Toutes les opérations s'exécutent en O(1) grâce à un OrderedDict.\n    \"\"\"\n\n    def __init__(self, capacity: int) -> None:\n        \"\"\"\n        Initialise le cache avec une capacité maximale donnée.\n\n        Args:\n            capacity: Nombre maximum d'entrées dans le cache.\n                      Doit être strictement positif.\n\n        Raises:\n            ValueError: Si la"
+   },
+   "prose": {
+    "n": 192,
+    "ms": 3111.951,
+    "tok_s": 61.38,
+    "first_token_ms": 443,
+    "accepted": 108,
+    "drafted": 165,
+    "text": "# Pourquoi le ciel est bleu et les couchers de soleil rouges\n\n## La lumière du soleil et l'atmosphère\n\nLa lumière du soleil est un mélange de toutes les couleurs du spectre visible, allant du violet au rouge en passant par le bleu, le vert et le jaune. Chaque couleur correspond à une longueur d'onde différente : les couleurs comme le violet et le bleu ont des longueurs d'onde courtes, tandis que le rouge et l'orange ont des longueurs d'onde plus longues. Lorsque cette lumière traverse l'atmosphère terrestre, elle rencontre les molécules de gaz (principalement l'azote et l'oxygène) et de minuscules particules en suspension dans l'air.\n\n## La diffusion de Rayleigh : le secret du ciel bleu\n\nLe phénomène qui rend le ciel bleu s'appelle la **diffusion de Rayleigh**, du nom du physicien britannique Lord Ray"
+   },
+   "json": {
+    "n": 192,
+    "ms": 2496.834,
+    "tok_s": 76.5,
+    "first_token_ms": 422,
+    "accepted": 125,
+    "drafted": 131,
+    "text": "```json\n[\n  {\n    \"nom\": \"Paris\",\n    \"region\": \"Île-de-France\",\n    \"population\": 2102650,\n    \"code_postal\": \"75001\"\n  },\n  {\n    \"nom\": \"Marseille\",\n    \"region\": \"Provence-Alpes-Côte d'Azur\",\n    \"population\": 861636,\n    \"code_postal\": \"13001\"\n  },\n  {\n    \"nom\": \"Lyon\",\n    \"region\": \"Auvergne-Rhône-Alpes\",\n    \"population\": 513209,\n    \"code_postal\": \"69001\"\n  },\n  {\n    \"nom\": \"Toulouse\",\n    \"region\": \"Occ"
+   }
+  }
+ ],
+ "stopped": null,
+ "sensors": {
+  "temp_max": 41,
+  "power_avg_w": 181.5
+ }
+}

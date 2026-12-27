@@ -1,0 +1,36 @@
+{
+ "nom": "v4",
+ "build": "v4",
+ "modele": "qwen4-iq2_xs/Qwen4-35B-A3B-UD-IQ2_XS-00001-of-00002.gguf",
+ "env": {
+  "GGML_VK_REPACK": "all",
+  "GGML_VK_SHADER_CACHE": "logs/shader-cache"
+ },
+ "code": 0,
+ "duree": 80,
+ "blocs": 18,
+ "nll_par_bloc": [
+  1.823,
+  1.9539,
+  1.2318,
+  2.2164,
+  1.4533,
+  1.2158,
+  1.6298,
+  1.0718,
+  2.1042,
+  1.1668,
+  1.7104,
+  1.5583,
+  1.1168,
+  1.5405,
+  1.1244,
+  1.9009,
+  0.8736,
+  1.3697
+ ],
+ "nan": false,
+ "resume": [
+  "1.18.810.211 I Final estimate: PPL = 4.4970 +/- 0.16194"
+ ]
+}

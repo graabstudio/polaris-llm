@@ -1,0 +1,86 @@
+{
+ "cmd": [
+  "-c",
+  "4096",
+  "-ts",
+  "19,22",
+  "-ncmoed",
+  "41",
+  "-md",
+  "models/qwen4-draft/mtp-Qwen4-35B-A3B-Q4_K.gguf",
+  "-devd",
+  "Vulkan0",
+  "--spec-type",
+  "draft-mtp",
+  "--spec-draft-n-max",
+  "2",
+  "--spec-draft-vocab",
+  "models/qwen4-draft/vocab-tete2-65k.json"
+ ],
+ "env": {
+  "GGML_VK_KEEPWARM": "8",
+  "GGML_VK_REPACK": "all",
+  "GGML_VK_SHADER_CACHE": "logs/shader-cache"
+ },
+ "build": "v4",
+ "modele": "qwen4-iq2_m/Qwen4-35B-A3B-UD-IQ2_M-00001-of-00002.gguf",
+ "sensors": {
+  "temp_max": 34,
+  "power_avg_w": 156.7,
+  "clock_min_mhz": 305,
+  "ram_free_min_gb": 21.83
+ },
+ "tests": {
+  "code": {
+   "timings": {
+    "cache_n": 0,
+    "prompt_n": 53,
+    "prompt_ms": 784.888,
+    "prompt_per_token_ms": 14.809207547169812,
+    "prompt_per_second": 67.52555778658865,
+    "predicted_n": 192,
+    "predicted_ms": 4609.825,
+    "predicted_per_token_ms": 24.13520942408377,
+    "predicted_per_second": 41.43324312745061,
+    "draft_n": 160,
+    "draft_n_accepted": 111
+   },
+   "texte": "# Classe `LRUCache` en Python\n\n```python\nfrom collections import OrderedDict\n\n\nclass LRUCache:\n    \"\"\"\n    Cache LRU (Least Recently Used) avec une taille maximale fixe.\n\n    - get(key)  : retourne la valeur ou -1 si absente.\n    - put(key, value) : insère/met à jour une entrée ; si la capacité\n      est dépassée, l'élément le moins récemment utilisé est supprimé.\n\n    Les deux opérations sont en O(1) grâce à OrderedDict.\n    \"\"\"\n\n    def __init__(self, capacity: int):\n        \"\"\"\n        Initialise le cache avec une capacité maximale.\n\n        Args:\n            capacity: Nombre maximum d'entrées dans le cache. Doit être > 0.\n\n        Raises:\n            ValueError: Si la capacité est inférieure ou égale à 0.\n        \"\"\"\n",
+   "acceptation": 0.69375
+  },
+  "prose": {
+   "timings": {
+    "cache_n": 0,
+    "prompt_n": 48,
+    "prompt_ms": 529.063,
+    "prompt_per_token_ms": 11.022145833333333,
+    "prompt_per_second": 90.72643522605058,
+    "predicted_n": 192,
+    "predicted_ms": 5070.213,
+    "predicted_per_token_ms": 26.54561780104712,
+    "predicted_per_second": 37.67100119856898,
+    "draft_n": 174,
+    "draft_n_accepted": 103
+   },
+   "texte": "# Pourquoi le ciel est bleu et les couchers de soleil rouges\n\n## La lumière du soleil et l'atmosphère\n\nLa lumière que nous émet le soleil, bien qu'apparemment blanche, est en réalité un mélange de toutes les couleurs du spectre visible — du rouge, de l'orange et du jaune jusqu'au bleu et au violet. Lorsque cette lumière traverse l'atmosphère terrestre, elle rencontre des molecules de gaz (principalement l'azote et l'oxygène) ainsi que de très fines particules en suspension. C'est cette interaction entre la lumière et l'air qui donne au ciel sa couleur caractéristique et qui rend les couchers de soleil si spectaculaires.\n\n## La diffusion de Rayleigh : le secret du ciel bleu\n\nLe phénomène physique à l'origine de la couleur bleue du ciel est appelé la **diffusion de Rayleigh**, du nom du physicien britannique Lord",
+   "acceptation": 0.5919540229885057
+  },
+  "json": {
+   "timings": {
+    "cache_n": 0,
+    "prompt_n": 48,
+    "prompt_ms": 519.04,
+    "prompt_per_token_ms": 10.813333333333333,
+    "prompt_per_second": 92.47842170160297,
+    "predicted_n": 192,
+    "predicted_ms": 3946.494,
+    "predicted_per_token_ms": 20.662272251308902,
+    "predicted_per_second": 48.39738765598022,
+    "draft_n": 136,
+    "draft_n_accepted": 122
+   },
+   "texte": "```json\n[\n  {\n    \"nom\": \"Paris\",\n    \"region\": \"Île-de-France\",\n    \"population\": 2102650,\n    \"code_postal\": \"75001\"\n  },\n  {\n    \"nom\": \"Marseille\",\n    \"region\": \"Provence-Alpes-Côte d'Azur\",\n    \"population\": 870089,\n    \"code_postal\": \"13001\"\n  },\n  {\n    \"nom\": \"Lyon\",\n    \"region\": \"Auvergne-Rhône-Alpes\",\n    \"population\": 513275,\n    \"code_postal\": \"69001\"\n  },\n  {\n    \"nom\": \"Toulouse\",\n    \"region\": \"Occ",
+   "acceptation": 0.8970588235294118
+  }
+ }
+}

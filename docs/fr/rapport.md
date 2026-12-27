@@ -1,5 +1,7 @@
 # Rapport de la version v3
 
+> **Mise à jour du 27/12/2026.** La version publiée est maintenant la v4 : 67,3 tok/s sur les 3 demandes courtes (v3 : 64,2) et 57,7 sur 12 demandes plus longues, avec la même qualité. Les mesures de la v4 sont en tête de [results.md](../results.md). Ce rapport décrit la v3.
+
 23/12/2026. Qwen4-35B-A3B, UD-IQ2_XS (2 bits), sur deux RX 580 de 8 Go, Windows 10. Un seul PC : Xeon E5-2690 v4, 16 Go de RAM sur un seul canal, SSD SATA, une carte en PCIe x16 et l'autre en x4.
 
 Les mesures brutes sont dans [results/](../../results/), avec le protocole dans [results.md](../results.md), en anglais.

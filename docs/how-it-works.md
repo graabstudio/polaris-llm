@@ -1,6 +1,6 @@
 # How it works
 
-The patch is about 4,800 added lines on llama.cpp b13638, mostly in `ggml/src/ggml-vulkan`. It builds on what llama.cpp already has: its fused MoE kernels, its MTP support, its option for the graphics queue.
+The patch is about 5,100 added lines on llama.cpp b13638, mostly in `ggml/src/ggml-vulkan`. It builds on what llama.cpp already has: its fused MoE kernels, its MTP support, its option for the graphics queue.
 
 ## Where the time went
 
@@ -31,6 +31,9 @@ So on this driver, a graph with thousands of small operations spends most of its
 | Kernels for 2 to 16 columns that share the input | batches of draft tokens cost little more than one token | by default, GCN only |
 | Compiled shaders kept on disk | first answer from about 11 s to 3.5 s | by default |
 | MTP head limited to 65,536 tokens | the head scored 248,320 tokens per draft | `--spec-draft-vocab` |
+| The indexer is skipped while its selection keeps every token | in a short context it computed a choice that changed nothing | by default |
+| The state of the delta-net layers is written in place | one copy less per layer | by default |
+| Input vectors loaded by batches in the kernels for several columns | fewer waits between lanes | by default, GCN only |
 | Top-k preselection | only the candidates are copied, not the whole vocabulary (all of it if a logit is NaN) | by default |
 
 It also fixes two wrong results of llama.cpp that we met on the way: matrix-vector products when the step between batches of the input is not a multiple of 4, for quantized types and for non-contiguous FP16.
@@ -48,6 +51,7 @@ Speed after each step. The first two rows are `llama-bench` without a draft modu
 | Fusions and short draft vocabulary | 52.6 |
 | Interleaved weights | 61.7 |
 | v3 | 64.2 |
+| v4 | 67.3 |
 
 ## Switches
 

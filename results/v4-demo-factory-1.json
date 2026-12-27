@@ -1,0 +1,57 @@
+{
+    "settings":  "factory clocks",
+    "average_tok_s":  63.9,
+    "tests":  [
+                  {
+                      "test":  "CODE",
+                      "prompt":  "Write a complete Python class `LRUCache` with get, put, a size limit, comments and five unit tests.",
+                      "timings":  {
+                                      "cache_n":  0,
+                                      "prompt_n":  48,
+                                      "prompt_ms":  514.676,
+                                      "prompt_per_token_ms":  10.722416666666668,
+                                      "prompt_per_second":  93.2625574147619,
+                                      "predicted_n":  384,
+                                      "predicted_ms":  5764.25,
+                                      "predicted_per_token_ms":  15.050261096605745,
+                                      "predicted_per_second":  66.44403001257753,
+                                      "draft_n":  282,
+                                      "draft_n_accepted":  241
+                                  }
+                  },
+                  {
+                      "test":  "PROSE",
+                      "prompt":  "Explain in several paragraphs why the sky is blue and why sunsets are red.",
+                      "timings":  {
+                                      "cache_n":  0,
+                                      "prompt_n":  40,
+                                      "prompt_ms":  469.753,
+                                      "prompt_per_token_ms":  11.743825,
+                                      "prompt_per_second":  85.15113261650272,
+                                      "predicted_n":  384,
+                                      "predicted_ms":  6728.718,
+                                      "predicted_per_token_ms":  17.568454308093994,
+                                      "predicted_per_second":  56.92020381891469,
+                                      "draft_n":  334,
+                                      "draft_n_accepted":  216
+                                  }
+                  },
+                  {
+                      "test":  "JSON",
+                      "prompt":  "Return a JSON array of 8 French cities with the keys name, region, population and postal_code.",
+                      "timings":  {
+                                      "cache_n":  0,
+                                      "prompt_n":  44,
+                                      "prompt_ms":  573.855,
+                                      "prompt_per_token_ms":  13.042159090909092,
+                                      "prompt_per_second":  76.67442123881467,
+                                      "predicted_n":  384,
+                                      "predicted_ms":  5527.108,
+                                      "predicted_per_token_ms":  14.43109138381201,
+                                      "predicted_per_second":  69.29482832613367,
+                                      "draft_n":  276,
+                                      "draft_n_accepted":  245
+                                  }
+                  }
+              ]
+}

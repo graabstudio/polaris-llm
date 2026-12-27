@@ -15,6 +15,10 @@ Measured on our PC. A line here may turn out differently on another card or driv
 | 3 or 4 MTP tokens instead of 2 | slower on average, faster on JSON | |
 | `--spec-draft-p-min 0.4` | 57.7 against 62.3 tok/s | same 12 texts |
 | Draft and model fused in one computation | about +1 % | 383 more lines: dropped |
+| First submit after 2 or 8 operations | [no gain](../results/server-v4-first-submit-nodes-2.json) | v4 |
+| `GGML_VK_MAX_NODES_PER_SUBMIT=16` | [3 % slower](../results/server-v4-max-nodes-16.json) | v4 |
+| Experts of 10 layers computed by the other card | [55.0 against 66.9 tok/s](../results/server-v4-experts-crossed.json) | v4 |
+| Core clock of 1400 MHz on the second card too | driver crash | the first card holds it at factory voltage |
 | Two texts in two separate slots | 2 x 10.5 tok/s | 2 x 24.9 with `-kvu` |
 
 ## With Qwen3.5-4B on one RX 580

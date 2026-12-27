@@ -1,0 +1,84 @@
+{
+ "cmd": [
+  "-c",
+  "8192",
+  "-ts",
+  "18,23",
+  "-md",
+  "models/qwen4-draft/mtp-Qwen4-35B-A3B-Q4_K.gguf",
+  "-devd",
+  "Vulkan0",
+  "--spec-type",
+  "draft-mtp",
+  "--spec-draft-n-max",
+  "2",
+  "--spec-draft-vocab",
+  "models/qwen4-draft/vocab-tete2-65k.json"
+ ],
+ "env": {
+  "GGML_VK_KEEPWARM": "8",
+  "GGML_VK_REPACK": "all",
+  "GGML_VK_SHADER_CACHE": "logs/shader-cache"
+ },
+ "build": "v4",
+ "modele": "qwen4-iq2_xs/Qwen4-35B-A3B-UD-IQ2_XS-00001-of-00002.gguf",
+ "sensors": {
+  "temp_max": 62,
+  "power_avg_w": 147.4,
+  "clock_min_mhz": 310,
+  "ram_free_min_gb": 22.76
+ },
+ "tests": {
+  "code": {
+   "timings": {
+    "cache_n": 0,
+    "prompt_n": 53,
+    "prompt_ms": 542.521,
+    "prompt_per_token_ms": 10.236245283018867,
+    "prompt_per_second": 97.69207090601101,
+    "predicted_n": 192,
+    "predicted_ms": 2883.961,
+    "predicted_per_token_ms": 15.0992722513089,
+    "predicted_per_second": 66.22835745698364,
+    "draft_n": 162,
+    "draft_n_accepted": 110
+   },
+   "texte": "# Classe `LRUCache` en Python\n\n```python\nfrom collections import OrderedDict\n\n\nclass LRUCache:\n    \"\"\"\n    Cache LRU (Least Recently Used).\n\n    Une structure de cache de capacité fixe qui élimine l'élément\n    le moins récemment utilisé lorsque la capacité est atteinte.\n\n    - `get(key)` : retourne la valeur ou -1 si absente.\n    - `put(key, value)` : insère/met à jour une entrée.\n\n    Toutes les opérations s'exécutent en O(1) grâce à un OrderedDict.\n    \"\"\"\n\n    def __init__(self, capacity: int) -> None:\n        \"\"\"\n        Initialise le cache avec une capacité maximale donnée.\n\n        Args:\n            capacity: Nombre maximum d'entrées dans le cache.\n                      Doit être strictement positif.\n\n        Raises:\n            ValueError: Si la",
+   "acceptation": 0.6790123456790124
+  },
+  "prose": {
+   "timings": {
+    "cache_n": 0,
+    "prompt_n": 48,
+    "prompt_ms": 429.833,
+    "prompt_per_token_ms": 8.954854166666667,
+    "prompt_per_second": 111.67127698431716,
+    "predicted_n": 192,
+    "predicted_ms": 2947.624,
+    "predicted_per_token_ms": 15.432586387434554,
+    "predicted_per_second": 64.79795252040287,
+    "draft_n": 165,
+    "draft_n_accepted": 108
+   },
+   "texte": "# Pourquoi le ciel est bleu et les couchers de soleil rouges\n\n## La lumière du soleil et l'atmosphère\n\nLa lumière du soleil est un mélange de toutes les couleurs du spectre visible, allant du violet au rouge en passant par le bleu, le vert et le jaune. Chaque couleur correspond à une longueur d'onde différente : les couleurs comme le violet et le bleu ont des longueurs d'onde courtes, tandis que le rouge et l'orange ont des longueurs d'onde plus longues. Lorsque cette lumière traverse l'atmosphère terrestre, elle rencontre les molécules de gaz (principalement l'azote et l'oxygène) et de minuscules particules en suspension dans l'air.\n\n## La diffusion de Rayleigh : le secret du ciel bleu\n\nLe phénomène qui rend le ciel bleu s'appelle la **diffusion de Rayleigh**, du nom du physicien britannique Lord Ray",
+   "acceptation": 0.6545454545454545
+  },
+  "json": {
+   "timings": {
+    "cache_n": 0,
+    "prompt_n": 48,
+    "prompt_ms": 421.848,
+    "prompt_per_token_ms": 8.7885,
+    "prompt_per_second": 113.78506002161916,
+    "predicted_n": 192,
+    "predicted_ms": 2353.049,
+    "predicted_per_token_ms": 12.31962827225131,
+    "predicted_per_second": 81.17128032607906,
+    "draft_n": 131,
+    "draft_n_accepted": 125
+   },
+   "texte": "```json\n[\n  {\n    \"nom\": \"Paris\",\n    \"region\": \"Île-de-France\",\n    \"population\": 2102650,\n    \"code_postal\": \"75001\"\n  },\n  {\n    \"nom\": \"Marseille\",\n    \"region\": \"Provence-Alpes-Côte d'Azur\",\n    \"population\": 861636,\n    \"code_postal\": \"13001\"\n  },\n  {\n    \"nom\": \"Lyon\",\n    \"region\": \"Auvergne-Rhône-Alpes\",\n    \"population\": 513209,\n    \"code_postal\": \"69001\"\n  },\n  {\n    \"nom\": \"Toulouse\",\n    \"region\": \"Occ",
+   "acceptation": 0.9541984732824428
+  }
+ }
+}

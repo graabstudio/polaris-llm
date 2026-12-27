@@ -1,0 +1,455 @@
+{
+ "profile": "fast",
+ "build": "v4",
+ "args": [
+  "-c",
+  "8192",
+  "-fa",
+  "on",
+  "-t",
+  "6",
+  "-ts",
+  "18,23",
+  "-md",
+  "{ROOT}/models/qwen4-draft/mtp-Qwen4-35B-A3B-Q4_K.gguf",
+  "-devd",
+  "Vulkan0",
+  "--spec-type",
+  "draft-mtp",
+  "--spec-draft-n-max",
+  "2",
+  "--spec-draft-vocab",
+  "{ROOT}/vocab/qwen4-fr-en-code-65k.json",
+  "--reasoning",
+  "off"
+ ],
+ "env": {
+  "GGML_VK_VISIBLE_DEVICES": "0,1",
+  "GGML_VK_KEEPWARM": "8",
+  "GGML_VK_REPACK": "all",
+  "GGML_VK_SHADER_CACHE": "{ROOT}/logs/shader-cache"
+ },
+ "rows": [
+  {
+   "n": 512,
+   "ms": 9697.409,
+   "tok_s": 52.69,
+   "first_token_ms": 683,
+   "accepted": 261,
+   "drafted": 500,
+   "text": "**[Prénom Nom]**\n[Adresse]\n[Code postal – Ville]\n[Téléphone]\n[Adresse e-mail]\n\n**Objet : Candidature au poste de Technicien de Maintenance**\n\nÀ l'attention du Responsable des Ressources Humaines,\n\nMadame, Monsieur,\n\nTitulaire d'un BTS Maintenance Industrielle (ou : Diplôme d'Études Supérieures en Maintenance / Bac Pro Maintenance des Systèmes), et fort(e) de [X] années d'expérience dans le domaine de la maintenance technique, je me permets de vous adresser ma candidature pour le poste de Technicien de Maintenance au sein de votre usine agroalimentaire.\n\nAu cours de mon parcours professionnel chez [nom de l'entreprise précédente], j'ai acquis une solide maîtrise du diagnostic de pannes, de la maintenance préventive et corrective d'équipements de production, ainsi que de la lecture et de l'interprétation de plans techniques et de schémas électriques et mécaniques. J'ai notamment eu l'occasion d'intervenir sur des lignes de conditionnement automatisées, des systèmes de froid industriel et des installations de manutention, ce qui m'a permis de développer une grande polyvalence technique.\n\nLe secteur agroalimentaire requiert des exigences particulièrement strictes en matière de qualité, d'hygiène et de sécurité. J'ai à cœur de respecter les normes HACCP et les protocoles de bonnes pratiques d'hygiène, et je suis attentif(ve) à la traçabilité de chaque intervention ainsi qu'au respect des consignes de sécurité. Ma rigueur, ma réactivité et ma capacité à travailler en équipe me permettent de minimiser les arrêts de production et de contribuer activement à la performance globale de l'outil industriel.\n\nPolyvalent(e) et autonome, je suis également à l'aise avec l'utilisation d'outils de GMAO (Gestion de Maintenance Assistée par Ordinateur) et je porte un intérêt particulier aux démarches d'amélioration continue telles que le 5S ou le TPM. Mon sens du contact me permet de collaborer efficacement avec les opérateurs de production et les responsables de service pour identifier les besoins et proposer des solutions durables.\n\nMotivé(e) par les enjeux du secteur agroalimentaire — sécurité des denrées, optimisation des process et innovation technique — je serais fier(ère) de mettre mes compétences au service de votre entreprise et de contribuer au bon fonctionnement de",
+   "name": "letter",
+   "turn": 1,
+   "t": 10,
+   "temps": [
+    39,
+    40
+   ]
+  },
+  {
+   "n": 512,
+   "ms": 11481.126,
+   "tok_s": 44.51,
+   "first_token_ms": 491,
+   "accepted": 213,
+   "drafted": 593,
+   "text": "# Le Canal du Midi : une épopée de pierre, d'eau et d'ingéniosité\n\n## La vision d'un roi et le génie d'un homme\n\nAu XVIIe siècle, la France de Louis XIV est une monarchie ambitieuse qui rêve de relier l'Atlantique à la Méditerranée par une voie navigable intérieure, afin de désenclaver le commerce et de consolider la puissance du royaume. Le projet est d'une audace prodigieuse : traverser la chaîne des Montagne Noire, franchir une différence de niveau de plus de deux cents mètres, et relier la Garonne à la mer sans jamais recourir à un fleuve naturel. Pendant des décennies, des ingénieurs, des arpenteurs et des dessinateurs élaborent des plans, se trompent, recommencent. Finalement, la tâche revient à Pierre-Paul Riquet, un riche fermier général du Languedoc, obstiné, visionnaire, qui met le projet à son compte en 1662 et signe un contrat avec le roi lui garantissant la propriété du canal et le droit de péager. Riquet n'est pas un ingénieur de formation, mais il entoure sa cause des meilleurs talents de son époque — l'architecte Vaïsse, le mathématicien Belidor, le dessinateur Vaillant — et il porte l'entreprise de sa seule ténacité.\n\n## Les travaux : une gigue de bras et une armée de paysans\n\nLes travaux commencent en 1667 et durent près de quinze ans. Ils mobilisent à leur apogée plus de douze mille ouvriers, dont beaucoup sont des paysans réquisitionnés, des prisonniers ou des volontaires venus de toute la région. Le chantier est une gigue de bras : on creuse à la pioche et à la brouette dans un terrain accidenté, on fait sauter la roche à la poudre, on construit des écluses, des ponts-canaux, des tunnels. Le point culminant technique est le tunnel de Malpas, long de 170 mètres, creusé sous une colline à main d'homme — une prouesse pour l'époque. Le réseau de la Fontaine du Riquet, qui capte l'eau du lac du Saint-Ferréol et l'amène au canal par un système",
+   "name": "history",
+   "turn": 1,
+   "t": 23,
+   "temps": [
+    41,
+    42
+   ]
+  },
+  {
+   "n": 512,
+   "ms": 8990.359,
+   "tok_s": 56.84,
+   "first_token_ms": 437,
+   "accepted": 278,
+   "drafted": 464,
+   "text": "# Blanquette de veau pour 6 personnes\n\n## Ingrédients\n\n**Pour la viande :**\n- 800 g d'épaule ou de pale de veau (en cubes de 4 cm)\n- 1 carotte\n- 1 oignon piqué de 2 clous de girofle\n- 1 branche de thym\n- 1 feuille de laurier\n- 1 bouquet garni\n- 1 lit de céleri rave (facultatif)\n- 2 L d'eau froide\n- 1 c. à soupe de jus de citron (pour le blanchiment)\n\n**Pour la sauce :**\n- 3 échalotes\n- 2 carottes\n- 20 cl de vin de blanc sec (optionnel)\n- 40 g de beurre + 40 g de farine (roux)\n- 50 cl de bouillon de veau\n- 20 cl de crème fraîche épaisse\n- 1 jaune d'œuf\n- 1 c. à soupe de jus de citron\n- Sel, poivre du moulin\n\n**Pour la garniture :**\n- 20 petits oignons grelots\n- 200 g de champignons de Paris\n- 100 g de beurre\n- 100 g de carottes en dés\n- 100 g de céleri branche en dés\n- Persil plat ciselé\n\n## Temps total : 3 h 30\n\n---\n\n## Étape 1 — Blanchir la viande (15 min)\n\nPlongez les cubes de veau dans une marmite d'eau froide avec le jus de citron. Portez à ébullition et écumez soigneusement pendant 5 minutes. Rincez la viande à l'eau chaude.\n\n> **Pourquoi ?** Le blanchiment élimine les impuretés et le sang coagulé, garantissant un bouillon clair et un goût propre.\n\n---\n\n## Étape 2 — La cuisson (1 h 30)\n\nRemettez la viande dans la marmite. Couvrez d'eau froide (environ 2 L), ajoutez la carotte émincée, l'oignon piqué, le thym, le laurier et le bouquet garni. Portez à frémissement et cuisez à **feu très doux** pendant 1 h ",
+   "name": "recipe",
+   "turn": 1,
+   "t": 32,
+   "temps": [
+    42,
+    43
+   ]
+  },
+  {
+   "n": 512,
+   "ms": 9608.052,
+   "tok_s": 53.18,
+   "first_token_ms": 413,
+   "accepted": 262,
+   "drafted": 498,
+   "text": "# Le préavis pour quitter un logement loué vide en France\n\n## Quelle est la durée du préavis ?\n\nQuand vous louez un **local vide** (c'est-à-dire une habitation classique, pas un meublé), le préavis légal est de **3 mois**. C'est la durée fixée par la loi du 6 juillet 1989.\n\n> ⚠️ Si vous êtes locataire d'un **logement meublé**, le préavis est réduit à **1 mois**. Mais ici on parle bien de location vide.\n\n---\n\n## Comment envoyer le préavis ?\n\nVous avez **trois moyens** pour notifier votre bailleur :\n\n1. **Lettre recommandée avec accusé de réception** — c'est le moyen le plus sûr juridiquement.\n2. **Acte d'huissier** (commissaire de justice) — plus coûteux, mais incontestable.\n3. **Main propre contre récépissé** — le bailleur signe un document confirmant la remise.\n\n👉 Le point de départ du préavis est la **date de réception** de la lettre recommandée par le propriétaire (ou le jour de la remise en main propre / l'acte d'huissier).\n\n---\n\n## Que se passe-t-il pendant les 3 mois ?\n\n- Vous **continuez à payer le loyer** normalement pendant toute la durée du préavis.\n- Vous devez également **continuer à payer les charges** au prorata.\n- Vous pouvez donner congé à n'importe quel moment, **sans avoir à justifier la raison** (pas besoin de dire pourquoi vous partez).\n\n---\n\n## Cas particuliers : vous pourriez réduire le préavis à 1 mois\n\nLe préavis est **réduit de moitié** (donc à 1 mois) dans les situations suivantes :\n\n- Vous **perdez votre emploi** (fin de contrat CDI, licenciement…) — il faut joindre la preuve.\n- Vous obtenez votre **premier emploi** après une période sans activité.\n- Vous êtes **bénéficiaire du RSA ou de l'AAH**.\n- Vous **perdez le logement** suite à un mariage, un PACS ou un décès.\n- Vous êtes **déjà locataire d'un logement HLM** et vous déménagez.\n- Vous emménagez dans",
+   "name": "law",
+   "turn": 1,
+   "t": 42,
+   "temps": [
+    44,
+    44
+   ]
+  },
+  {
+   "n": 512,
+   "ms": 8658.894,
+   "tok_s": 59.01,
+   "first_token_ms": 477,
+   "accepted": 286,
+   "drafted": 450,
+   "text": "# Script de tri automatique de fichiers par extension\n\n```python\n#!/usr/bin/env python3\n\"\"\"\n============================================================\n  FILE SORTER — Tri automatique de fichiers par extension\n============================================================\n  Surveille un dossier source et range les nouveaux fichiers\n  dans des sous-dossiers classés par extension.\n\n  Fonctionnalités :\n    • Surveillance en temps réel (polling)\n    • Création automatique des dossiers de destination\n    • Journalisation complète (console + fichier)\n    • Gestion robuste des erreurs\n    • Renommage automatique des doublons\n    • Arrêt propre (Ctrl+C)\n============================================================\n\"\"\"\n\nimport os\nimport sys\nimport time\nimport shutil\nimport logging\nfrom pathlib import Path\nfrom datetime import datetime\nfrom collections import defaultdict\nfrom dataclasses import dataclass, field\nfrom typing import Optional\n\n\n# ─────────────────────────────────────────────\n#  CONFIGURATION\n# ─────────────────────────────────────────────\n\n@dataclass\nclass Config:\n    \"\"\"Configuration centralisée du programme.\"\"\"\n    source_dir: str = \"./dossier_a_surveiller\"\n    destination_dir: str = \"./dossier_trié\"\n    log_file: str = \"./logs/file_sorter.log\"\n    poll_interval: float = 2.0          # secondes entre deux scans\n    ignore_extensions: set = field(default_factory=lambda: {\n        \".tmp\", \".part\", \".crdownload\", \".swp\"\n    })\n    ignore_files: set = field(default_factory=lambda: {\n        \".DS_Store\", \"Thumbs.db\", \"desktop.ini\"\n    })\n    move_existing: bool = False         # True = tri aussi les fichiers déjà présents\n    dry_run: bool = False               # True = simulation (aucun déplacement réel)\n\n\n# ─────────────────────────────────────────────\n#  LOGGER\n# ─────────────────────────────────────────────\n\ndef setup_logger(log_file: str) -> logging.Logger:\n    \"\"\"Configure le logger avec sortie console + fichier.\"\"\"\n    logger = logging.getLogger(\"FileSorter\")\n    logger.setLevel(logging.DEBUG)\n\n    # Éviter les doublons si appelé plusieurs fois\n    if logger.handlers:\n        return logger\n\n    # Format\n    fmt = logging.Formatter(\n        \"[%(asctime)s] %(levelname)-8s │ %(message)s\",\n        datefmt=\"%Y-%m-%d %H:%M:%S\"\n    )",
+   "name": "python",
+   "turn": 1,
+   "t": 51,
+   "temps": [
+    45,
+    44
+   ]
+  },
+  {
+   "n": 512,
+   "ms": 6960.466,
+   "tok_s": 73.41,
+   "first_token_ms": 424,
+   "accepted": 331,
+   "drafted": 359,
+   "text": "# Debounce & Throttle en JavaScript\n\n## Le code complet\n\n```html\n<!DOCTYPE html>\n<html lang=\"fr\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Debounce & Throttle</title>\n    <style>\n        * {\n            margin: 0;\n            padding: 0;\n            box-sizing: border-box;\n        }\n\n        body {\n            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;\n            background: #1a1a2e;\n            color: #eee;\n            min-height: 100vh;\n            padding: 40px 20px;\n        }\n\n        h1 {\n            text-align: center;\n            margin-bottom: 40px;\n            font-size: 2rem;\n            background: linear-gradient(135deg, #e94560, #0f3460);\n            -webkit-background-clip: text;\n            -webkit-text-fill-color: transparent;\n        }\n\n        .container {\n            max-width: 900px;\n            margin: 0 auto;\n            display: grid;\n            grid-template-columns: 1fr 1fr;\n            gap: 30px;\n        }\n\n        .card {\n            background: #16213e;\n            border-radius: 12px;\n            padding: 30px;\n            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);\n        }\n\n        .card h2 {\n            font-size: 1.4rem;\n            margin-bottom: 8px;\n        }\n\n        .card.debounce h2 { color: #e94560; }\n        .card.throttle h2 { color: #0f9b5e; }\n\n        .card p {\n            color: #aaa;\n            font-size: 0.85rem;\n            margin-bottom: 20px;\n            line-height: 1.5;\n        }\n\n        .badge {\n            display: inline-block",
+   "name": "javascript",
+   "turn": 1,
+   "t": 59,
+   "temps": [
+    45,
+    44
+   ]
+  },
+  {
+   "n": 512,
+   "ms": 8933.26,
+   "tok_s": 57.2,
+   "first_token_ms": 677,
+   "accepted": 281,
+   "drafted": 458,
+   "text": "# Schéma SQL d'une Bibliothèque\n\n## Diagramme relationnel\n\n```\n┌──────────────────────┐     ┌──────────────────────────┐     ┌──────────────────────┐\n│      AUTEURS         │     │         LIVRES           │     │    EXEMPLAIRES       │\n├──────────────────────┤     ├──────────────────────────┤     ├──────────────────────┤\n│ PK id_auteur    INT  │◄────│ FK id_auteur       INT   │────►│ PK id_exemplaire INT │\n│    nom       VARCHAR │     │    titre         VARCHAR │     │ FK id_livre     INT  │\n│    prenom    VARCHAR │     │    isbn          VARCHAR │     │    code_barres VARCHAR│\n│    date_naiss DATE   │     │    editeur       VARCHAR │     │    etat          ENUM │\n│    nationalite VARCHAR │   │    annee_parution SMALLINT│    │    date_acquisition DATE│\n└──────────────────────┘     │    genre         VARCHAR │     └──────────────────────┘\n                             │    nb_pages      SMALLINT│              │\n                             └──────────────────────────┘              │\n                                      │                                │\n                                      │                                │\n                                      ▼                                ▼\n                             ┌──────────────────────────┐     ┌──────────────────────┐\n                             │      CATEGORIES          │     │       MEMBRES        │\n                             ├──────────────────────────┤     ├──────────────────────┤\n                             │ PK id_categorie    INT   │     │ PK id_membre    INT  │\n                             │    libelle      VARCHAR │     │    nom        VARCHAR│\n                             │    description  TEXT    │     │    prenom     VARCHAR│\n                             └──────────────────────────┘     │    email      VARCHAR│\n                                      │                       │    tel        VARCHAR│\n                                      │                       │    date_inscription DATE\n                             ┌────────┴──────────┐             │    type_adhesion ENUM │\n                             │ LIVRE_CATEGORIE   │             └──────────────────────┘\n                             ├───────────────────┤                      │\n                             │ PK id_livre   INT │                      │\n                             │ PK id_categorie INT                      │\n                             └───────────────────┘                      │\n",
+   "name": "sql",
+   "turn": 1,
+   "t": 68,
+   "temps": [
+    46,
+    45
+   ]
+  },
+  {
+   "n": 512,
+   "ms": 8408.925,
+   "tok_s": 60.77,
+   "first_token_ms": 616,
+   "accepted": 293,
+   "drafted": 436,
+   "text": "# File de priorité générique — Tas binaire (C++17)\n\n```cpp\n#include <algorithm>\n#include <cassert>\n#include <functional>\n#include <iostream>\n#include <string>\n#include <utility>\n#include <vector>\n\n// ─────────────────────────────────────────────────────────────\n//  PriorityQueue : file de priorité à base de tas binaire (max-heap)\n//  Paramètres :\n//    T          – type des éléments stockés\n//    Compare    – fonction de comparaison (défaut : std::less<T>)\n// ─────────────────────────────────────────────────────────────\ntemplate <typename T, typename Compare = std::less<T>>\nclass PriorityQueue {\npublic:\n    using value_type = T;\n\n    // ── Constructeurs ────────────────────────────────────────\n    PriorityQueue() = default;\n\n    explicit PriorityQueue(Compare comp)\n        : comp_(std::move(comp)) {}\n\n    // Constructeur à partir d'un intervalle\n    template <typename It>\n    PriorityQueue(It first, It last, Compare comp = Compare{})\n        : heap_(std::move(first), std::move(last)), comp_(std::move(comp))\n    {\n        buildHeap();\n    }\n\n    // ── Capacité ─────────────────────────────────────────────\n    bool  empty() const noexcept { return heap_.empty(); }\n    size_t size() const noexcept { return heap_.size(); }\n\n    // ── Accès au sommet ──────────────────────────────────────\n    const T& top() const {\n        if (heap_.empty())\n            throw std::out_of_range(\"PriorityQueue::top : file vide\");\n        return heap_.front();\n    }\n\n    // ── Insertion ────────────────────────────────────────────\n    void push(T value) {\n        heap_.push_back(std::move(value));\n        siftUp(heap_.size() - 1);\n    }\n\n    // ── Extraction du maximum ────────────────────────────────\n    void pop() {\n        if (heap_.empty())\n            throw std::out_of_range(\"PriorityQueue::pop : file vide\");\n        std::swap(heap_.front(), heap_.back());\n        heap_.pop_back();\n        if (!heap_.empty())\n            siftDown(0);\n   ",
+   "name": "cpp",
+   "turn": 1,
+   "t": 78,
+   "temps": [
+    47,
+    45
+   ]
+  },
+  {
+   "n": 512,
+   "ms": 8879.337,
+   "tok_s": 57.55,
+   "first_token_ms": 444,
+   "accepted": 282,
+   "drafted": 457,
+   "text": "# How a Refrigerator Works 🧊\n\n## The Big Idea\n\nA refrigerator doesn't actually *add* cold — it **moves heat out** of the inside and dumps it outside. Think of it as a heat pump working in reverse.\n\n---\n\n## The Main Parts\n\n- **Compressor** (the \"heart\")\n- **Condenser coils** (usually on the back or bottom)\n- **Refrigerant** (a special fluid that circulates through tubes)\n- **Evaporator coils** (inside the fridge/freezer)\n- **Expansion valve** (a narrow restriction point)\n\n---\n\n## Step-by-Step Cycle\n\n### 1. Compression\nThe compressor squeezes the refrigerant gas into a **high-pressure, high-temperature** gas. This takes energy (electricity).\n\n### 2. Heat Release (Condenser)\nThat hot, compressed gas flows through coils on the back of the fridge. Since it's hotter than the room, it **releases heat** to the surrounding air and condenses into a liquid.\n\n### 3. Expansion\nThe liquid refrigerant passes through a tiny valve (the expansion valve), which causes a sudden pressure drop. This makes it **expand and cool rapidly** — it becomes a cold, low-pressure liquid/gas mix.\n\n### 4. Heat Absorption (Evaporator)\nThis cold refrigerant flows through coils *inside* the fridge. Now it's colder than the food and air around it, so it **absorbs heat** from inside the fridge. This is what makes the interior cold. The refrigerant boils back into a gas.\n\n### 5. Return\nThe now-warm gas gets sucked back to the compressor, and the whole cycle repeats — **continuously**.\n\n---\n\n## Why It Feels Warm on the Back\n\nAll that heat the fridge pulls out of your food? It gets dumped into your kitchen through those back coils. That's why the back of a fridge feels warm — it's doing its job.\n\n---\n\n## Quick Analogy\n\nIt's like sweating. When sweat evaporates from your skin, it *takes heat with it*, cooling you down. The refrigerant does the same thing inside your fridge — it evaporates and carries heat away from your food.\n\n---\n\n**TL;DR:** Electricity powers a compressor → refrigerant circulates → it soaks up heat inside and dumps it outside → your food stays cold. Repeat",
+   "name": "english",
+   "turn": 1,
+   "t": 87,
+   "temps": [
+    47,
+    46
+   ]
+  },
+  {
+   "n": 512,
+   "ms": 7273.673,
+   "tok_s": 70.25,
+   "first_token_ms": 606,
+   "accepted": 321,
+   "drafted": 380,
+   "text": "```json\n[\n  {\n    \"nom\": \"Buse de choc\",\n    \"nom_latin\": \"Buteo buteo\",\n    \"envergure_cm\": 115,\n    \"habitat\": \"Forêts, prairies et zones ouvertes\",\n    \"migrateur\": false\n  },\n  {\n    \"nom\": \"Faucon percnoptère\",\n    \"nom_latin\": \"Falco peregrinus\",\n    \"envergure_cm\": 100,\n    \"habitat\": \"Falaises, zones urbaines et zones côtières\",\n    \"migrateur\": false\n  },\n  {\n    \"nom\": \"Héron cendré\",\n    \"nom_latin\": \"Ardea cinerea\",\n    \"envergure_cm\": 175,\n    \"habitat\": \"Zones humides, rivières et lacs\",\n    \"migrateur\": false\n  },\n  {\n    \"nom\": \"Cigogne blanche\",\n    \"nom_latin\": \"Ciconia ciconia\",\n    \"envergure_cm\": 200,\n    \"habitat\": \"Prairies, zones humides et zones agricoles\",\n    \"migrateur\": true\n  },\n  {\n    \"nom\": \"Grand Cormorant\",\n    \"nom_latin\": \"Phalacrocorax carbo\",\n    \"envergure_cm\": 150,\n    \"habitat\": \"Côtes, estuaires et plans d'eau\",\n    \"migrateur\": false\n  },\n  {\n    \"nom\": \"Hibou des marais\",\n    \"nom_latin\": \"Asio flammeus\",\n    \"envergure_cm\": 100,\n    \"habitat\": \"Tourbières, prairies et marais\",\n    \"migrateur\": true\n  },\n  {\n    \"nom\": \"Martin-pêcheur d'Europe\",\n    \"nom_latin\": \"Alcedo atthis\",\n    \"envergure_cm\": 25,\n    \"habitat\": \"Rivières, lacs et zones humides\",\n    \"migrateur\": false\n  },\n  {\n    \"nom",
+   "name": "json",
+   "turn": 1,
+   "t": 95,
+   "temps": [
+    48,
+    46
+   ]
+  },
+  {
+   "n": 512,
+   "ms": 7681.877,
+   "tok_s": 66.52,
+   "first_token_ms": 497,
+   "accepted": 310,
+   "drafted": 400,
+   "text": "# Comparatif de six isolants pour une maison ancienne\n\n| Critère | Laine de minéral (verre/laine de roche) | Laine de bois | Liège expansé | Paille (en bottes) | Ouate de cellulose | Laine de mouton |\n|---|---|---|---|---|---|---|\n| **Conductivité thermique (λ)** | 0,032 – 0,040 W/m·K | 0,038 – 0,045 W/m·K | 0,038 – 0,045 W/m·K | 0,038 – 0,050 W/m·K | 0,038 – 0,042 W/m·K | 0,038 – 0,042 W/m·K |\n| **Résistance (R) pour 20 cm** | ≈ 5,0 – 6,3 m²·K/W | ≈ 4,4 – 5,3 m²·K/W | ≈ 4,4 – 5,3 m²·K/W | ≈ 4,0 – 5,3 m²·K/W | ≈ 4,8 – 5,3 m²·K/W | ≈ 4,8 – 5,3 m²·K/W |\n| **Origine** | Synthétique (verre, roche fondues) | Naturelle (bois recyclé) | Naturelle (écorce de liège) | Naturelle (céréales séchées) | Naturelle (papier recyclé) | Naturelle (toison de mouton) |\n| **Inertie thermique (déphasage)** | Faible (1 – 2 h) | Moyenne (3 – 5 h) | Moyenne (3 – 5 h) | Bonne (4 – 6 h) | Bonne (4 – 6 h) | Bonne (5 – 7 h) |\n| **Perméabilité à la vapeur d'eau** | Faible (pare-vapour souvent requis) | Élevée (respirante) | Élevée (respirante) | Très élevée (respirante) | Élevée (respirante) | Très élevée (respir",
+   "name": "table",
+   "turn": 1,
+   "t": 103,
+   "temps": [
+    49,
+    46
+   ]
+  },
+  {
+   "n": 512,
+   "ms": 9986.508,
+   "tok_s": 51.17,
+   "first_token_ms": 471,
+   "accepted": 252,
+   "drafted": 516,
+   "text": "# La crise financière de 2008 : causes et explication\n\n## Contexte général\n\nLa crise financière de 2008 est l'une des plus graves crises économiques du monde moderne. Elle a trouvé son origine aux États-Unis, dans le marché immobilier, avant de se propager à l'ensemble du système financier mondial. Pour bien en comprendre les causes, il faut examiner plusieurs facteurs qui se sont combinés et renforcés mutuellement.\n\n## Les causes principales\n\n### 1. La bulle immobilière (housing bubble)\n\nAu début des années 2000, les prix de l'immobilier résidentiel aux États-Unis ont connu une hausse spectaculaire et durable. Plusieurs facteurs ont alimenté cette bulle : des taux d'intérêt très bas fixés par la Réserve fédérale (Fed) après les attentats du 11 septembre 2001 et la récession de 2001, une confiance excessive des investisseurs, et une spéculation massive. Les prix ont augmenté de manière non soutenable par rapport aux revenus des ménages. Quand la bulle a éclaté vers 2006, les prix ont commencé à chuter, plongeant de nombreux propriétaires dans l'impasse de paiement.\n\n### 2. Les prêts hypothécaires à risque (subprime mortgages)\n\nLes banques et établissements financiers ont accordé des prêts hypothécaires à des emprunteurs à faible revenu et à faible capacité de remboursement — les fameux prêts *subprime*. Ces prêts comportaient des taux d'intérêt variables qui augmentaient après quelques années. Beaucoup de ces prêts ont été accordés sans vérification sérieuse de la capacité de remboursement. Quand les taux ont augmenté et les prix immobiliers ont baissé, les défauts de paiement se sont multipliés de façon exponentielle.\n\n### 3. La titrisation et les produits financiers complexes\n\nLes prêts hypothécaires ont été regroupés et transformés en titres financiers appelés **MBS** (*Mortgage-Backed Securities*) et **CDO** (*Collateralized Debt Obligations*). Ces produits ont été vendus à des investisseurs du monde entier. Le problème majeur est que la qualité de ces titres était très mal évaluée : les agences de notation (Moody's, S&P, Fitch) ont attribué des notes « investissement » (AAA) à des titres contenant en réalité des prêts hypoth",
+   "name": "summary",
+   "turn": 1,
+   "t": 114,
+   "temps": [
+    49,
+    46
+   ]
+  },
+  {
+   "n": 512,
+   "ms": 9360.082,
+   "tok_s": 54.59,
+   "first_token_ms": 419,
+   "accepted": 261,
+   "drafted": 500,
+   "text": "**[Prénom Nom]**\n[Adresse]\n[Code postal – Ville]\n[Téléphone]\n[Adresse e-mail]\n\n**Objet : Candidature au poste de Technicien de Maintenance**\n\nÀ l'attention du Responsable des Ressources Humaines,\n\nMadame, Monsieur,\n\nTitulaire d'un BTS Maintenance Industrielle (ou : Diplôme d'Études Supérieures en Maintenance / Bac Pro Maintenance des Systèmes), et fort(e) de [X] années d'expérience dans le domaine de la maintenance technique, je me permets de vous adresser ma candidature pour le poste de Technicien de Maintenance au sein de votre usine agroalimentaire.\n\nAu cours de mon parcours professionnel chez [nom de l'entreprise précédente], j'ai acquis une solide maîtrise du diagnostic de pannes, de la maintenance préventive et corrective d'équipements de production, ainsi que de la lecture et de l'interprétation de plans techniques et de schémas électriques et mécaniques. J'ai notamment eu l'occasion d'intervenir sur des lignes de conditionnement automatisées, des systèmes de froid industriel et des installations de manutention, ce qui m'a permis de développer une grande polyvalence technique.\n\nLe secteur agroalimentaire requiert des exigences particulièrement strictes en matière de qualité, d'hygiène et de sécurité. J'ai à cœur de respecter les normes HACCP et les protocoles de bonnes pratiques d'hygiène, et je suis attentif(ve) à la traçabilité de chaque intervention ainsi qu'au respect des consignes de sécurité. Ma rigueur, ma réactivité et ma capacité à travailler en équipe me permettent de minimiser les arrêts de production et de contribuer activement à la performance globale de l'outil industriel.\n\nPolyvalent(e) et autonome, je suis également à l'aise avec l'utilisation d'outils de GMAO (Gestion de Maintenance Assistée par Ordinateur) et je porte un intérêt particulier aux démarches d'amélioration continue telles que le 5S ou le TPM. Mon sens du contact me permet de collaborer efficacement avec les opérateurs de production et les responsables de service pour identifier les besoins et proposer des solutions durables.\n\nMotivé(e) par les enjeux du secteur agroalimentaire — sécurité des denrées, optimisation des process et innovation technique — je serais fier(ère) de mettre mes compétences au service de votre entreprise et de contribuer au bon fonctionnement de",
+   "name": "letter",
+   "turn": 2,
+   "t": 124,
+   "temps": [
+    50,
+    47
+   ]
+  },
+  {
+   "n": 512,
+   "ms": 11155.408,
+   "tok_s": 45.81,
+   "first_token_ms": 423,
+   "accepted": 213,
+   "drafted": 593,
+   "text": "# Le Canal du Midi : une épopée de pierre, d'eau et d'ingéniosité\n\n## La vision d'un roi et le génie d'un homme\n\nAu XVIIe siècle, la France de Louis XIV est une monarchie ambitieuse qui rêve de relier l'Atlantique à la Méditerranée par une voie navigable intérieure, afin de désenclaver le commerce et de consolider la puissance du royaume. Le projet est d'une audace prodigieuse : traverser la chaîne des Montagne Noire, franchir une différence de niveau de plus de deux cents mètres, et relier la Garonne à la mer sans jamais recourir à un fleuve naturel. Pendant des décennies, des ingénieurs, des arpenteurs et des dessinateurs élaborent des plans, se trompent, recommencent. Finalement, la tâche revient à Pierre-Paul Riquet, un riche fermier général du Languedoc, obstiné, visionnaire, qui met le projet à son compte en 1662 et signe un contrat avec le roi lui garantissant la propriété du canal et le droit de péager. Riquet n'est pas un ingénieur de formation, mais il entoure sa cause des meilleurs talents de son époque — l'architecte Vaïsse, le mathématicien Belidor, le dessinateur Vaillant — et il porte l'entreprise de sa seule ténacité.\n\n## Les travaux : une gigue de bras et une armée de paysans\n\nLes travaux commencent en 1667 et durent près de quinze ans. Ils mobilisent à leur apogée plus de douze mille ouvriers, dont beaucoup sont des paysans réquisitionnés, des prisonniers ou des volontaires venus de toute la région. Le chantier est une gigue de bras : on creuse à la pioche et à la brouette dans un terrain accidenté, on fait sauter la roche à la poudre, on construit des écluses, des ponts-canaux, des tunnels. Le point culminant technique est le tunnel de Malpas, long de 170 mètres, creusé sous une colline à main d'homme — une prouesse pour l'époque. Le réseau de la Fontaine du Riquet, qui capte l'eau du lac du Saint-Ferréol et l'amène au canal par un système",
+   "name": "history",
+   "turn": 2,
+   "t": 135,
+   "temps": [
+    50,
+    47
+   ]
+  },
+  {
+   "n": 512,
+   "ms": 8712.807,
+   "tok_s": 58.65,
+   "first_token_ms": 444,
+   "accepted": 278,
+   "drafted": 464,
+   "text": "# Blanquette de veau pour 6 personnes\n\n## Ingrédients\n\n**Pour la viande :**\n- 800 g d'épaule ou de pale de veau (en cubes de 4 cm)\n- 1 carotte\n- 1 oignon piqué de 2 clous de girofle\n- 1 branche de thym\n- 1 feuille de laurier\n- 1 bouquet garni\n- 1 lit de céleri rave (facultatif)\n- 2 L d'eau froide\n- 1 c. à soupe de jus de citron (pour le blanchiment)\n\n**Pour la sauce :**\n- 3 échalotes\n- 2 carottes\n- 20 cl de vin de blanc sec (optionnel)\n- 40 g de beurre + 40 g de farine (roux)\n- 50 cl de bouillon de veau\n- 20 cl de crème fraîche épaisse\n- 1 jaune d'œuf\n- 1 c. à soupe de jus de citron\n- Sel, poivre du moulin\n\n**Pour la garniture :**\n- 20 petits oignons grelots\n- 200 g de champignons de Paris\n- 100 g de beurre\n- 100 g de carottes en dés\n- 100 g de céleri branche en dés\n- Persil plat ciselé\n\n## Temps total : 3 h 30\n\n---\n\n## Étape 1 — Blanchir la viande (15 min)\n\nPlongez les cubes de veau dans une marmite d'eau froide avec le jus de citron. Portez à ébullition et écumez soigneusement pendant 5 minutes. Rincez la viande à l'eau chaude.\n\n> **Pourquoi ?** Le blanchiment élimine les impuretés et le sang coagulé, garantissant un bouillon clair et un goût propre.\n\n---\n\n## Étape 2 — La cuisson (1 h 30)\n\nRemettez la viande dans la marmite. Couvrez d'eau froide (environ 2 L), ajoutez la carotte émincée, l'oignon piqué, le thym, le laurier et le bouquet garni. Portez à frémissement et cuisez à **feu très doux** pendant 1 h ",
+   "name": "recipe",
+   "turn": 2,
+   "t": 144,
+   "temps": [
+    51,
+    48
+   ]
+  },
+  {
+   "n": 512,
+   "ms": 9320.386,
+   "tok_s": 54.83,
+   "first_token_ms": 422,
+   "accepted": 262,
+   "drafted": 498,
+   "text": "# Le préavis pour quitter un logement loué vide en France\n\n## Quelle est la durée du préavis ?\n\nQuand vous louez un **local vide** (c'est-à-dire une habitation classique, pas un meublé), le préavis légal est de **3 mois**. C'est la durée fixée par la loi du 6 juillet 1989.\n\n> ⚠️ Si vous êtes locataire d'un **logement meublé**, le préavis est réduit à **1 mois**. Mais ici on parle bien de location vide.\n\n---\n\n## Comment envoyer le préavis ?\n\nVous avez **trois moyens** pour notifier votre bailleur :\n\n1. **Lettre recommandée avec accusé de réception** — c'est le moyen le plus sûr juridiquement.\n2. **Acte d'huissier** (commissaire de justice) — plus coûteux, mais incontestable.\n3. **Main propre contre récépissé** — le bailleur signe un document confirmant la remise.\n\n👉 Le point de départ du préavis est la **date de réception** de la lettre recommandée par le propriétaire (ou le jour de la remise en main propre / l'acte d'huissier).\n\n---\n\n## Que se passe-t-il pendant les 3 mois ?\n\n- Vous **continuez à payer le loyer** normalement pendant toute la durée du préavis.\n- Vous devez également **continuer à payer les charges** au prorata.\n- Vous pouvez donner congé à n'importe quel moment, **sans avoir à justifier la raison** (pas besoin de dire pourquoi vous partez).\n\n---\n\n## Cas particuliers : vous pourriez réduire le préavis à 1 mois\n\nLe préavis est **réduit de moitié** (donc à 1 mois) dans les situations suivantes :\n\n- Vous **perdez votre emploi** (fin de contrat CDI, licenciement…) — il faut joindre la preuve.\n- Vous obtenez votre **premier emploi** après une période sans activité.\n- Vous êtes **bénéficiaire du RSA ou de l'AAH**.\n- Vous **perdez le logement** suite à un mariage, un PACS ou un décès.\n- Vous êtes **déjà locataire d'un logement HLM** et vous déménagez.\n- Vous emménagez dans",
+   "name": "law",
+   "turn": 2,
+   "t": 154,
+   "temps": [
+    51,
+    47
+   ]
+  },
+  {
+   "n": 512,
+   "ms": 8427.824,
+   "tok_s": 60.63,
+   "first_token_ms": 431,
+   "accepted": 286,
+   "drafted": 450,
+   "text": "# Script de tri automatique de fichiers par extension\n\n```python\n#!/usr/bin/env python3\n\"\"\"\n============================================================\n  FILE SORTER — Tri automatique de fichiers par extension\n============================================================\n  Surveille un dossier source et range les nouveaux fichiers\n  dans des sous-dossiers classés par extension.\n\n  Fonctionnalités :\n    • Surveillance en temps réel (polling)\n    • Création automatique des dossiers de destination\n    • Journalisation complète (console + fichier)\n    • Gestion robuste des erreurs\n    • Renommage automatique des doublons\n    • Arrêt propre (Ctrl+C)\n============================================================\n\"\"\"\n\nimport os\nimport sys\nimport time\nimport shutil\nimport logging\nfrom pathlib import Path\nfrom datetime import datetime\nfrom collections import defaultdict\nfrom dataclasses import dataclass, field\nfrom typing import Optional\n\n\n# ─────────────────────────────────────────────\n#  CONFIGURATION\n# ─────────────────────────────────────────────\n\n@dataclass\nclass Config:\n    \"\"\"Configuration centralisée du programme.\"\"\"\n    source_dir: str = \"./dossier_a_surveiller\"\n    destination_dir: str = \"./dossier_trié\"\n    log_file: str = \"./logs/file_sorter.log\"\n    poll_interval: float = 2.0          # secondes entre deux scans\n    ignore_extensions: set = field(default_factory=lambda: {\n        \".tmp\", \".part\", \".crdownload\", \".swp\"\n    })\n    ignore_files: set = field(default_factory=lambda: {\n        \".DS_Store\", \"Thumbs.db\", \"desktop.ini\"\n    })\n    move_existing: bool = False         # True = tri aussi les fichiers déjà présents\n    dry_run: bool = False               # True = simulation (aucun déplacement réel)\n\n\n# ─────────────────────────────────────────────\n#  LOGGER\n# ─────────────────────────────────────────────\n\ndef setup_logger(log_file: str) -> logging.Logger:\n    \"\"\"Configure le logger avec sortie console + fichier.\"\"\"\n    logger = logging.getLogger(\"FileSorter\")\n    logger.setLevel(logging.DEBUG)\n\n    # Éviter les doublons si appelé plusieurs fois\n    if logger.handlers:\n        return logger\n\n    # Format\n    fmt = logging.Formatter(\n        \"[%(asctime)s] %(levelname)-8s │ %(message)s\",\n        datefmt=\"%Y-%m-%d %H:%M:%S\"\n    )",
+   "name": "python",
+   "turn": 2,
+   "t": 163,
+   "temps": [
+    51,
+    47
+   ]
+  },
+  {
+   "n": 512,
+   "ms": 6818.237,
+   "tok_s": 74.95,
+   "first_token_ms": 415,
+   "accepted": 331,
+   "drafted": 359,
+   "text": "# Debounce & Throttle en JavaScript\n\n## Le code complet\n\n```html\n<!DOCTYPE html>\n<html lang=\"fr\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Debounce & Throttle</title>\n    <style>\n        * {\n            margin: 0;\n            padding: 0;\n            box-sizing: border-box;\n        }\n\n        body {\n            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;\n            background: #1a1a2e;\n            color: #eee;\n            min-height: 100vh;\n            padding: 40px 20px;\n        }\n\n        h1 {\n            text-align: center;\n            margin-bottom: 40px;\n            font-size: 2rem;\n            background: linear-gradient(135deg, #e94560, #0f3460);\n            -webkit-background-clip: text;\n            -webkit-text-fill-color: transparent;\n        }\n\n        .container {\n            max-width: 900px;\n            margin: 0 auto;\n            display: grid;\n            grid-template-columns: 1fr 1fr;\n            gap: 30px;\n        }\n\n        .card {\n            background: #16213e;\n            border-radius: 12px;\n            padding: 30px;\n            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);\n        }\n\n        .card h2 {\n            font-size: 1.4rem;\n            margin-bottom: 8px;\n        }\n\n        .card.debounce h2 { color: #e94560; }\n        .card.throttle h2 { color: #0f9b5e; }\n\n        .card p {\n            color: #aaa;\n            font-size: 0.85rem;\n            margin-bottom: 20px;\n            line-height: 1.5;\n        }\n\n        .badge {\n            display: inline-block",
+   "name": "javascript",
+   "turn": 2,
+   "t": 170,
+   "temps": [
+    52,
+    48
+   ]
+  },
+  {
+   "n": 512,
+   "ms": 8643.394,
+   "tok_s": 59.12,
+   "first_token_ms": 541,
+   "accepted": 281,
+   "drafted": 458,
+   "text": "# Schéma SQL d'une Bibliothèque\n\n## Diagramme relationnel\n\n```\n┌──────────────────────┐     ┌──────────────────────────┐     ┌──────────────────────┐\n│      AUTEURS         │     │         LIVRES           │     │    EXEMPLAIRES       │\n├──────────────────────┤     ├──────────────────────────┤     ├──────────────────────┤\n│ PK id_auteur    INT  │◄────│ FK id_auteur       INT   │────►│ PK id_exemplaire INT │\n│    nom       VARCHAR │     │    titre         VARCHAR │     │ FK id_livre     INT  │\n│    prenom    VARCHAR │     │    isbn          VARCHAR │     │    code_barres VARCHAR│\n│    date_naiss DATE   │     │    editeur       VARCHAR │     │    etat          ENUM │\n│    nationalite VARCHAR │   │    annee_parution SMALLINT│    │    date_acquisition DATE│\n└──────────────────────┘     │    genre         VARCHAR │     └──────────────────────┘\n                             │    nb_pages      SMALLINT│              │\n                             └──────────────────────────┘              │\n                                      │                                │\n                                      │                                │\n                                      ▼                                ▼\n                             ┌──────────────────────────┐     ┌──────────────────────┐\n                             │      CATEGORIES          │     │       MEMBRES        │\n                             ├──────────────────────────┤     ├──────────────────────┤\n                             │ PK id_categorie    INT   │     │ PK id_membre    INT  │\n                             │    libelle      VARCHAR │     │    nom        VARCHAR│\n                             │    description  TEXT    │     │    prenom     VARCHAR│\n                             └──────────────────────────┘     │    email      VARCHAR│\n                                      │                       │    tel        VARCHAR│\n                                      │                       │    date_inscription DATE\n                             ┌────────┴──────────┐             │    type_adhesion ENUM │\n                             │ LIVRE_CATEGORIE   │             └──────────────────────┘\n                             ├───────────────────┤                      │\n                             │ PK id_livre   INT │                      │\n                             │ PK id_categorie INT                      │\n                             └───────────────────┘                      │\n",
+   "name": "sql",
+   "turn": 2,
+   "t": 179,
+   "temps": [
+    52,
+    48
+   ]
+  },
+  {
+   "n": 512,
+   "ms": 8174.874,
+   "tok_s": 62.51,
+   "first_token_ms": 536,
+   "accepted": 293,
+   "drafted": 436,
+   "text": "# File de priorité générique — Tas binaire (C++17)\n\n```cpp\n#include <algorithm>\n#include <cassert>\n#include <functional>\n#include <iostream>\n#include <string>\n#include <utility>\n#include <vector>\n\n// ─────────────────────────────────────────────────────────────\n//  PriorityQueue : file de priorité à base de tas binaire (max-heap)\n//  Paramètres :\n//    T          – type des éléments stockés\n//    Compare    – fonction de comparaison (défaut : std::less<T>)\n// ─────────────────────────────────────────────────────────────\ntemplate <typename T, typename Compare = std::less<T>>\nclass PriorityQueue {\npublic:\n    using value_type = T;\n\n    // ── Constructeurs ────────────────────────────────────────\n    PriorityQueue() = default;\n\n    explicit PriorityQueue(Compare comp)\n        : comp_(std::move(comp)) {}\n\n    // Constructeur à partir d'un intervalle\n    template <typename It>\n    PriorityQueue(It first, It last, Compare comp = Compare{})\n        : heap_(std::move(first), std::move(last)), comp_(std::move(comp))\n    {\n        buildHeap();\n    }\n\n    // ── Capacité ─────────────────────────────────────────────\n    bool  empty() const noexcept { return heap_.empty(); }\n    size_t size() const noexcept { return heap_.size(); }\n\n    // ── Accès au sommet ──────────────────────────────────────\n    const T& top() const {\n        if (heap_.empty())\n            throw std::out_of_range(\"PriorityQueue::top : file vide\");\n        return heap_.front();\n    }\n\n    // ── Insertion ────────────────────────────────────────────\n    void push(T value) {\n        heap_.push_back(std::move(value));\n        siftUp(heap_.size() - 1);\n    }\n\n    // ── Extraction du maximum ────────────────────────────────\n    void pop() {\n        if (heap_.empty())\n            throw std::out_of_range(\"PriorityQueue::pop : file vide\");\n        std::swap(heap_.front(), heap_.back());\n        heap_.pop_back();\n        if (!heap_.empty())\n            siftDown(0);\n   ",
+   "name": "cpp",
+   "turn": 2,
+   "t": 188,
+   "temps": [
+    52,
+    48
+   ]
+  },
+  {
+   "n": 512,
+   "ms": 8592.712,
+   "tok_s": 59.47,
+   "first_token_ms": 428,
+   "accepted": 282,
+   "drafted": 457,
+   "text": "# How a Refrigerator Works 🧊\n\n## The Big Idea\n\nA refrigerator doesn't actually *add* cold — it **moves heat out** of the inside and dumps it outside. Think of it as a heat pump working in reverse.\n\n---\n\n## The Main Parts\n\n- **Compressor** (the \"heart\")\n- **Condenser coils** (usually on the back or bottom)\n- **Refrigerant** (a special fluid that circulates through tubes)\n- **Evaporator coils** (inside the fridge/freezer)\n- **Expansion valve** (a narrow restriction point)\n\n---\n\n## Step-by-Step Cycle\n\n### 1. Compression\nThe compressor squeezes the refrigerant gas into a **high-pressure, high-temperature** gas. This takes energy (electricity).\n\n### 2. Heat Release (Condenser)\nThat hot, compressed gas flows through coils on the back of the fridge. Since it's hotter than the room, it **releases heat** to the surrounding air and condenses into a liquid.\n\n### 3. Expansion\nThe liquid refrigerant passes through a tiny valve (the expansion valve), which causes a sudden pressure drop. This makes it **expand and cool rapidly** — it becomes a cold, low-pressure liquid/gas mix.\n\n### 4. Heat Absorption (Evaporator)\nThis cold refrigerant flows through coils *inside* the fridge. Now it's colder than the food and air around it, so it **absorbs heat** from inside the fridge. This is what makes the interior cold. The refrigerant boils back into a gas.\n\n### 5. Return\nThe now-warm gas gets sucked back to the compressor, and the whole cycle repeats — **continuously**.\n\n---\n\n## Why It Feels Warm on the Back\n\nAll that heat the fridge pulls out of your food? It gets dumped into your kitchen through those back coils. That's why the back of a fridge feels warm — it's doing its job.\n\n---\n\n## Quick Analogy\n\nIt's like sweating. When sweat evaporates from your skin, it *takes heat with it*, cooling you down. The refrigerant does the same thing inside your fridge — it evaporates and carries heat away from your food.\n\n---\n\n**TL;DR:** Electricity powers a compressor → refrigerant circulates → it soaks up heat inside and dumps it outside → your food stays cold. Repeat",
+   "name": "english",
+   "turn": 2,
+   "t": 197,
+   "temps": [
+    52,
+    48
+   ]
+  },
+  {
+   "n": 512,
+   "ms": 7140.897,
+   "tok_s": 71.56,
+   "first_token_ms": 553,
+   "accepted": 321,
+   "drafted": 380,
+   "text": "```json\n[\n  {\n    \"nom\": \"Buse de choc\",\n    \"nom_latin\": \"Buteo buteo\",\n    \"envergure_cm\": 115,\n    \"habitat\": \"Forêts, prairies et zones ouvertes\",\n    \"migrateur\": false\n  },\n  {\n    \"nom\": \"Faucon percnoptère\",\n    \"nom_latin\": \"Falco peregrinus\",\n    \"envergure_cm\": 100,\n    \"habitat\": \"Falaises, zones urbaines et zones côtières\",\n    \"migrateur\": false\n  },\n  {\n    \"nom\": \"Héron cendré\",\n    \"nom_latin\": \"Ardea cinerea\",\n    \"envergure_cm\": 175,\n    \"habitat\": \"Zones humides, rivières et lacs\",\n    \"migrateur\": false\n  },\n  {\n    \"nom\": \"Cigogne blanche\",\n    \"nom_latin\": \"Ciconia ciconia\",\n    \"envergure_cm\": 200,\n    \"habitat\": \"Prairies, zones humides et zones agricoles\",\n    \"migrateur\": true\n  },\n  {\n    \"nom\": \"Grand Cormorant\",\n    \"nom_latin\": \"Phalacrocorax carbo\",\n    \"envergure_cm\": 150,\n    \"habitat\": \"Côtes, estuaires et plans d'eau\",\n    \"migrateur\": false\n  },\n  {\n    \"nom\": \"Hibou des marais\",\n    \"nom_latin\": \"Asio flammeus\",\n    \"envergure_cm\": 100,\n    \"habitat\": \"Tourbières, prairies et marais\",\n    \"migrateur\": true\n  },\n  {\n    \"nom\": \"Martin-pêcheur d'Europe\",\n    \"nom_latin\": \"Alcedo atthis\",\n    \"envergure_cm\": 25,\n    \"habitat\": \"Rivières, lacs et zones humides\",\n    \"migrateur\": false\n  },\n  {\n    \"nom",
+   "name": "json",
+   "turn": 2,
+   "t": 205,
+   "temps": [
+    52,
+    47
+   ]
+  },
+  {
+   "n": 512,
+   "ms": 7551.722,
+   "tok_s": 67.67,
+   "first_token_ms": 418,
+   "accepted": 310,
+   "drafted": 400,
+   "text": "# Comparatif de six isolants pour une maison ancienne\n\n| Critère | Laine de minéral (verre/laine de roche) | Laine de bois | Liège expansé | Paille (en bottes) | Ouate de cellulose | Laine de mouton |\n|---|---|---|---|---|---|---|\n| **Conductivité thermique (λ)** | 0,032 – 0,040 W/m·K | 0,038 – 0,045 W/m·K | 0,038 – 0,045 W/m·K | 0,038 – 0,050 W/m·K | 0,038 – 0,042 W/m·K | 0,038 – 0,042 W/m·K |\n| **Résistance (R) pour 20 cm** | ≈ 5,0 – 6,3 m²·K/W | ≈ 4,4 – 5,3 m²·K/W | ≈ 4,4 – 5,3 m²·K/W | ≈ 4,0 – 5,3 m²·K/W | ≈ 4,8 – 5,3 m²·K/W | ≈ 4,8 – 5,3 m²·K/W |\n| **Origine** | Synthétique (verre, roche fondues) | Naturelle (bois recyclé) | Naturelle (écorce de liège) | Naturelle (céréales séchées) | Naturelle (papier recyclé) | Naturelle (toison de mouton) |\n| **Inertie thermique (déphasage)** | Faible (1 – 2 h) | Moyenne (3 – 5 h) | Moyenne (3 – 5 h) | Bonne (4 – 6 h) | Bonne (4 – 6 h) | Bonne (5 – 7 h) |\n| **Perméabilité à la vapeur d'eau** | Faible (pare-vapour souvent requis) | Élevée (respirante) | Élevée (respirante) | Très élevée (respirante) | Élevée (respirante) | Très élevée (respir",
+   "name": "table",
+   "turn": 2,
+   "t": 213,
+   "temps": [
+    53,
+    49
+   ]
+  },
+  {
+   "n": 512,
+   "ms": 9685.125,
+   "tok_s": 52.76,
+   "first_token_ms": 421,
+   "accepted": 252,
+   "drafted": 516,
+   "text": "# La crise financière de 2008 : causes et explication\n\n## Contexte général\n\nLa crise financière de 2008 est l'une des plus graves crises économiques du monde moderne. Elle a trouvé son origine aux États-Unis, dans le marché immobilier, avant de se propager à l'ensemble du système financier mondial. Pour bien en comprendre les causes, il faut examiner plusieurs facteurs qui se sont combinés et renforcés mutuellement.\n\n## Les causes principales\n\n### 1. La bulle immobilière (housing bubble)\n\nAu début des années 2000, les prix de l'immobilier résidentiel aux États-Unis ont connu une hausse spectaculaire et durable. Plusieurs facteurs ont alimenté cette bulle : des taux d'intérêt très bas fixés par la Réserve fédérale (Fed) après les attentats du 11 septembre 2001 et la récession de 2001, une confiance excessive des investisseurs, et une spéculation massive. Les prix ont augmenté de manière non soutenable par rapport aux revenus des ménages. Quand la bulle a éclaté vers 2006, les prix ont commencé à chuter, plongeant de nombreux propriétaires dans l'impasse de paiement.\n\n### 2. Les prêts hypothécaires à risque (subprime mortgages)\n\nLes banques et établissements financiers ont accordé des prêts hypothécaires à des emprunteurs à faible revenu et à faible capacité de remboursement — les fameux prêts *subprime*. Ces prêts comportaient des taux d'intérêt variables qui augmentaient après quelques années. Beaucoup de ces prêts ont été accordés sans vérification sérieuse de la capacité de remboursement. Quand les taux ont augmenté et les prix immobiliers ont baissé, les défauts de paiement se sont multipliés de façon exponentielle.\n\n### 3. La titrisation et les produits financiers complexes\n\nLes prêts hypothécaires ont été regroupés et transformés en titres financiers appelés **MBS** (*Mortgage-Backed Securities*) et **CDO** (*Collateralized Debt Obligations*). Ces produits ont été vendus à des investisseurs du monde entier. Le problème majeur est que la qualité de ces titres était très mal évaluée : les agences de notation (Moody's, S&P, Fitch) ont attribué des notes « investissement » (AAA) à des titres contenant en réalité des prêts hypoth",
+   "name": "summary",
+   "turn": 2,
+   "t": 223,
+   "temps": [
+    53,
+    48
+   ]
+  },
+  {
+   "n": 512,
+   "ms": 9430.789,
+   "tok_s": 54.18,
+   "first_token_ms": 411,
+   "accepted": 261,
+   "drafted": 500,
+   "text": "**[Prénom Nom]**\n[Adresse]\n[Code postal – Ville]\n[Téléphone]\n[Adresse e-mail]\n\n**Objet : Candidature au poste de Technicien de Maintenance**\n\nÀ l'attention du Responsable des Ressources Humaines,\n\nMadame, Monsieur,\n\nTitulaire d'un BTS Maintenance Industrielle (ou : Diplôme d'Études Supérieures en Maintenance / Bac Pro Maintenance des Systèmes), et fort(e) de [X] années d'expérience dans le domaine de la maintenance technique, je me permets de vous adresser ma candidature pour le poste de Technicien de Maintenance au sein de votre usine agroalimentaire.\n\nAu cours de mon parcours professionnel chez [nom de l'entreprise précédente], j'ai acquis une solide maîtrise du diagnostic de pannes, de la maintenance préventive et corrective d'équipements de production, ainsi que de la lecture et de l'interprétation de plans techniques et de schémas électriques et mécaniques. J'ai notamment eu l'occasion d'intervenir sur des lignes de conditionnement automatisées, des systèmes de froid industriel et des installations de manutention, ce qui m'a permis de développer une grande polyvalence technique.\n\nLe secteur agroalimentaire requiert des exigences particulièrement strictes en matière de qualité, d'hygiène et de sécurité. J'ai à cœur de respecter les normes HACCP et les protocoles de bonnes pratiques d'hygiène, et je suis attentif(ve) à la traçabilité de chaque intervention ainsi qu'au respect des consignes de sécurité. Ma rigueur, ma réactivité et ma capacité à travailler en équipe me permettent de minimiser les arrêts de production et de contribuer activement à la performance globale de l'outil industriel.\n\nPolyvalent(e) et autonome, je suis également à l'aise avec l'utilisation d'outils de GMAO (Gestion de Maintenance Assistée par Ordinateur) et je porte un intérêt particulier aux démarches d'amélioration continue telles que le 5S ou le TPM. Mon sens du contact me permet de collaborer efficacement avec les opérateurs de production et les responsables de service pour identifier les besoins et proposer des solutions durables.\n\nMotivé(e) par les enjeux du secteur agroalimentaire — sécurité des denrées, optimisation des process et innovation technique — je serais fier(ère) de mettre mes compétences au service de votre entreprise et de contribuer au bon fonctionnement de",
+   "name": "letter",
+   "turn": 3,
+   "t": 233,
+   "temps": [
+    53,
+    49
+   ]
+  },
+  {
+   "n": 512,
+   "ms": 11124.025,
+   "tok_s": 45.94,
+   "first_token_ms": 426,
+   "accepted": 213,
+   "drafted": 593,
+   "text": "# Le Canal du Midi : une épopée de pierre, d'eau et d'ingéniosité\n\n## La vision d'un roi et le génie d'un homme\n\nAu XVIIe siècle, la France de Louis XIV est une monarchie ambitieuse qui rêve de relier l'Atlantique à la Méditerranée par une voie navigable intérieure, afin de désenclaver le commerce et de consolider la puissance du royaume. Le projet est d'une audace prodigieuse : traverser la chaîne des Montagne Noire, franchir une différence de niveau de plus de deux cents mètres, et relier la Garonne à la mer sans jamais recourir à un fleuve naturel. Pendant des décennies, des ingénieurs, des arpenteurs et des dessinateurs élaborent des plans, se trompent, recommencent. Finalement, la tâche revient à Pierre-Paul Riquet, un riche fermier général du Languedoc, obstiné, visionnaire, qui met le projet à son compte en 1662 et signe un contrat avec le roi lui garantissant la propriété du canal et le droit de péager. Riquet n'est pas un ingénieur de formation, mais il entoure sa cause des meilleurs talents de son époque — l'architecte Vaïsse, le mathématicien Belidor, le dessinateur Vaillant — et il porte l'entreprise de sa seule ténacité.\n\n## Les travaux : une gigue de bras et une armée de paysans\n\nLes travaux commencent en 1667 et durent près de quinze ans. Ils mobilisent à leur apogée plus de douze mille ouvriers, dont beaucoup sont des paysans réquisitionnés, des prisonniers ou des volontaires venus de toute la région. Le chantier est une gigue de bras : on creuse à la pioche et à la brouette dans un terrain accidenté, on fait sauter la roche à la poudre, on construit des écluses, des ponts-canaux, des tunnels. Le point culminant technique est le tunnel de Malpas, long de 170 mètres, creusé sous une colline à main d'homme — une prouesse pour l'époque. Le réseau de la Fontaine du Riquet, qui capte l'eau du lac du Saint-Ferréol et l'amène au canal par un système",
+   "name": "history",
+   "turn": 3,
+   "t": 244,
+   "temps": [
+    53,
+    49
+   ]
+  }
+ ],
+ "stopped": null,
+ "sensors": {
+  "temp_max": 54,
+  "power_avg_w": 198.0
+ }
+}

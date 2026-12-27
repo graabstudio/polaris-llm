@@ -1,5 +1,56 @@
 # Results
 
+## v4, the published version
+
+Measured on 2026-12-25, 26 and 27, on the PC described below, now with 32 GB of RAM on two channels. Tokens per second, FAST profile, temperature 0, factory clocks unless noted.
+
+| Test | v3 | v4 |
+|---|---|---|
+| Server, 3 French prompts, 192 tokens, alternated runs | [63.2, 64.2, 64.2](../results/server-v3-fast-same-day.json) | [67.2, 67.3, 67.4](../results/server-v4-fast.json) |
+| Same prompts, `bench.py` of this repository | | [64.8, 67.2, 66.9](../results/v4-fast-texts.json) |
+| 12 other prompts, 512 tokens, 4 minutes | 55.4 (30 minutes, below) | [57.7](../results/v4-fast-long-answers.json), from 45 to 75 |
+| Recorded runs, 3 English prompts, 384 tokens | | [63.9](../results/v4-demo-factory-1.json), [65.8](../results/v4-demo-factory-2.json) |
+| Recorded runs, one card overclocked | | [67.4](../results/v4-demo-one-card-overclocked-1.json), [67.5](../results/v4-demo-one-card-overclocked-2.json), [67.3](../results/v4-demo-one-card-overclocked-3.json) |
+| Perplexity, 18 blocks | 4.4963 | [4.4970](../results/v4-perplexity.json) |
+
+The one file linked for the alternated runs is the second of the three. In the recordings, the overclocked card is at 1400 MHz core and 2200 MHz memory, at factory voltage. The texts were the same at each turn in the 4-minute run, and Windows logged no driver error. Longer endurance was only measured with v3.
+
+### Overclocked
+
+Server, the same 3 French prompts, one short run per value, in the order of the measurement. Both cards at the same setting.
+
+| Memory, core, core voltage | tok/s |
+|---|---|
+| 2250 MHz, 1420 MHz, 1175 mV (factory: 1150) | [72.2](../results/server-v4-both-overclocked-2250-1420-1175mV-1.json), [72.2](../results/server-v4-both-overclocked-2250-1420-1175mV-2.json) |
+| 2200 MHz, 1400 MHz, 1150 mV | [69.4](../results/server-v4-both-overclocked-2200-1400-1.json), [70.4](../results/server-v4-both-overclocked-2200-1400-2.json) |
+| 2200 MHz, 1420 MHz, 1150 mV | [70.2](../results/server-v4-both-overclocked-2200-1420-1.json), [71.2](../results/server-v4-both-overclocked-2200-1420-2.json) |
+
+These settings are not stable on our PC. It shut down several times, and the display driver crashed when 1400 MHz was set on the second card again. We then found that the CPU cooler was badly mounted, so we cannot say which part each cause had. Overclocking is at your own risk, and nothing in this repository changes the clocks.
+
+### The 11.5 GB table: SSD or RAM
+
+The model has a table of n-gram embeddings of 11.5 GB (`per_layer_token_embd`). llama.cpp reads it from the disk when it needs it. With `-lzm off` (`START_FAST_RAM.bat`), it stays in RAM.
+
+| 12 prompts, 512 tokens, one run each | tok/s |
+|---|---|
+| Table on a SATA SSD, first time the texts are written | [57.7](../results/v4-fast-long-answers.json) |
+| Table on the SSD, second time: Windows has kept the parts it read | 59.3 |
+| Table in RAM, first time | [59.4](../results/v4-fast-table-in-ram-long-answers.json) |
+
+The 12 texts are the same in both cases. On the 3 short prompts, already warm, there is no difference (67.0 and 67.1 against 67.3 and 67.3).
+
+### Other files of the same model
+
+| File | Size of the part on the cards | tok/s | Our 61 questions |
+|---|---|---|---|
+| UD-IQ2_XS | 12.1 GiB | 67.3 | [50](../results/questions-v4-iq2_xs.json) |
+| UD-IQ2_S, `-ts 19,22` | 13.1 GiB | [62.7](../results/server-v4-iq2_s.json) | [51](../results/questions-v4-iq2_s.json) |
+| UD-IQ2_M, does not fit with the draft module: a part of the module stays in RAM, context 4,096 | 14.1 GiB | [42.3](../results/server-v4-iq2_m-partly-in-ram.json) | not run |
+
+Before the second chance explained in [Quality](#quality), the scores were 42 for IQ2_XS and 47 for IQ2_S. One question of difference proves nothing.
+
+# v3, in more detail
+
 All measured on 2026-12-23, on one PC.
 
 | | |
@@ -84,8 +135,8 @@ The model invents facts. During the 30-minute test it made up names of birds. Ch
 python scripts\bench.py texts fast
 python scripts\bench.py context fast
 python scripts\bench.py endurance fast --minutes 30
-python scripts\check_ops.py v3 0
-python scripts\questions.py mytest v3 qwen4-iq2_xs/Qwen4-35B-A3B-UD-IQ2_XS-00001-of-00002.gguf GGML_VK_KEEPWARM=8 GGML_VK_REPACK=all
+python scripts\check_ops.py v4 0
+python scripts\questions.py mytest v4 qwen4-iq2_xs/Qwen4-35B-A3B-UD-IQ2_XS-00001-of-00002.gguf GGML_VK_KEEPWARM=8 GGML_VK_REPACK=all
 ```
 
 `questions.py` runs the Python code that the model writes, on your PC. Its questions are in French. For the setting of the 49 out of 61, run it a second time with `--cut` after the model: it asks the answers that were cut again.
